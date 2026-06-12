@@ -1,67 +1,63 @@
 # Artifact: Shard Manifest
 
-A **Shard Manifest** describes an **authoritative slice** of knowledge for a specific **scope** (e.g., a domain/subdomain/time window), plus the information consumers need to **verify** and **compose** it.
+A **Shard Manifest** describes a scoped shard of Kristal material and the metadata needed to verify, validate, recognize, and compose it.
 
-It’s used when you want:
-- multiple publishers (different authorities) in different scopes
-- safe, incremental updates (only the changed shard gets a new identity)
-- federation/curation without merging everything into one monolith
+A shard may represent a domain, subdomain, tenant, time window, authority channel, dataset subset, or federation slice.
 
-## What it is (in one sentence)
-A Shard Manifest is a **verifiable pointer** to a shard Exchange (or shard bundle), annotated with **scope**, **validation evidence**, and **authority**.
+---
+
+## What it is
+
+A Shard Manifest is a verifiable pointer to shard content or a shard Exchange, annotated with:
+
+- shard identity;
+- artifact status;
+- scope;
+- authority channel;
+- validation references;
+- authority recognition references;
+- integrity metadata;
+- lineage;
+- reader-policy-relevant labels.
+
+---
 
 ## When it exists
+
 You create a Shard Manifest when:
-- a publisher produces a domain-scoped Exchange intended to be reused or composed
-- you need explicit authority signaling for a slice of knowledge
-- you plan to build a Federation Root over multiple shards
 
-If you don’t use sharding/federation, you may never produce this artifact.
+- a publisher produces a domain-scoped artifact;
+- an authority channel publishes only a scoped subset;
+- a federation needs to compose many sources;
+- a tenant, environment, or time window needs independent update cadence;
+- you want validation and authority metadata at the shard boundary.
 
-## What it typically contains (high-level)
-- **Identity**
-  - shard ID (content-addressed)
-  - created timestamp (non-identity)
-- **Scope**
-  - domain / subdomain / time slice (and optional tenant/env)
-- **Inputs**
-  - the source snapshot reference
-  - recipe/subset reference (if applicable)
-- **Validation references**
-  - links/hashes to Validation Reports that attest required checks passed
-- **Integrity**
-  - hashes and/or signatures over a stable target
-- **Authority**
-  - who sealed it (authority identifier + key id)
+---
 
 ## How consumers use it
+
 Consumers typically:
-1) **Fetch** the shard Exchange referenced by the manifest
-2) **Verify integrity**
-   - if integrity is declared → fail closed on mismatch
-3) **Check validations**
-   - ensure required validation reports exist and passed
-4) **Check authority (if enabled)**
-   - confirm the authority is allowed for the shard’s scope (via pinned policy/registry)
-5) **Expose it for composition**
-   - federation roots can reference this shard as a building block
+
+1. read the shard scope;
+2. verify integrity metadata if required;
+3. inspect validation report references;
+4. inspect authority recognition references;
+5. check the authority registry and reader policy;
+6. decide whether the shard can be used, hidden, rejected, or exposed with labels.
+
+---
 
 ## Relationship to other artifacts
-- **Shard Manifest → Exchange**
-  - the shard’s actual knowledge content is in an Exchange (or shard bundle)
-- **Shard Manifest ↔ Validation Report**
-  - validation reports prove the shard passed required checks
-- **Shard Manifest ↔ Authority Registry**
-  - the registry defines which authorities are acceptable per scope (when used)
-- **Shard Manifest → Federation Manifest**
-  - a federation root composes multiple shard manifests
 
-## Operational notes
-- Updating one shard creates a **new shard ID**, but does not force reissuing other shards
-- Prefer stable scope definitions (so consumers can route trust and caching predictably)
-- Keep validation evidence pinned and replayable for audits
+- **Exchange**: shard content may be an Exchange or Exchange-derived payload.
+- **Validation Report**: records checks on the shard.
+- **Authority Registry**: determines authority acceptance for the shard scope.
+- **Federation Manifest**: composes shard manifests.
+- **Runtime Pack**: may materialize a shard or federated shard set.
 
-## Next pages
-- Artifact: Federation Manifest
-- Artifact: Authority Registry
-- Workflows: Federation & Curation
+---
+
+## Technical details
+
+- Schema: `kristal-docs-v5/02-schemas/exchange-shard-manifest.schema.json`
+- Example: `kristal-docs-v5/10-examples/exchange-shard-manifest.example.json`

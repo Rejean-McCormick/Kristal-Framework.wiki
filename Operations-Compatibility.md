@@ -1,121 +1,81 @@
-# Operations: Compatibility (v3 / v3.1)
+# Operations: Compatibility
 
-This page explains how to operate Kristal across versions without breaking consumers, and how to plan upgrades safely.
+This page explains how to operate Kristal v5 artifacts without breaking consumers.
 
-It focuses on **practical compatibility**: what can change, what must not, and how to roll forward/back.
+Compatibility is about preserving artifact identity, query expectations, runtime behavior, reader policy semantics, and verification rules.
 
 ---
 
 ## Compatibility goals
 
 A compatibility strategy should ensure:
-- consumers can reject incompatible artifacts early (fail closed)
-- publishers can roll out changes gradually
-- rollback/downgrade remains safe and deterministic
+
+- consumers can reject incompatible artifacts early;
+- publishers can roll out changes gradually;
+- rollback remains possible;
+- reader policy behavior remains explicit;
+- authority and validation labels remain interpretable;
+- schema and profile changes are versioned.
 
 ---
 
 ## What should remain stable
 
-Across minor versions, you generally want to keep stable:
-- artifact identity expectations (IDs change when meaningful content changes)
-- integrity semantics (hash/signature verification)
-- query contract expectations (capabilities negotiated, pagination rules)
+Across compatible changes, keep stable:
+
+- artifact identity expectations;
+- technical canonicalization and hashing behavior;
+- signature verification semantics;
+- query contract semantics;
+- reader policy interpretation;
+- required labels for status, validation, certainty, authority, and scope.
 
 ---
 
-## What may change (with coordination)
+## What may change with coordination
 
-Common safe evolution areas:
-- new optional fields in manifests (backward compatible)
-- additional profiles and validations
-- new runtime pack policies (if declared and gated)
-- new query capabilities (advertised via capabilities)
+- additive optional fields;
+- new profiles;
+- new validation policies;
+- new reader policy modes;
+- new query capabilities;
+- new Runtime Pack policies;
+- new authority channels.
+
+These should be explicitly declared and versioned.
 
 ---
 
-## What is a breaking change
+## Breaking changes
 
 Treat these as breaking unless explicitly version-gated:
-- removing required fields or changing their meaning
-- changing canonicalization or hashing behavior
-- changing signature verification rules
-- changing composition policy behavior for federation
 
-Breaking changes should be paired with:
-- explicit version bumps
-- compatibility notes
-- migration guidance
-- dual-publish or bridging period
-
----
-
-## Operating with both v3 and v3.1
-
-A practical approach:
-
-### 1) Dual publishing (recommended)
-- publish v3 artifacts and v3.1 artifacts side-by-side
-- keep both discoverable
-- allow consumers to opt into v3.1
-
-### 2) Capability gating
-- consumers declare supported versions/capabilities
-- publishers ensure artifacts are produced accordingly
-
-### 3) Explicit activation control
-- activation points to a specific runtime pack ID
-- activation is atomic
-- rollback is always possible to last known-good ID
+- removing required fields;
+- changing field meaning;
+- changing technical canonicalization or hashing;
+- changing signature semantics;
+- changing reader policy semantics;
+- changing federation composition behavior;
+- changing Runtime Pack activation compatibility;
+- changing authority recognition semantics.
 
 ---
 
-## Upgrade playbook (high level)
+## Upgrade playbook
 
-1) **Prepare**
-- publish the new version artifacts without activating
-- validate and run smoke queries
-- confirm monitoring dashboards are ready
-
-2) **Canary**
-- activate for a small segment (tenant, region, service)
-- observe error rates, latency, correctness
-
-3) **Rollout**
-- expand activation gradually
-- keep old artifacts available
-
-4) **Finalize**
-- document what changed
-- keep a rollback window
-- deprecate old version only after confidence
-
----
-
-## Rollback and downgrade
-
-Rollback should be:
-- **fast** (single pointer flip)
-- **safe** (old pack still verifies)
-- **auditable** (who changed what, when)
-
-Downgrade is similar but assumes the newer artifacts may remain published:
-- the activation target is what matters
-- consumers must still fail closed on incompatible inputs
-
----
-
-## Compatibility checklist
-
-- [ ] Are new fields additive and optional?
-- [ ] Are canonicalization and hashing unchanged?
-- [ ] Are signatures verifiable with pinned trust roots?
-- [ ] Do query capabilities advertise changes?
-- [ ] Can you roll back without rebuilding?
+1. Publish new artifacts without activation.
+2. Validate schemas and profiles.
+3. Run smoke queries under representative reader policies.
+4. Verify rollback targets remain available.
+5. Canary activation for a small scope.
+6. Expand activation gradually.
+7. Keep prior artifacts available for audit and rollback.
+8. Deprecate old surfaces only after consumers have migrated.
 
 ---
 
 ## Related pages
+
 - [[Workflow-Activate-Rollback-Downgrade]]
 - [[Operations-Release-Strategy]]
 - [[Operations-Observability-and-Troubleshooting]]

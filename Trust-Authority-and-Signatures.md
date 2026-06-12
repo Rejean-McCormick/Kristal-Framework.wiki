@@ -1,76 +1,89 @@
 # Trust, Authority & Signatures
 
-This page explains **who is allowed to publish what**, and **how consumers decide what to accept**—without diving into cryptographic implementation details.
+Kristal v5 separates artifact integrity from authority recognition.
 
-## Why this exists
-Kristal artifacts are meant to be:
-- **Verifiable** (you can check integrity and provenance)
-- **Deterministic** (the same inputs produce the same identity)
-- **Offline-correct** (verification doesn’t require network calls)
+A signature may prove that a key signed an artifact. It does not by itself prove universal truth, universal authority, or reader visibility.
 
-Trust/authority makes it possible to:
-- Accept artifacts from the right publisher(s)
-- Reject tampered or unapproved artifacts
-- Federate multiple sources while keeping clear precedence rules
+---
 
-## Three distinct ideas (don’t mix them)
-### 1) Integrity
-“Was this artifact changed?”
-- Usually: a hash + signature(s) over a defined target
+## Artifact integrity
 
-### 2) Authority
-“Is this publisher allowed to publish for this scope?”
-- Example scopes: `domain`, `subdomain`, time windows, tenant environments
-- Authority is evaluated against a pinned policy/registry when used
+Integrity asks:
 
-### 3) Trust Policy
-“What do we require before we accept something?”
-- Which keys/issuers are valid
-- Which scopes they’re valid for
-- Which validations are mandatory
+- Does the content hash match?
+- Was the declared technical canonicalization used?
+- Does the signature verify?
+- Is the key trusted for this purpose?
+- Has the artifact, key, or authority channel been revoked?
 
-## What is signed (conceptually)
-For most artifacts:
-- There is a **stable, deterministic “signing target”**
-- Volatile fields (timestamps, the signatures themselves, transport metadata) are not part of that target
-- Consumers verify signatures against the declared target and fail closed when configured to do so
+---
 
-## Fail-closed semantics (high level)
-If an artifact declares integrity material (hash/signatures):
-- **Verification must fail** if the material is missing or invalid
-- Consumers should treat “declared but unverifiable” as unsafe
+## Authority recognition
 
-If an artifact does **not** declare signatures:
-- It may still be usable in low-trust environments, but cannot claim the same assurance
+Authority recognition asks:
 
-## Roles you’ll see in practice
-- **Producer / Compiler**: generates artifacts
-- **Publisher**: signs and distributes a curated artifact
-- **Curator** (federation): composes shards into a federation root and signs that composition
-- **Consumer**: verifies, activates, queries
+- Which authority channel recognizes this artifact, assertion, dataset, shard, policy, or runtime pack?
+- For which scope?
+- Under which validation policy?
+- With which recognition status?
+- At what certainty level?
+- As what kind of assertion or corpus?
 
-## Shards, federations, and authority
-When sharding/federation is used:
-- A **Shard** represents an authoritative slice of knowledge (for a scope)
-- A **Federation Root** references multiple shards and declares composition rules
-- An **Authority Registry** (when used) defines which authorities are accepted for which scopes
-- Consumers verify:
-  1) shard integrity
-  2) shard authority (scope → allowed authority)
-  3) federation composition integrity
+---
 
-## What to do if you’re implementing
-- Start with **integrity verification** (hash + signature verification)
-- Add **authority checks** only when you need multi-publisher governance
-- Keep policy data **pinned/versioned** so verification is deterministic
+## Authority channels
 
-## Common pitfalls
-- Confusing “publisher” (who distributes) with “authority” (who is allowed for a scope)
-- Treating timestamps as part of identity (breaks determinism)
-- Allowing “best effort verification” (should be fail-closed when declared)
+An authority channel may represent:
 
-## Next pages
-- Artifacts → Authority Registry
-- Artifacts → Shard Manifest
-- Artifacts → Federation Manifest
-- Workflows → Activate, Rollback & Downgrade
+- an individual;
+- a community;
+- a research collective;
+- an academic institution;
+- a standards body;
+- a company;
+- a government;
+- an intergovernmental organization;
+- an AI validator;
+- a hybrid collective.
+
+Authority is scoped. A channel may be trusted for one domain, jurisdiction, tenant, language, time window, or environment and not another.
+
+---
+
+## Signatures
+
+Signatures protect artifact identity and attest that a signer produced, published, validated, recognized, or approved a declared target.
+
+Consumers still need policy to decide whether that signer is acceptable for the target scope.
+
+---
+
+## Authority Registry
+
+The Authority Registry records:
+
+- authority channels;
+- trust roots;
+- validation policies;
+- recognition policies;
+- revocation references;
+- scope rules.
+
+See: [[Artifact-Authority-Registry]]
+
+---
+
+## Reader policy
+
+Even when an artifact verifies and an authority recognizes it, a reader policy may still hide or label it.
+
+Reader policy controls visibility.
+
+---
+
+## Technical details
+
+- `kristal-docs-v5/01-core-spec/signatures-trust.md`
+- `kristal-docs-v5/01-core-spec/authority-recognition.md`
+- `kristal-docs-v5/02-schemas/authority-recognition.schema.json`
+- `kristal-docs-v5/02-schemas/authority-registry.schema.json`

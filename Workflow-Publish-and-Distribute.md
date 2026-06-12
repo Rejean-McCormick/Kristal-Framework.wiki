@@ -1,94 +1,84 @@
 # Workflow: Publish & Distribute
 
-This workflow covers how a validated Kristal becomes something you can **share and deploy**: packaging, publishing, distribution, and the handoff to activation.
+Publishing makes Kristal artifacts available. Distribution moves them across stores, mirrors, clients, or platforms.
+
+Publishing does not by itself make every assertion validated, recognized, or visible.
 
 ---
 
-## Goal
+## What can be published
 
-- Produce a **versioned, distributable release** of a Kristal
-- Ensure consumers can **verify** what they received
-- Enable **safe rollout** and **safe rollback**
+A publisher may publish:
 
----
-
-## Inputs
-
-Typically:
-- A successfully built **Exchange**
-- One or more **Validation Reports** (schema/profile checks)
-- Optionally a **Runtime Pack** (if distribution is pack-first)
-
----
-
-## Outputs
-
-- A published artifact set (Exchange and/or Runtime Pack) in a distribution channel
-- A clear “what’s current” pointer (index/registry/feed)
-- Metadata for operations (release notes, compatibility notes)
+- Working Exchanges;
+- Reference Exchanges;
+- Validation Reports;
+- Authority Recognition artifacts;
+- Authority Registries;
+- Shard Manifests;
+- Federation Manifests;
+- Runtime Packs;
+- Reader Policies;
+- Revocation lists;
+- test vectors and examples.
 
 ---
 
-## Steps (high level)
+## Publication metadata
 
-### 1) Assign a release identity
-- Choose a release name/version (human-readable)
-- Record lineage (what Exchange/Pack is being released)
+Published artifacts should preserve:
 
-### 2) Package for distribution
-- Ensure the artifact set is complete (no missing referenced files)
-- Include the manifests and any verification material (hashes/signatures)
-
-### 3) Publish
-- Upload/push to the chosen channel (repo, registry, object storage, etc.)
-- Publish a pointer/index so consumers can discover the release
-
-### 4) Validate the published form (post-publish checks)
-- Consumer-style verification (download + verify + dry-run activate)
-- Confirm expected capabilities and compatibility notes are correct
-
-### 5) Announce and roll out
-- Communicate what changed (new features, scope changes, compatibility)
-- Roll out through your standard deployment process
+- artifact status;
+- content hashes;
+- signatures where applicable;
+- validation references;
+- authority recognition references;
+- reader policy references;
+- scope;
+- lineage;
+- revocation references.
 
 ---
 
-## Verification and “fail-closed” behavior
+## Working vs reference publication
 
-If the published artifacts declare integrity/trust signals:
-- consumers should verify them before activation
-- failures (missing files, hash mismatch, invalid signatures) should block activation
+A Working Artifact may be published for review, research, staging, or collaboration.
 
----
-
-## Distribution patterns
-
-### Exchange-first
-- Publish Exchange as the primary deliverable
-- Runtime Packs are generated per environment (or later)
-
-### Pack-first
-- Publish Runtime Packs as the deployable units
-- Exchange remains the source-of-truth and audit trail
-
-### Federated distribution (multi-publisher)
-- Multiple shards are published independently
-- A curator publishes a federation root that composes them
-
-See: [Federation & Curation](Workflow-Federation-and-Curation)
+A Reference Artifact should indicate the authority channel, recognition status, scope, validation policy, and certainty metadata that support its reference use.
 
 ---
 
-## Operational notes
+## Distribution checks
 
-- Prefer atomic publish operations (avoid partial releases)
-- Keep at least one previous “known-good” release available for rollback
-- Treat policy changes (ordering/index formats) as release-significant
+Consumers should enforce required verification when declared:
 
-See: [Release Strategy](Operations-Release-Strategy)
+- hash checks;
+- signature checks;
+- trust root checks;
+- revocation checks;
+- compatibility checks;
+- downgrade/rollback rules;
+- reader policy constraints.
 
 ---
 
-## Tech details
+## Konnaxion role
 
-This wiki stays high level. For exact artifact formats and distribution contracts, refer to the technical docs in the main repository.
+Konnaxion distribution flows may manage:
+
+- artifact retrieval;
+- manifest resolution;
+- signature verification;
+- activation pointers;
+- runtime pack delivery;
+- cache and rollback state;
+- reader-policy-selected access.
+
+---
+
+## Related pages
+
+- [[Workflow-Activate-Rollback-Downgrade]]
+- [[Artifact-Runtime-Pack]]
+- [[Artifact-Federation-Manifest]]
+- [[Operations-Release-Strategy]]

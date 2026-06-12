@@ -1,73 +1,98 @@
 # Artifacts
 
-Kristal produces a small set of standard artifacts that can be verified, distributed, and composed. This page is a map of **what exists**, **what it’s for**, and **when you’ll see it**.
+Kristal v5 produces a small set of standard artifacts that can be verified, distributed, queried, composed, and interpreted under reader policy.
 
-> This wiki stays high-level. For exact fields and schemas, follow the “Tech details” links on each artifact page.
+This page is a map of what exists, what it is for, and when you see it.
+
+> This wiki stays high-level. For exact fields and schemas, use `kristal-docs-v5/02-schemas/` and the examples in `kristal-docs-v5/10-examples/`.
 
 ---
 
-## Core artifacts (most workflows)
+## Core artifacts
+
+### Structured Epistemic State
+
+**What it is:** the normative v5 input unit. It represents assertions with scope, status, certainty, provenance, evidence, validation, and authority metadata.
+
+**When you get it:** before compilation, after extraction/resolution, or as an explicit submitted state.
 
 ### Exchange
-**What it is:** the portable bundle of curated knowledge for a build.  
-**When you get it:** every time you compile a Kristal.  
-**Used by:** validators, distributors, pack builders, offline consumers.
+
+**What it is:** a compiled working or reference artifact.
+
+**When you get it:** after compiling a Structured Epistemic State or equivalent accepted input.
 
 See: [[Artifact-Exchange]]
 
 ### Validation Report
-**What it is:** evidence that required checks passed (core rules + any profiles).  
-**When you get it:** whenever you validate an Exchange or derived artifact.  
-**Used by:** offline verification, CI gating, federation consumers.
+
+**What it is:** scoped validation findings for an assertion, artifact, shard, dataset, runtime pack, reader policy, federation, or authority surface.
 
 See: [[Artifact-Validation-Report]]
 
 ### Runtime Pack
-**What it is:** a query-optimized package built from an Exchange (indexes, bitmaps, policies).  
-**When you get it:** when you prepare a Kristal for serving/query.  
-**Used by:** query engines and serving systems.
+
+**What it is:** an offline/query-optimized package derived from an Exchange or shard set.
 
 See: [[Artifact-Runtime-Pack]]
 
 ---
 
-## Federation artifacts (multi-publisher / scoped delivery)
+## Federation artifacts
 
 ### Shard Manifest
-**What it is:** a manifest that describes a scoped shard (domain/time/authority), with integrity and validation references.  
-**When you get it:** when you publish scoped Kristals (by domain, authority, tenant, etc.).  
-**Used by:** federation builders/consumers.
+
+**What it is:** a manifest for a scoped shard, including scope, integrity, validation, and authority-channel metadata.
 
 See: [[Artifact-Shard-Manifest]]
 
 ### Federation Manifest
-**What it is:** a deterministic composition of multiple shards into one “federated Kristal”.  
-**When you get it:** when a curator publishes a composed view across multiple shards/publishers.  
-**Used by:** consumers who want a single entry point with policy-driven composition.
+
+**What it is:** a deterministic composition of shards, authority channels, validation policies, reader policies, and disagreement-preserving composition rules.
 
 See: [[Artifact-Federation-Manifest]]
 
 ### Authority Registry
-**What it is:** pinned trust policy data (trust roots + rules) used to decide which authorities are acceptable for which scopes.  
-**When you get it:** when you operate multi-authority or multi-publisher systems.  
-**Used by:** federation verification and policy enforcement.
+
+**What it is:** the artifact that defines authority channels, trust roots, recognition policies, validation policies, revocation rules, and scope rules.
 
 See: [[Artifact-Authority-Registry]]
 
 ---
 
-## Typical dependency graph (conceptual)
+## Supporting artifact families
 
-- **Exchange** → validated by → **Validation Report**
-- **Exchange** → compiled into → **Runtime Pack**
-- **Shard Manifest** references → shard Exchange + validation evidence + authority seals
-- **Federation Manifest** references → shard manifests (and optionally their seals)
-- **Authority Registry** guides → verification and acceptance rules for shards/federations
+Kristal v5 also uses or may reference:
+
+- Authority Recognition artifacts
+- Reader Policies
+- Revocations
+- Review bundles
+- Transparency log entries
+- Query contracts
+- Runtime pack manifests
+- Test vectors
+
+---
+
+## Conceptual dependency graph
+
+```text
+Structured Epistemic State -> Exchange
+Exchange -> Runtime Pack
+Exchange / Shard / Assertion -> Validation Report
+Authority Channel -> Authority Recognition
+Shard Manifest -> Exchange or shard payload
+Federation Manifest -> Shard Manifests + authority registry + reader policies
+Reader Policy -> visible/queryable/renderable subset
+```
 
 ---
 
 ## How to choose what you need
 
-- If you just want “a Kristal you can query”: **Exchange + Runtime Pack (+ Validation Report)**
-- If you need offline trust / audit: **add Validation Reports + signatures**
-- If you need multiple publishers or scoped sources: **add Shards + Federation + Authority Registry**
+- If you want to compile structured work: **Structured Epistemic State + Exchange**
+- If you want to evaluate status: **Validation Report**
+- If you want offline query: **Runtime Pack**
+- If you want multi-authority composition: **Shard Manifest + Federation Manifest + Authority Registry**
+- If you want controlled visibility: **Reader Policy**

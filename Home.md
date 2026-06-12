@@ -1,79 +1,85 @@
 # Kristal Framework — Wiki
 
-Kristal is a framework for producing, validating, distributing, and querying **deterministic knowledge artifacts** (“Kristals”) that remain **offline-correct** and **fail-closed** when integrity/trust signals are present.
+Kristal v5 is a deterministic, portable epistemic artifact system.
 
-This wiki is **product/usage oriented**: what Kristal does, the main artifacts, and the workflows. Technical specifications live in the docs repo and are linked when needed.
+It compiles **Structured Epistemic States** into immutable, verifiable, queryable artifacts while keeping validation scoped, authority plural, certainty explicit, reader policy selectable, and disagreement preserved.
+
+This wiki is product and usage oriented. Normative requirements, JSON Schemas, examples, and conformance rules live in the technical docs under:
+
+```text
+C:\mycode\Kristal\kristal-framework\docs\Technical-Reference\kristal-docs-v5
+```
 
 ---
 
 ## Start here
 
-- **Quickstart (end-to-end):** [Quickstart](Quickstart)
-- **Glossary:** [Glossary](Glossary)
-- **What is Kristal (mental model):** [Concepts & Mental Model](Concepts-and-Mental-Model)
+- **Quickstart:** [[Quickstart]]
+- **What is Kristal:** [[What-is-Kristal]]
+- **Mental model:** [[Concepts-and-Mental-Model]]
+- **Glossary:** [[Glossary]]
 
 ---
 
-## What you can do with Kristal
+## What Kristal v5 does
 
-- Build a Kristal from sources (claims → resolved claims → exchange artifact)
-- Validate outputs (schema/profile checks, integrity)
-- Publish and distribute artifacts (versioned, rollbacks supported)
-- Query locally or via services (capabilities + pagination)
-- Compose multiple publishers (sharding + federation)
+Kristal v5 lets teams:
 
----
-
-## Core concepts
-
-- [Identity & Determinism](Identity-and-Determinism)
-- [Trust, Authority & Signatures](Trust-Authority-and-Signatures)
-- Shards & Federations (overview): [Federation & Curation](Workflow-Federation-and-Curation)
+- compile structured epistemic work into portable artifacts;
+- preserve provenance, evidence, scope, certainty, validation, and authority metadata;
+- distribute artifacts that can be verified offline;
+- query or render selected material under explicit reader policy;
+- federate multiple authority channels without erasing disagreement;
+- operate rollouts, rollback, and compatibility checks safely.
 
 ---
 
-## Artifacts (what exists on disk / in distribution)
+## Core distinction
 
-- [Exchange](Artifact-Exchange)
-- [Runtime Pack](Artifact-Runtime-Pack)
-- [Validation Report](Artifact-Validation-Report)
-- [Shard Manifest](Artifact-Shard-Manifest)
-- [Federation Manifest](Artifact-Federation-Manifest)
-- [Authority Registry](Artifact-Authority-Registry)
+Kristal v5 keeps these concepts separate:
 
----
+```text
+artifact existence
+≠ artifact integrity
+≠ assertion status
+≠ certainty level
+≠ validation status
+≠ authority recognition
+≠ reader visibility
+≠ runtime activation
+```
 
-## Workflows (how teams use it)
-
-- [Build & Validate](Workflow-Build-and-Validate)
-- [Publish & Distribute](Workflow-Publish-and-Distribute)
-- [Activate, Rollback & Downgrade](Workflow-Activate-Rollback-Downgrade)
-- [Subsets (Recipes)](Workflow-Subsets-Recipes)
-- [Federation & Curation](Workflow-Federation-and-Curation)
+An artifact can be signed, content-addressed, reproducible, and queryable while still containing assertions that are hypothetical, disputed, fictional, mythological, low-certainty, rejected by one authority channel, recognized by another, or hidden by a reader policy.
 
 ---
 
-## Query
+## Core artifacts
 
-- [Query Basics](Query-Basics)
-- [Pagination & Capabilities](Query-Pagination-and-Capabilities)
-
----
-
-## Operations
-
-- [Release Strategy](Operations-Release-Strategy)
-- [Observability & Troubleshooting](Operations-Observability-and-Troubleshooting)
-- [Compatibility (v3 / v3.1)](Operations-Compatibility)
+- [[Artifact-Exchange]] — compiled working or reference artifact
+- [[Artifact-Runtime-Pack]] — offline/query-optimized runtime artifact
+- [[Artifact-Validation-Report]] — scoped validation results and findings
+- [[Artifact-Shard-Manifest]] — scoped shard pointer with authority and validation metadata
+- [[Artifact-Federation-Manifest]] — composition across shards and authority channels
+- [[Artifact-Authority-Registry]] — scoped authority channels, trust roots, and rules
 
 ---
 
-## FAQ
+## Core workflows
 
-- [FAQ](FAQ)
+- [[Workflow-Build-and-Validate]]
+- [[Workflow-Publish-and-Distribute]]
+- [[Workflow-Activate-Rollback-Downgrade]]
+- [[Workflow-Subsets-Recipes]]
+- [[Workflow-Federation-and-Curation]]
 
 ---
 
-## Tech specs (for implementers)
+## Technical docs
 
-If you need exact schemas, normative rules, or conformance requirements, refer to the technical docs in the main repository (not the wiki).
+For exact fields, schemas, conformance requirements, test vectors, and examples, use:
+
+- `kristal-docs-v5/00-overview/`
+- `kristal-docs-v5/01-core-spec/`
+- `kristal-docs-v5/02-schemas/`
+- `kristal-docs-v5/09-test-vectors/`
+- `kristal-docs-v5/10-examples/`

@@ -1,57 +1,51 @@
 # Operations
 
-This section is about running Kristal safely in real environments: releases, observability, troubleshooting, and compatibility.
+Kristal operations cover release, distribution, activation, rollback, compatibility, observability, and troubleshooting.
 
-The wiki stays practical and avoids repeating full specs. Where needed, we link to the technical docs.
+The operational model preserves the v5 separations:
 
----
-
-## What “good operations” looks like
-
-- Releases are **versioned**, **verifiable**, and **rollbackable**
-- Activation is **atomic** (either the new artifact is fully active or nothing changes)
-- Verification is **fail-closed** when integrity/trust signals are present
-- You can answer: *what is running, where did it come from, and can we reproduce it?*
-- Query behavior is stable and aligned with declared capabilities
-
----
-
-## Core operational workflows
-
-- **Release / rollout:** publish → validate published form → activate → monitor  
-  See: [Release Strategy](Operations-Release-Strategy)
-
-- **Rollback / downgrade:** revert to a known-good artifact quickly and safely  
-  See: [Activate, Rollback & Downgrade](Workflow-Activate-Rollback-Downgrade)
-
-- **Incident response:** detect → mitigate → verify integrity → restore service  
-  See: [Observability & Troubleshooting](Operations-Observability-and-Troubleshooting)
+```text
+artifact existence
+≠ artifact integrity
+≠ validation status
+≠ authority recognition
+≠ reader visibility
+≠ runtime activation
+```
 
 ---
 
-## What to monitor (high level)
+## Main operations pages
 
-- Build success rate and stage durations
-- Validation failures (top reasons, trends)
-- Publish/activate success and rollback frequency
-- Query latency and error rate by capability
-- Cache/index health (if applicable)
+- [[Operations-Release-Strategy]]
+- [[Operations-Observability-and-Troubleshooting]]
+- [[Operations-Compatibility]]
 
 ---
 
-## Compatibility
+## Operational responsibilities
 
-Operations should treat compatibility as a first-class concern:
-- v3 vs v3.1 behaviors (activation, modules, patches)
-- schema/profile versioning
-- “what breaks cache / what breaks rollback”
+Operators should ensure:
 
-See: [Compatibility (v3 / v3.1)](Operations-Compatibility)
+- artifacts are published with stable identity;
+- required hashes and signatures verify;
+- revocations are applied;
+- activation is atomic;
+- rollback is available;
+- reader policy is enforced;
+- authority and scope labels are preserved;
+- Runtime Packs preserve validation and certainty labels;
+- monitoring surfaces integrity, validation, activation, and query failures separately.
 
 ---
 
-## Next pages
+## What operations must not do
 
-- [Release Strategy](Operations-Release-Strategy)
-- [Observability & Troubleshooting](Operations-Observability-and-Troubleshooting)
-- [Compatibility (v3 / v3.1)](Operations-Compatibility)
+Operations should not:
+
+- treat working artifacts as reference artifacts without recognition;
+- hide validation scope;
+- flatten authority channels;
+- strip certainty labels;
+- expose rejected or revoked material when policy blocks it;
+- present scoped validation as universal truth.

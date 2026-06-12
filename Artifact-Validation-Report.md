@@ -1,47 +1,84 @@
 # Artifact: Validation Report
 
-## What it is
-A **Validation Report** is the artifact that records *what was validated*, *which rules/profiles were applied*, and *what the outcome was* for a given build/output. It’s the traceable proof that an Exchange (or shard) met the expected checks at the time it was produced.
+A **Validation Report** records a scoped validation decision and the findings behind it.
 
-## When you’ll see it
-Typically produced during the **Build & Validate** workflow, before publishing/distribution.
+It does not turn a claim into universal truth. It records what was evaluated, by whom or by which validator, under which policy, for which scope, with which result.
 
-Common triggers:
-- CI / pipeline gating (“only publish if validation passes”)
-- Publisher policy (“recognized authority requires extra checks”)
-- Federation consumption (“accept shard only if certain validations passed”)
+---
 
-## What it’s used for
-- **Fail-closed verification** when a manifest declares that certain validations are required
-- Debugging and audit: *why did this build pass/fail?*
-- Federation policy: deciding whether a shard is acceptable under a trust/authority rule-set
+## What it can validate
 
-## What it contains (human view)
-At a high level, a Validation Report answers:
+A Validation Report may target:
 
-- **Target**: which artifact/build the report refers to (IDs + build correlation)
-- **Validator tooling**: what validator ran, version/config
-- **Profiles executed**: which validation profiles were applied (e.g., SHACL, ShEx, schema checks, RDFC)
-- **Results**: pass/fail + summary counts + key errors/warnings
-- **Integrity**: hashes/signatures (optional but recommended for distribution/archival)
+- an assertion;
+- a Structured Epistemic State;
+- an Exchange;
+- a shard;
+- a Federation Manifest;
+- a Runtime Pack;
+- a dataset;
+- a reader policy;
+- a validation policy;
+- an authority channel.
 
-## Who consumes it
-- Publishers (to gate publishing)
-- Distributors/activators (to enforce “only verified artifacts go live”)
-- Federation consumers (to enforce authority policies and trust requirements)
-- Operators (to diagnose failures, regressions, mismatched configs)
+---
+
+## What it records
+
+At a high level, it records:
+
+- target artifact or assertion;
+- target level;
+- scope;
+- issuer authority channel;
+- validation policy reference;
+- validation status;
+- certainty level;
+- `validated_as` classification;
+- findings;
+- evidence and provenance references;
+- authority recognition references;
+- warnings and errors;
+- signatures when applicable.
+
+---
+
+## Common validation statuses
+
+- `not_evaluated`
+- `in_review`
+- `validated`
+- `conditionally_validated`
+- `disputed`
+- `rejected`
+- `revoked`
+
+---
+
+## Why it matters
+
+Validation Reports make it possible to show readers:
+
+- validated as what;
+- by whom;
+- under which policy;
+- for which scope;
+- with what certainty;
+- with what evidence;
+- with what limitations.
+
+---
 
 ## Relationship to other artifacts
-- **Exchange / Shard Manifest**: may include references to one or more Validation Reports as evidence.
-- **Runtime Pack**: may be produced only after validations pass (policy-dependent).
-- **Authority Registry / Policies**: can require specific validations for specific scopes.
 
-## Practical guidance
-- Treat Validation Reports as **first-class evidence**: store them alongside the artifacts they validate.
-- If you have a strict pipeline, make validation references **mandatory** for publish/activate steps.
-- Keep reports small: store detailed logs as external references when possible, but keep a reliable summary in the report.
+- Exchanges and Shards may reference Validation Reports.
+- Federation Manifests may require Validation Reports for included shards.
+- Reader Policies may expose only assertions with matching validation status.
+- Runtime Packs must preserve validation labels when materializing indexes.
 
-## Tech details
-- JSON schema: `kristal-docs-v4/02-schemas/validation-report.schema.json`
-- Example: `kristal-docs-v4/10-examples/validation-report.example.json`
-- Related: `kristal-docs-v4/01-core-spec/signatures-trust.md`
+---
+
+## Technical details
+
+- Schema: `kristal-docs-v5/02-schemas/validation-report.schema.json`
+- Example: `kristal-docs-v5/10-examples/validation-report.example.json`

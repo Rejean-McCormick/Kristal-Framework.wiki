@@ -1,81 +1,91 @@
 # What is Kristal?
 
-Kristal is a framework for producing and operating **deterministic knowledge artifacts** (“Kristals”) that can be **validated, distributed, and queried** reliably—even when offline.
+Kristal v5 is a deterministic, portable epistemic artifact system.
 
-A Kristal is not “a database”. It is a **portable artifact** with:
-- a stable identity,
-- explicit inputs and build metadata,
-- integrity and (optionally) trust signals,
-- and predictable query behavior once activated.
+It compiles structured epistemic work into immutable, verifiable, queryable artifacts while preserving the labels needed to understand what each assertion is, who recognizes it, how certain it is, and which reader policies may expose it.
 
 ---
 
-## Why Kristal exists
+## One-sentence definition
 
-Most knowledge systems fail in at least one of these ways:
-- results depend on hidden runtime state (non-deterministic)
-- you cannot reproduce the same artifact from the same inputs
-- you cannot verify what you received (integrity/trust gaps)
-- you cannot safely roll forward/backward across versions
-
-Kristal is designed to make these properties **first-class**:
-- deterministic builds (reproducibility)
-- content-addressed identity
-- fail-closed verification when declared
-- operationally safe distribution (activation/rollback)
+> Kristal v5 compiles Structured Epistemic States into portable and verifiable artifacts while keeping validation scoped, authority plural, certainty explicit, reader policy selectable, and disagreement preserved.
 
 ---
 
-## What a Kristal enables (high level)
+## What Kristal is for
 
-- **Build** a Kristal from upstream sources
-- **Validate** it with schemas/profiles
-- **Publish** it as a versioned artifact
-- **Activate** it into a runtime environment (locally or in services)
-- **Query** it with declared capabilities
-- **Evolve** it safely (patches, rollbacks, compatibility rules)
+Kristal is useful when you need to:
 
----
-
-## Core building blocks
-
-### Artifacts
-Kristal workflows revolve around a small set of artifacts you can store, move, and verify:
-- Exchange
-- Runtime Pack
-- Validation Report
-- (Optional) Shard Manifest, Federation Manifest, Authority Registry
-
-See: [Artifacts](Artifacts)
-
-### Workflows
-Workflows describe how teams operationalize Kristal:
-- Build & Validate
-- Publish & Distribute
-- Activate, Rollback & Downgrade
-- Subsets (Recipes)
-- Federation & Curation
-
-See: [Workflows](Workflows)
-
-### Concepts
-These concepts show up everywhere:
-- **Identity & determinism:** what “same inputs → same artifact” means in practice  
-  See: [Identity & Determinism](Identity-and-Determinism)
-- **Trust & authority:** who can sign, how trust roots are used, and what “fail-closed” means  
-  See: [Trust, Authority & Signatures](Trust-Authority-and-Signatures)
+- preserve provenance and evidence across compilation;
+- make artifacts reproducible and content-addressed;
+- validate claims, corpora, datasets, or artifacts under scoped policies;
+- recognize authority without pretending that one authority is universal;
+- publish offline-verifiable artifacts;
+- query selected material under explicit reader policies;
+- federate multiple sources without flattening disagreement.
 
 ---
 
-## Where to go next
+## What Kristal is not
 
-- If you want an end-to-end path: [Quickstart](Quickstart)
-- If you want the mental model: [Concepts & Mental Model](Concepts-and-Mental-Model)
-- If you want to understand the artifacts: [Artifacts](Artifacts)
-- If you want to operate Kristal in production: [Operations](Operations)
+Kristal is not a single global truth database.
+
+It does not say that every assertion inside an artifact is universally true.
+
+A Kristal may contain:
+
+- hypotheses;
+- claims;
+- sourced statements;
+- high-confidence facts;
+- institutional references;
+- publisher declarations;
+- legal or policy positions;
+- mythological corpora;
+- fictional corpora;
+- symbolic models;
+- disputed positions;
+- rejected or retracted claims.
+
+The system’s job is to prevent status confusion.
 
 ---
 
-## Technical details
+## Core rule
 
-This wiki intentionally avoids repeating full specifications. For exact schemas and normative rules, refer to the technical docs in the main repository.
+A Kristal may contain uncertain, disputed, fictional, mythological, speculative, incomplete, or erroneous assertions.
+
+A Kristal must not present an assertion as validated outside the authority channel, scope, certainty level, and validation policy that support that status.
+
+---
+
+## Core pipeline
+
+```text
+Signal / Draft / Dataset / Submission
+-> Structured Epistemic State
+-> Compile
+-> Working Artifact
+-> Review / Validation / Attestation / Federation
+-> Authority Recognition
+-> Reference Artifact
+-> Distribution / Runtime Pack / Reader Policy
+```
+
+---
+
+## Reader policy matters
+
+Readers do not have to see everything inside an artifact.
+
+A reader policy can select only:
+
+- reference material;
+- validated material;
+- high-certainty material;
+- research material;
+- creative or mythological material;
+- all material with labels;
+- a custom combination.
+
+A validated-only policy does not mean “universal truth.” It means visible assertions satisfy that policy’s validation, authority, certainty, and scope filters.

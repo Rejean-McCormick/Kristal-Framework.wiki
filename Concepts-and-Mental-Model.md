@@ -1,90 +1,113 @@
 # Concepts & Mental Model
 
-This page explains Kristal in “system terms”: what the pieces are, how they fit, and what guarantees you should expect.
+This page explains Kristal v5 in system terms: what the pieces are, how they fit, and what guarantees you should expect.
 
 ---
 
-## The mental model in one sentence
+## Mental model in one sentence
 
-**Kristal turns messy upstream data into a portable, verifiable, deterministic artifact that you can safely distribute and query.**
+Kristal turns structured epistemic work into portable, verifiable artifacts without confusing existence, integrity, validation, authority, certainty, or reader visibility.
 
 ---
 
 ## The core loop
 
-1. **Ingest** upstream sources (snapshots, dumps, feeds)
-2. **Compile** them into normalized internal representations
-3. **Validate** structure and invariants (schemas + profiles)
-4. **Package** outputs into distributable artifacts
-5. **Distribute** and **activate** into a runtime environment
-6. **Query** with declared capabilities
-7. **Evolve** safely (new versions, patches, rollback)
+1. **Collect** signals, drafts, datasets, submissions, or extracted claims.
+2. **Represent** them as a Structured Epistemic State.
+3. **Compile** them into a Working Artifact.
+4. **Validate** assertions, datasets, artifacts, or shards under scoped policies.
+5. **Recognize** authority for declared scopes.
+6. **Publish** working or reference artifacts.
+7. **Package** Runtime Packs for offline/query use.
+8. **Read/query/render** through explicit reader policies.
+9. **Evolve** through versions, forks, revocations, rollback, and federation.
 
 ---
 
-## Key concepts
+## The separation that matters
 
-### Kristal
-A “Kristal” is the unit you build and operate. Practically, it is represented by one or more artifacts (Exchange, Runtime Pack, etc.) that have stable identity and verification signals.
+```text
+artifact existence
+≠ artifact integrity
+≠ assertion status
+≠ certainty level
+≠ validation status
+≠ authority recognition
+≠ reader visibility
+≠ runtime activation
+```
 
-### Exchange vs Runtime Pack
-- **Exchange**: the distributable “bundle” that represents the knowledge payload and its metadata.
-- **Runtime Pack**: an optimized package for execution and query (indexes, layouts, policies), derived from Exchange and meant for fast activation.
+This is the core of Kristal v5.
 
-### Validation
-Validation is how consumers gain confidence:
-- schema validity (shape of files / manifests)
-- profile conformance (rules and higher-level invariants)
-- integrity checks (hashes/signatures when present)
-
-### Identity
-Identity answers: “What exactly is this artifact?”
-- In Kristal, identity is tied to the content (and the rules used to canonicalize/hash it).
-- Identity enables dedup, caching, reproducibility checks, and safe rollbacks.
-
-See: [Identity & Determinism](Identity-and-Determinism)
-
-### Determinism
-Determinism answers: “If we rebuild from the same inputs under the same policies, do we get the same thing?”
-- Determinism is recorded explicitly (inputs, build config, portable policies).
-- Consumers can demand determinism as a gate.
-
-### Trust & Authority
-Trust answers: “Who is allowed to assert what?”
-- Signatures attest integrity and/or authority.
-- Trust roots and policies decide which signatures are accepted for a given scope.
-
-See: [Trust, Authority & Signatures](Trust-Authority-and-Signatures)
+An artifact may be technically valid and still contain uncertain, disputed, fictional, mythological, speculative, or rejected assertions.
 
 ---
 
-## Composition (advanced)
+## Structured Epistemic State
 
-### Shards
-A **shard** is a scoped Kristal artifact (e.g., “only domain X, only time window Y”) that can be validated and sealed independently.
+The Structured Epistemic State is the normative input unit for Kristal v5.
 
-### Federations
-A **federation** composes multiple shards into a single view without rewriting the shards.
-- The federation declares how composition is done (policy) and can be published by a curator.
-- Verification remains fail-closed: each shard still must verify on its own terms.
+It can contain assertions, provenance, evidence, certainty, validation metadata, authority references, scope, and lineage.
 
-See: [Federation & Curation](Workflow-Federation-and-Curation)
+`Claim-IR` may still be used by extractors and resolvers, but it is not the universal required input boundary.
 
 ---
 
-## What “fail-closed” means (practically)
+## Working vs Reference artifacts
 
-If an artifact declares integrity/trust signals, a consumer should treat verification failure as a hard stop:
-- missing referenced files
-- hash mismatches
-- invalid signatures (or unacceptable authorities, when policy is present)
+A **Working Artifact** is compiled, portable, and queryable. It may contain unvalidated or disputed material if those states are explicit.
+
+A **Reference Artifact** is recognized for a declared scope by one or more authority channels.
+
+Reference does not mean universal certainty or universal agreement.
 
 ---
 
-## How to read the wiki
+## Validation
 
-- Use **Artifacts** when you need to know “what exists” and “who consumes it”.
-- Use **Workflows** when you need to know “how teams operate it”.
-- Use **Operations** when you need “how to run it safely”.
+Validation is scoped. It answers questions like:
 
-Next: [Quickstart](Quickstart)
+- What was evaluated?
+- Which validation policy applied?
+- Which authority channel issued the validation?
+- What status was assigned?
+- What certainty level and `validated_as` classification apply?
+- Which evidence supports the result?
+
+Validation can apply to assertions, artifacts, datasets, shards, runtime packs, reader policies, and federations.
+
+---
+
+## Authority
+
+Authority is plural.
+
+Different authority channels may recognize different assertions, corpora, policies, or reference artifacts for different scopes.
+
+Federation must preserve those authority labels rather than merging everything into a single undifferentiated truth layer.
+
+---
+
+## Reader policy
+
+Reader policy determines what a reader, runtime, query, export, or renderer may expose.
+
+Examples:
+
+- `reference_only`
+- `validated_only`
+- `high_certainty_only`
+- `research`
+- `creative`
+- `all_with_labels`
+- `custom`
+
+---
+
+## Integrity
+
+Integrity protects artifacts. It does not decide whether every assertion is true.
+
+Hashes, signatures, trust roots, and reproducibility checks answer whether an artifact is the artifact it claims to be.
+
+They do not erase uncertainty, disagreement, fiction, mythology, or scoped validation labels.

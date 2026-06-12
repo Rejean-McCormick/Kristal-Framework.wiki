@@ -1,85 +1,86 @@
 # Workflow: Federation & Curation
 
-Federation lets you **compose multiple authoritative shards** into a single consumable view without forcing a monolithic rebuild. Curation is the human/process layer that decides **which shards to include** and **how conflicts are resolved**.
+Federation composes shards from multiple scopes, publishers, or authority channels without rewriting them into a single flattened status.
 
-## Goal
-Produce a **Federation Manifest** that:
-- references a set of shard artifacts (by identity)
-- declares deterministic composition rules
-- can be verified offline (integrity + authority checks)
+Curation selects and labels material. It does not erase disagreement.
 
-## When you use this
-Use federation when:
-- different publishers are authoritative for different scopes (domains/subdomains)
-- you want independent update cadence per scope
-- you need a curated “best view” built from multiple sources
+---
 
-If you have only one publisher and one Exchange, federation is optional.
+## When to federate
 
-## Inputs
-- A set of **Shard Manifests** (or shard Exchange references) with known identities
-- Optional **Authority Registry** (pinned policy data describing who is valid for what scope)
-- A curation decision (which shards, which precedence rules)
+Use federation when you need:
 
-## Outputs
-- **Federation Manifest** (the root composition artifact)
-- Optional: a “federation runtime pack” or index for distribution (deployment choice)
+- multiple publishers;
+- multiple authority channels;
+- scoped domains or subdomains;
+- independent update cadence;
+- tenant-specific views;
+- reference and working material side by side;
+- reader-policy-selected visibility;
+- preserved disagreement.
 
-## Step-by-step
+---
 
-### 1) Collect candidate shards
-- Gather shard identities from publishers you intend to include
-- Ensure each shard declares its scope clearly
-- Ensure you can fetch the shard artifacts offline (or pin them in distribution)
+## Federation inputs
 
-### 2) Verify each shard (fail-closed)
-For every shard:
-- verify declared integrity (hash/signatures)
-- verify required validations passed (validation reports)
-- if authority policy is enabled:
-  - check the shard’s authority is permitted for the shard scope (via pinned registry)
+Typical inputs:
 
-Only verified shards should proceed to composition.
+- Shard Manifests;
+- shard Exchanges;
+- Validation Reports;
+- Authority Recognition artifacts;
+- Authority Registry;
+- Reader Policies;
+- Composition Policy.
 
-### 3) Define composition policy (deterministic)
-Decide rules such as:
-- precedence by authority class (recognized > personal)
-- precedence by scope specificity (subdomain overrides domain)
-- tie-breaking rules (publisher priority list, newest shard, explicit deny/allow)
+---
 
-The key requirement: the same input shards + same policy => same composed result.
+## Composition
 
-### 4) Build the Federation Manifest
-Include:
-- federation identity metadata
-- the list of shards (with references + integrity hints)
-- the composition policy
-- optional trust hints (if you publish guidance to consumers)
+A Federation Manifest records composition rules.
 
-### 5) Sign / seal the federation root
-- The curator/publisher signs the federation manifest
-- This signature attests: “this is the intended composition”
-- It does **not** replace shard authority—shards remain authoritative for their scopes
+The recommended default conflict behavior is:
 
-### 6) Publish and distribute
-Distribute:
-- Federation Manifest
-- referenced shard artifacts (or resolvable references)
-- pinned Authority Registry (if used)
+```text
+preserve_disagreement
+```
 
-## Operational guidance
-- Treat federation as an “index” over shards; keep it small and frequently updatable
-- Prefer pinned policy data for offline verification (avoid remote calls during verification)
-- Keep rollback paths: a federation root can move back to a previous shard set safely
+This means conflicting assertions can coexist when their authority channel, validation status, certainty level, validated-as classification, or scope differs.
 
-## Common pitfalls
-- Composing shards without verifying each shard (breaks trust guarantees)
-- Non-deterministic conflict resolution (consumers get inconsistent answers)
-- Using “trust hints” as policy (hints are not enforcement)
-- Not pinning policy/registry artifacts (verification depends on mutable data)
+---
 
-## Next pages
-- Artifact: Federation Manifest
-- Artifact: Authority Registry
-- Artifact: Shard Manifest
-- Workflow: Activate, Rollback & Downgrade
+## Curation
+
+A curator may select which shards are included and which reader policies are available.
+
+Curation must preserve:
+
+- source shard IDs;
+- authority channels;
+- validation references;
+- certainty levels;
+- `validated_as` labels;
+- scopes;
+- disagreement labels.
+
+---
+
+## Reader policy
+
+Different reader policies can expose different views of the same federation.
+
+For example:
+
+- reference-only science education view;
+- validated-only with labels;
+- research-all-with-labels;
+- creative/mythology view.
+
+---
+
+## Related pages
+
+- [[Artifact-Federation-Manifest]]
+- [[Artifact-Shard-Manifest]]
+- [[Artifact-Authority-Registry]]
+- [[Trust-Authority-and-Signatures]]

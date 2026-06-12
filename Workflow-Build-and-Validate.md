@@ -1,99 +1,96 @@
 # Workflow: Build & Validate
 
-This workflow describes how Kristal artifacts are produced and proven correct before distribution. It’s written for operators and integrators—not as a compiler spec.
+This workflow turns structured epistemic input into a compiled artifact and records validation findings without confusing validation with compilation.
 
-## Goal
-Produce a set of artifacts that are:
-- **Deterministic** (repeatable outputs under recorded policies)
-- **Verifiable** (integrity + validation evidence)
-- **Ready to publish** (safe for consumers to activate)
+---
 
 ## Inputs
+
 Typical inputs include:
-- Source snapshot (dataset dump, event stream snapshot, curated export)
-- Build configuration (policies that affect output shape)
-- Optional subset recipe (if producing a scoped or reduced Kristal)
 
-## Outputs (what you should expect)
-At minimum:
-- **Exchange** (the publishable unit)
+- Structured Epistemic State;
+- extractor outputs projected into Structured Epistemic State;
+- datasets;
+- institutional records;
+- research submissions;
+- local notes;
+- mythology or fiction corpora;
+- previous artifacts or shard inputs.
 
-Commonly:
-- **Runtime Pack** (optimized for query/render)
-- **Validation Report** (proof of checks)
-- Optional: **Shard Manifest** (if building a shard)
-- Optional: **Authority Registry** reference (if governed publishing is enabled)
+---
 
-## Step-by-step
+## Build
 
-### 1) Prepare the build
-- Select the source snapshot
-- Select configuration/policies (ordering, grouping, filters, etc.)
-- Decide whether you are producing:
-  - a full Exchange, or
-  - a scoped subset (recipe-driven), or
-  - a shard intended for federation
+The build step compiles input into a Working Exchange.
 
-**Output of this step:** a build plan you can reproduce.
+It should record:
 
-### 2) Build the Exchange
-- Run the compiler over the snapshot and config
-- Produce the Exchange artifact
-- Record build metadata needed for reproducibility
+- source references;
+- build ID;
+- compiler name and version;
+- configuration hash;
+- technical canonicalization profile;
+- hash target policy;
+- reproducibility-affecting policies;
+- lineage.
 
-**Key check:** the Exchange identity should be stable for the same inputs and policies.
+---
 
-### 3) Build the Runtime Pack (recommended)
-- Generate a runtime representation for query/render
-- Record any policies that affect runtime layout/behavior
-- Ensure the pack references the Exchange it was built from
+## Validate
 
-**Key check:** the Runtime Pack should be reproducible under the same inputs/policies.
+Validation may target:
 
-### 4) Validate (fail-closed where declared)
-Run the validations required by your environment, typically:
-- Structural/schema checks
-- Determinism/integrity checks
-- Profile validations (domain rules, RDF integrity, etc.)
+- assertions;
+- Structured Epistemic States;
+- Exchanges;
+- shards;
+- datasets;
+- Runtime Packs;
+- reader policies;
+- federation manifests.
 
-Produce a **Validation Report** that records:
-- which checks ran
-- which versions/tools were used
-- pass/fail status
-- integrity references (hashes) for artifacts being validated
+Validation produces Validation Reports.
 
-**Key check:** if integrity is declared, missing/mismatched evidence must fail closed.
+---
 
-### 5) Seal / sign (optional but recommended)
-If your environment uses signatures:
-- Sign the artifact(s) using a stable signing target
-- Ensure signatures and timestamps do not change the artifact identity
-- If sharding is enabled, ensure the shard authority is clear
+## Important v5 distinction
 
-### 6) Package for publish
-Prepare the publishable bundle:
-- Exchange (+ its manifests)
-- Runtime Pack
-- Validation Report(s)
-- Optional shard/federation/authority artifacts
+Validation is scoped.
 
-## Acceptance checklist (practical)
-Before publishing, confirm:
-- You can rebuild and get the same identities (under the same inputs/policies)
-- Validation reports exist and show pass for required checks
-- Integrity material verifies (hash/signatures)
-- Runtime Pack references the correct Exchange
-- If authority rules apply, the publisher is authorized for the scope
+A failed or incomplete validation does not necessarily mean the artifact cannot exist. It means the artifact or assertion must not be presented as validated outside the supporting policy, scope, certainty level, and authority channel.
 
-## Common failure modes
-- Non-deterministic ordering (IDs drift between builds)
-- Policy metadata missing (can’t reproduce)
-- “Best effort” validation (should be fail-closed if declared)
-- Runtime pack built from a different Exchange than advertised
+---
 
-## Next pages
-- Workflow: Publish & Distribute
-- Artifact: Exchange
-- Artifact: Runtime Pack
-- Artifact: Validation Report
-- Workflow: Activate, Rollback & Downgrade
+## Outputs
+
+Common outputs:
+
+- Working Exchange;
+- Validation Reports;
+- warnings and errors;
+- lineage records;
+- optional Authority Recognition artifacts;
+- optional Reference Exchange when recognition applies.
+
+---
+
+## Operational checklist
+
+- [ ] Is the input represented as or projected into Structured Epistemic State?
+- [ ] Are assertion statuses explicit?
+- [ ] Are certainty levels explicit?
+- [ ] Are validation policies declared?
+- [ ] Are authority channels declared where relevant?
+- [ ] Are scope fields present?
+- [ ] Are provenance and evidence references preserved?
+- [ ] Are build-affecting policies recorded?
+- [ ] Are Validation Reports emitted?
+
+---
+
+## Related pages
+
+- [[Artifact-Exchange]]
+- [[Artifact-Validation-Report]]
+- [[Trust-Authority-and-Signatures]]
+- [[Identity-and-Determinism]]

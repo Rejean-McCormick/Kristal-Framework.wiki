@@ -1,86 +1,80 @@
 # Artifact: Runtime Pack
 
-A **Runtime Pack** is the execution-optimized artifact derived from an Exchange. It is designed for **fast activation** and **predictable query performance** while preserving Kristal’s core guarantees (determinism, verifiability, safe rollout/rollback).
+A **Runtime Pack** is an offline-capable runtime/query artifact derived from an Exchange or shard set.
+
+It is optimized for activation and query performance while preserving the Kristal v5 labels needed for validation, certainty, authority, scope, provenance, and reader policy.
 
 ---
 
-## What it’s for
+## What it is for
 
 Use a Runtime Pack when you need to:
-- activate a Kristal into a runtime (local or service)
-- serve queries efficiently (indexes, layouts, precomputed structures)
-- standardize the “portable performance surface” (recorded policies)
-- support safe distribution (versioned packs, atomic activation, rollback)
+
+- activate a Kristal in a local or service runtime;
+- serve queries efficiently;
+- support offline operation;
+- record runtime policies that affect reproducibility;
+- preserve labels required by reader policies;
+- support safe rollout, rollback, and compatibility checks.
 
 ---
 
-## When it exists
+## What it contains conceptually
 
-A Runtime Pack is typically produced:
-- after an Exchange is built and validated
-- when you want to deploy/query the Kristal at scale
-- when you need stable, recorded policies for performance-relevant choices (ordering, grouping, filters, bitmap format, etc.)
+A Runtime Pack typically includes:
 
----
-
-## What it contains (at a high level)
-
-A Runtime Pack generally includes:
-- a **manifest** (what’s inside, how it was built, what policies were used)
-- **data files** (optimized layouts; e.g., columnar partitions)
-- **indexes / auxiliary structures** (bitmaps, membership filters, etc.)
-- **query contract info** (declared capabilities, limits, pagination behavior)
-- optional **integrity and signature material** (for verification and trust)
-
-This wiki keeps it conceptual; for exact fields see the technical docs.
+- manifest identity;
+- source Exchange or federation reference;
+- source artifact status;
+- data files;
+- indexes and auxiliary structures;
+- query contract reference;
+- reader policy references;
+- runtime policies;
+- validation and authority labels;
+- integrity and signature metadata.
 
 ---
 
-## Who produces it / who consumes it
+## What it must preserve
 
-**Produced by**
-- compiler/build pipeline (“pack builder” step)
+Runtime Pack construction must preserve or faithfully index:
 
-**Consumed by**
-- activation tooling (installer/launcher)
-- query engines
-- operational tooling (rollout, rollback, monitoring)
+- artifact status;
+- assertion status;
+- validation status;
+- certainty level;
+- `validated_as`;
+- authority channel;
+- recognition status;
+- scope;
+- provenance references;
+- evidence references;
+- lineage.
 
----
-
-## Verification expectations
-
-Consumers typically verify:
-- pack files referenced by the manifest are present
-- declared hashes match the files
-- signatures are valid (when present and required by policy)
-- the pack references the intended Exchange (correct lineage)
-
-If verification is enabled and declared signals are present, failure should be treated as **fail-closed**.
+A Runtime Pack must not flatten scoped validation into universal truth.
 
 ---
 
-## Operational behavior
+## Activation
 
-Runtime Packs are designed to support:
-- **atomic activation** (activate a complete pack or not at all)
-- **rollback/downgrade** (switch back to a known-good pack)
-- **parallel installs** (multiple packs side-by-side, select active one)
-- **compatibility controls** (v3 vs v3.1 surface expectations)
+Runtime activation is separate from artifact existence and validation.
 
-See: [Activate, Rollback & Downgrade](Workflow-Activate-Rollback-Downgrade)
+A pack may exist and verify technically, but still be unavailable under a deployment’s reader policy, authority policy, environment, tenant, or rollback constraints.
 
 ---
 
 ## Related pages
 
-- Exchange (source artifact): [Artifact: Exchange](Artifact-Exchange)
-- Query behavior: [Query Basics](Query-Basics)
-- Ops: [Release Strategy](Operations-Release-Strategy)
+- [[Artifact-Exchange]]
+- [[Query-Basics]]
+- [[Workflow-Activate-Rollback-Downgrade]]
+- [[Operations-Release-Strategy]]
 
 ---
 
-## Tech details
+## Technical details
 
-- Schema + normative behavior: runtime-pack manifest spec in the technical docs (`kristal-docs-v3/02-schemas/runtime-pack-manifest.schema.json`)
-- Example manifests: `kristal-docs-v3/10-examples/runtime-pack-manifest.example.json`
+- Schema: `kristal-docs-v5/02-schemas/runtime-pack-manifest.schema.json`
+- Example: `kristal-docs-v5/10-examples/runtime-pack-manifest.example.json`
+- Runtime policies: `kristal-docs-v5/03-reproducibility/allowed-runtime-pack-policies.md`

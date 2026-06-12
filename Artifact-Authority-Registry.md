@@ -1,83 +1,93 @@
 # Artifact: Authority Registry
 
-The **Authority Registry** is the pinned policy data a consumer uses to decide **which authorities are acceptable** for a given scope (domain/subdomain/tenant/time slice), and how to verify them.
+The **Authority Registry** defines authority channels, trust roots, validation policies, recognition policies, and scoped rules used to decide which authorities are acceptable for which purposes.
 
-It’s the piece that makes federation “safe by default” in multi-publisher systems.
-
----
-
-## What it is (in one sentence)
-
-A versioned, content-addressed policy artifact that lists:
-- **trust roots** (who you’re willing to trust), and
-- **rules** (where that trust applies).
+It is the policy artifact that makes plural authority usable without hiding disagreement.
 
 ---
 
-## When you need it
+## What it is
 
-You typically need an Authority Registry when:
-- you aggregate shards from multiple publishers/organizations
-- you accept shards only for certain scopes (e.g., “UNESCO can publish `heritage/unesco`”)
-- you want offline verification without dynamic policy calls
+A versioned, content-addressed registry that records:
 
-If you have a single trusted publisher and no federation, you may not need it.
-
----
-
-## What it contains (high level)
-
-### 1) Trust roots
-A set of identifiers or key material you treat as anchors, usually separated by categories such as:
-- **personal** (local/individual/tenant-scoped)
-- **recognized** (organizations, curated lists)
-- (optional) active / deprecated / blocked sets for rotation and incident response
-
-### 2) Scope rules
-Rules that map a scope to requirements such as:
-- which authority classes are allowed (recognized only vs personal allowed)
-- which authorities (or key IDs) are allowed for that scope
-- which validation profiles must be present (if you enforce profile gating)
-
-### 3) Revocation / rotation hints (optional)
-Pointers to revocation lists or “blocked keys” for quick fail-closed decisions.
+- authority channels;
+- trust roots;
+- validation policies;
+- recognition policies;
+- revocation references;
+- scope rules;
+- signature material.
 
 ---
 
-## How it is used
+## Why it exists
 
-A consumer verifying a shard or federation typically:
-1) loads the Authority Registry referenced by the federation (or by local config)
-2) finds the relevant rule for the shard’s scope
-3) checks the shard’s authority/seal against the allowed roots/keys
-4) enforces any declared validation/profile requirements
-5) fails closed if integrity is declared and verification does not pass
+Kristal v5 assumes authority is plural.
 
----
+Different groups, institutions, communities, validators, publishers, and research collectives may recognize different artifacts or assertions for different scopes.
 
-## How it relates to other artifacts
-
-- **Shard Manifest**: declares *who* sealed the shard and what scope it covers  
-- **Federation Manifest**: may reference the Authority Registry used to verify shards  
-- **Validation Reports**: provide evidence that required checks ran and passed
+The Authority Registry makes those boundaries explicit.
 
 ---
 
-## Operational notes
+## What it contains
 
-### Keep it pinned and versioned
-Treat the registry as content-addressed policy data:
-- publish new versions explicitly
-- keep previous versions for auditability and rollback
+### Authority channels
 
-### Rotate safely
-Use active/deprecated/blocked sets so you can:
-- roll forward to new keys
-- invalidate compromised keys quickly
+Authority channels identify who is making a validation, recognition, publication, or policy decision.
+
+Examples:
+
+- individual;
+- community;
+- research collective;
+- academic institution;
+- standards body;
+- company;
+- government;
+- intergovernmental organization;
+- AI validator;
+- hybrid collective.
+
+### Trust roots
+
+Trust roots anchor verification for signatures and recognition.
+
+### Policies
+
+The registry may include or reference:
+
+- validation policies;
+- recognition policies;
+- revocation policies;
+- delegation rules;
+- scope rules.
 
 ---
 
-## Tech details (links)
-- Schema: (link to `02-schemas/authority-registry.schema.json`)
-- Example: (link to `10-examples/authority-registry.example.json`)
-- Related: Trust & signatures docs (link to core trust/signatures spec)
+## How consumers use it
+
+A consumer typically:
+
+1. loads the authority registry referenced by an artifact, shard, federation, or local configuration;
+2. identifies the active authority channel and scope;
+3. verifies signatures and trust roots where required;
+4. checks whether the authority is recognized for the target domain/scope;
+5. applies the active reader policy.
+
+---
+
+## Related pages
+
+- [[Trust-Authority-and-Signatures]]
+- [[Artifact-Federation-Manifest]]
+- [[Artifact-Shard-Manifest]]
+- [[Artifact-Validation-Report]]
+
+---
+
+## Technical details
+
+- Schema: `kristal-docs-v5/02-schemas/authority-registry.schema.json`
+- Example: `kristal-docs-v5/10-examples/authority-registry.example.json`
+- Core spec: `kristal-docs-v5/01-core-spec/authority-recognition.md`

@@ -1,7 +1,9 @@
-_Last updated:_ {{date}} · _Kristal Framework Wiki_
+_Last updated:_ 2026-06-12 · _Kristal Framework Wiki_
 
 - Source repo: https://github.com/Rejean-McCormick/kristal-framework
-- Docs/specs (technical): see `/kristal-docs-v4/` in the repo
+- Technical docs: `docs/Technical-Reference/kristal-docs-v5/`
+- Schemas: `docs/Technical-Reference/kristal-docs-v5/02-schemas/`
+- Examples: `docs/Technical-Reference/kristal-docs-v5/10-examples/`
 - Issues / feedback: https://github.com/Rejean-McCormick/kristal-framework/issues
 
-> This wiki provides an overview and usage guidance. For normative requirements and schemas, refer to the technical docs.
+> This wiki is operational and product-oriented. For normative requirements, use the Kristal v5 technical docs and schemas.

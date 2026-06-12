@@ -6,7 +6,7 @@
 - [[Quickstart]]
 - [[Glossary]]
 
-## Comprendre Kristal
+## Comprendre Kristal v5
 - [[What-is-Kristal]]
 - [[Concepts-and-Mental-Model]]
 - [[Identity-and-Determinism]]
@@ -29,7 +29,7 @@
 - [[Workflow-Subsets-Recipes]]
 - [[Workflow-Federation-and-Curation]]
 
-## Query
+## Query & reader policy
 - [[Query]]
 - [[Query-Basics]]
 - [[Query-Pagination-and-Capabilities]]

@@ -1,59 +1,85 @@
 # Getting Started
 
-Kristal is a deterministic, offline-correct knowledge artifact system: you **build** a Kristal from source data, **validate** it, **publish/distribute** it, then **query** it locally or through a platform.
+Kristal v5 is a deterministic, portable epistemic artifact system. You build artifacts from structured epistemic work, validate and recognize them under scoped policies, distribute them with integrity metadata, and query or render them under reader policy.
+
+---
 
 ## What you can do with Kristal
-- Package a curated knowledge snapshot you can reproduce and verify
-- Run queries offline (or through a service) with predictable behavior
-- Update safely (roll forward, rollback, or downgrade) without breaking consumers
-- Federate multiple publishers (shards + federation roots) when needed
 
-## Core building blocks (mental model)
-- **Exchange**: the published “unit” of knowledge + metadata
-- **Runtime Pack**: optimized runtime representation for query/render
-- **Validation Report**: proof that the artifact passed declared checks
-- **Trust/Authority**: who is allowed to publish for a given scope (optional)
+- Compile Structured Epistemic States into Working Artifacts.
+- Preserve provenance, evidence, status, certainty, validation, authority, and scope labels.
+- Validate assertions or artifacts under explicit policy.
+- Recognize artifacts or assertions through authority channels.
+- Publish Reference Artifacts for declared scopes.
+- Build Runtime Packs for offline query.
+- Federate shards from multiple authorities without erasing disagreement.
+- Control visibility through reader policies.
 
-## Typical workflow (end-to-end)
-1) **Build**
-   - Ingest source data
-   - Produce Claim-IR / Resolved Claim-IR (implementation detail)
-   - Produce an **Exchange**
-   - Produce a **Runtime Pack** (optional but common)
+---
 
-2) **Validate**
-   - Run required validations (schema + profiles)
-   - Produce a **Validation Report**
-   - Fail-closed: if integrity is declared and doesn’t verify → reject
+## Core building blocks
 
-3) **Publish & Distribute**
-   - Publish artifacts (Exchange, Runtime Pack, Validation Report)
-   - Distribute via your mechanism (repo, object store, Konnaxion, etc.)
+- **Structured Epistemic State** — normative input unit.
+- **Exchange** — compiled artifact, either working or reference.
+- **Validation Report** — scoped validation findings and status.
+- **Authority Registry** — authority channels, trust roots, and rules.
+- **Shard Manifest** — scoped shard metadata.
+- **Federation Manifest** — deterministic composition of shards.
+- **Runtime Pack** — offline/query-optimized artifact.
+- **Reader Policy** — visibility and selection rules.
 
-4) **Activate**
-   - Consumers fetch and activate a specific version
-   - Keep rollback/downgrade paths available when operating at scale
+---
 
-5) **Query**
-   - Query locally (offline) or through a service
-   - Use declared capabilities and pagination patterns
+## Typical workflow
 
-## If you’re new: do this first
-- Read **What is Kristal**
-- Read **Artifacts → Exchange** and **Artifacts → Runtime Pack**
-- Follow **Workflows → Build & Validate** and **Workflows → Publish & Distribute**
-- Then go to **Query → Query Basics**
+1. **Represent**
+   - Create or ingest a Structured Epistemic State.
+   - Preserve provenance, evidence, scope, certainty, and assertion status.
 
-## Where to find technical details
-The wiki stays high-level. For schemas/specs/examples, use the docs repository:
-- Core specs
-- JSON schemas
-- Examples / test vectors
+2. **Compile**
+   - Produce a Working Exchange.
+   - Record build metadata and technical canonicalization/hash policy.
 
-## Next pages
-- Quickstart
-- What is Kristal
-- Artifacts (Exchange, Runtime Pack, Validation Report)
-- Workflows (Build/Validate, Publish/Activate, Rollback)
-- Query (Basics, Pagination & Capabilities)
-- FAQ / Glossary
+3. **Validate**
+   - Run schema, profile, policy, or domain validation.
+   - Produce Validation Reports.
+
+4. **Recognize**
+   - Record authority recognition where applicable.
+   - Keep recognition scoped.
+
+5. **Publish & distribute**
+   - Publish working or reference artifacts.
+   - Include integrity and signature metadata where required.
+
+6. **Package & activate**
+   - Build Runtime Packs.
+   - Activate only when local policy allows.
+
+7. **Query or render**
+   - Apply reader policy.
+   - Preserve labels for status, certainty, validation, authority, scope, and lineage.
+
+---
+
+## If you are new
+
+Read these pages first:
+
+- [[What-is-Kristal]]
+- [[Concepts-and-Mental-Model]]
+- [[Artifacts]]
+- [[Workflow-Build-and-Validate]]
+- [[Query-Basics]]
+- [[FAQ]]
+
+---
+
+## Technical details
+
+Use the main repository technical docs:
+
+- `kristal-docs-v5/00-overview/`
+- `kristal-docs-v5/01-core-spec/`
+- `kristal-docs-v5/02-schemas/`
+- `kristal-docs-v5/10-examples/`

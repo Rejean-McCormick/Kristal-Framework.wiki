@@ -1,85 +1,70 @@
 # Query
 
-Kristal supports querying verified knowledge in a way that remains compatible with offline use, deterministic packaging, and explicit capability negotiation.
+Kristal query surfaces expose selected material from Exchanges, Runtime Packs, shards, or federations under declared query contracts and reader policies.
 
-This page is an overview of **how querying works**, what you can expect from a Kristal runtime, and where to look for the concrete query contract.
-
----
-
-## What “querying a Kristal” means
-
-In practice, you query a **Runtime Pack** (built from an Exchange). The pack contains the indexes and policies needed to answer queries efficiently.
-
-Typical query outputs are:
-- entities / statements
-- filtered subgraphs
-- projections (e.g., “truthy” export)
-- pagination streams
+Query does not decide truth. It returns what the active artifact, query contract, and reader policy allow.
 
 ---
 
-## Two modes you’ll see
+## Query sources
 
-### 1) Embedded / local query
-- Runtime Pack is available locally (disk, offline device, edge node)
-- Query engine reads directly from pack files
-- Best for offline-correct workflows
+Queries may run over:
 
-### 2) Service / API query
-- Runtime Pack is mounted in a serving system
-- A query API provides access (capabilities negotiated)
-- Best for platform and multi-tenant deployments
-
-Both modes are expected to follow the same logical contract.
+- Runtime Packs;
+- Exchanges;
+- shard sets;
+- federation-derived views;
+- reader-policy-selected subsets;
+- exported indexes.
 
 ---
 
-## Capability-driven contract
+## What query results must preserve
 
-Kristal treats the query interface as a **contract**:
-- runtimes declare what they support (capabilities)
-- clients adapt (or fail early if requirements aren’t met)
+Query results should preserve or expose:
 
-Examples of capabilities:
-- pagination type (cursor vs offset)
-- supported query operators
-- estimate availability (exact vs approximate)
-- join/expansion constraints
-
-See: [[Query-Pagination-and-Capabilities]]
-
----
-
-## What is guaranteed vs implementation-defined
-
-### Generally expected (stable expectations)
-- deterministic, replayable results given the same pack + query
-- fail-closed behavior when integrity is declared
-- documented pagination semantics
-
-### Often implementation-defined
-- exact operator set (beyond core “get + filter + page” shapes)
-- performance characteristics (latency, memory)
-- secondary indexes available
+- assertion ID;
+- statement or payload reference;
+- assertion status;
+- validation status;
+- certainty level;
+- `validated_as`;
+- authority channel;
+- recognition status;
+- scope;
+- provenance and evidence references;
+- lineage;
+- reader policy used.
 
 ---
 
-## When federation affects querying
+## Reader policy
 
-If you query a **Federation Manifest**, the runtime first composes shards deterministically (per composition policy), then serves results from the composed view.
+Reader policy is part of the query surface.
 
-This matters for:
-- conflict resolution (which shard “wins”)
-- authority precedence
-- scope-based filtering
+A validated-only query should not expose unvalidated assertions.
 
-See: [[Workflow-Federation-and-Curation]]
+A research query may expose disputed or low-certainty material if the active policy permits it and labels are preserved.
 
 ---
 
-## Where to go next
+## Query contract
 
-- Basics: [[Query-Basics]]
-- Pagination & capabilities: [[Query-Pagination-and-Capabilities]]
-- Artifact context: [[Artifact-Runtime-Pack]]
-- Operational concerns: [[Operations-Observability-and-Troubleshooting]]
+The query contract declares:
+
+- supported operators;
+- pagination behavior;
+- ordering;
+- limits;
+- filters;
+- continuation token semantics;
+- capability reporting;
+- error behavior.
+
+---
+
+## Related pages
+
+- [[Query-Basics]]
+- [[Query-Pagination-and-Capabilities]]
+- [[Artifact-Runtime-Pack]]

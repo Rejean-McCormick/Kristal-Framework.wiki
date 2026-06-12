@@ -1,101 +1,80 @@
 # Glossary
 
-A compact reference of Kristal terms used across the wiki. When a term has a formal definition in the specs, the wiki keeps only the operational meaning.
+A compact reference of Kristal v5 terms used across the wiki. Formal definitions live in the technical docs.
 
 ---
 
 ## Artifact
-A packaged, distributable unit produced by the Kristal pipeline (e.g., Exchange, Runtime Pack). Artifacts are designed to be verifiable and safe to mirror.
+A packaged, distributable unit produced or consumed by the Kristal pipeline.
 
-## Authority
-An entity allowed to seal/attest an artifact for a given scope. Authorities are evaluated against trust roots and scope rules (often via an Authority Registry).
+## Artifact integrity
+The technical property that an artifact matches its declared identity, hashes, signatures, and verification metadata.
+
+## Assertion
+A structured statement or claim-like unit inside a Kristal artifact. Assertions may be factual, hypothetical, disputed, fictional, mythological, symbolic, institutional, technical, or policy-oriented.
+
+## Assertion status
+The epistemic state of an assertion, such as `hypothesis`, `claimed`, `sourced`, `disputed`, `reviewed`, `validated`, `rejected`, `retracted`, or `superseded`.
+
+## Authority channel
+The entity or channel that issues validation, recognition, publication, policy, or trust decisions for a declared scope.
+
+## Authority recognition
+A scoped decision that an authority channel recognizes a target as valid, accepted, disputed, deprecated, rejected, or revoked under a declared policy.
 
 ## Authority Registry
-A pinned, versioned policy artifact that defines trust roots and scope-based acceptance rules for authorities. Used to verify shards and federation roots offline.
+A v5 artifact that records authority channels, trust roots, validation policies, recognition policies, revocation references, and scope rules.
 
-## Build
-A deterministic compilation run producing artifacts. A build records enough inputs, policies, tooling identity, and canonicalization choices to make outputs reproducible.
-
-## Canonicalization
-A standard way to turn structured data into a consistent byte representation so hashes and signatures are stable across implementations.
-
-## Capability
-A declared feature of a query runtime (operators, pagination mode, limits, estimates). Clients use capabilities to adapt or fail early.
+## Certainty level
+A label describing certainty, such as `unknown`, `speculative`, `low`, `medium`, `high`, `established`, or `not_applicable`.
 
 ## Claim-IR
-An intermediate representation of extracted claims before deterministic resolution. Used as a stable input stage in the pipeline.
+An extractor proposal profile that may be used by extraction pipelines. It is not the universal required input boundary for Kristal v5.
 
-## Composition Policy
-Deterministic rules for composing multiple shards into one federated view (precedence, conflict handling, ordering).
-
-## Consumer
-Any system or client that retrieves and verifies Kristal artifacts and uses them (query engines, offline tools, serving systems).
-
-## Determinism
-The property that the same inputs + policies + tooling configuration produce the same canonical outputs and IDs.
-
-## Distribution
-The mechanism used to publish and retrieve artifacts (stores, mirrors, indexes). Distribution should support offline retrieval and verification.
-
-## Exchange
-The portable bundle of curated knowledge produced by compilation. It is the core artifact from which runtime packs are built.
-
-## Fail-closed
-A verification posture where declared integrity requirements (hashes/signatures/evidence) must verify, otherwise the artifact is rejected.
+## Compilation
+The deterministic process of producing a portable artifact from a Structured Epistemic State or accepted input.
 
 ## Federation
-A composed Kristal view built from multiple shards (often multiple publishers). Federation must be deterministic and verifiable.
+A composition of multiple shards or artifacts that preserves source identity, authority, validation, certainty, scope, and disagreement labels.
 
 ## Federation Manifest
-The manifest describing a federation root: which shards it includes and how they are composed (composition policy + publisher seal).
-
-## Identity (ID)
-A content-derived identifier for an artifact. If meaningful content changes, the ID changes. If content is the same, the ID should be the same.
+A manifest that defines shard composition, authority references, validation policy references, reader policy references, and disagreement-preserving composition rules.
 
 ## Integrity
-The set of mechanisms used to detect tampering or mismatch (hashes, signatures, evidence references).
+Hashing, signatures, reproducibility, and verification mechanisms that protect artifact identity.
 
-## Manifest
-A metadata document describing an artifact: what it contains, what inputs/policies produced it, and how to verify it.
+## Reader policy
+A policy that determines what material a reader, query, export, renderer, or runtime is allowed to expose.
 
-## Offline-correct
-The ability to verify and use artifacts without contacting remote services, relying on declared integrity evidence and pinned policy.
-
-## Policy
-Recorded parameters that affect outputs (ordering, grouping, membership filters, bitmap strategy). Policies must be explicit for reproducibility.
-
-## Profile
-A named set of requirements or behaviors layered on top of core (e.g., projection format, validation suite). Profiles enable compatibility and evolution.
-
-## Publisher
-The party that publishes an artifact to distribution (may also be the authority, or may be distinct in curated federation scenarios).
-
-## Query Contract
-The agreed interface semantics for querying a runtime pack (capabilities, pagination, operators, constraints).
-
-## Resolved Claim-IR
-A deterministically resolved form of Claim-IR that removes ambiguity and makes outputs reproducible.
-
-## Rollback
-Switching activation back to a previously known-good artifact (typically by changing an activation pointer to a previous Runtime Pack ID).
+## Reference Artifact
+An artifact recognized by one or more authority channels for a declared scope.
 
 ## Runtime Pack
-A query-optimized package built from an Exchange (indexes, bitmaps, policies) intended for local or service-based querying.
+An offline-capable, query-optimized artifact derived from an Exchange or shard set.
 
-## Seal
-A signature-based attestation over an artifact or manifest (often used for shard integrity and authority claims).
+## Scope
+The domain, subdomain, jurisdiction, time window, tenant, environment, or language context where a status, validation, or recognition applies.
 
 ## Shard
-A scoped Kristal artifact (e.g., by domain/authority/time window) intended to be composed with other shards.
+A scoped artifact or artifact subset used for independent publishing, update, validation, and federation.
 
 ## Shard Manifest
-The manifest describing a shard: its scope, inputs, validation evidence, integrity, and authority seal(s).
+A manifest describing a shard’s identity, scope, authority channel, validation references, recognition references, and integrity metadata.
 
-## Trust Root
-A pinned anchor for verification (key/cert/DID or equivalent). Trust roots are used to decide which authorities can be accepted.
+## Structured Epistemic State
+The normative Kristal v5 input unit for representing assertions with provenance, evidence, scope, certainty, validation, authority, and lineage metadata.
+
+## Technical canonicalization
+A stable byte-representation process used for hashing and signatures. It is not an epistemic authority claim.
 
 ## Validation
-Checks applied to artifacts (core rules + profile checks). Validation is typically recorded as Validation Reports.
+A scoped evaluation of a target under a validation policy.
 
 ## Validation Report
-An artifact recording validation outcomes, references, and integrity information used for auditability and fail-closed verification.
+An artifact recording validation target, policy, findings, status, certainty, `validated_as`, evidence, and issuer authority channel.
+
+## Validated as
+A classification of what kind of thing the assertion is validated as, for example `high_confidence_fact`, `institutional_reference`, `publisher_declaration`, `technical_specification`, `mythological_corpus`, `fictional_corpus`, `symbolic_model`, or `disputed_position`.
+
+## Working Artifact
+A compiled artifact that may be used for review, research, staging, or collaboration before authority recognition as a reference artifact.
