@@ -99,3 +99,7 @@ The following should not change content identity unless a profile explicitly mak
 - `kristal-docs-v5/01-core-spec/ids-canonicalization-hashing.md`
 - `kristal-docs-v5/03-reproducibility/deterministic-build-rules.md`
 - `kristal-docs-v5/09-test-vectors/jcs/`
+
+## Referent identity
+
+Referent Registry adds stable **semantic references** (`ref`) but does not replace artifact identity, canonicalization or content hashes. A Wikidata QID or other external identifier is an anchor owned by another system; it is not automatically the Kristal internal identity.

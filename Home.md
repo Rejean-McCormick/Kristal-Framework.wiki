@@ -83,3 +83,7 @@ For exact fields, schemas, conformance requirements, test vectors, and examples,
 - `kristal-docs-v5/02-schemas/`
 - `kristal-docs-v5/09-test-vectors/`
 - `kristal-docs-v5/10-examples/`
+
+## New in rc.3
+
+- [Referents & Domain-Neutral Model](Referents-and-Domain-Neutral-Model) — stable referents, shallow kinds, external-ID boundary and consumer-view neutrality.

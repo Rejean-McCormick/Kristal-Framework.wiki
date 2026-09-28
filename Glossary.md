@@ -78,3 +78,18 @@ A classification of what kind of thing the assertion is validated as, for exampl
 
 ## Working Artifact
 A compiled artifact that may be used for review, research, staging, or collaboration before authority recognition as a reference artifact.
+
+## Referent
+A stable internal identity for something an assertion can be about. Referents have a shallow `kind`, labels and optional external identifiers; they do not by themselves assert facts.
+
+## Referent Registry
+The optional Kristal v5 profile (`kristal.referent-registry/1.0.0`) that records stable referents independently from epistemic assertions.
+
+## External identifier
+An identifier owned by another system, such as a Wikidata QID, VIAF ID or Project Gutenberg ID. It may support matching and provenance but does not replace the Kristal internal `ref`.
+
+## Consumer projection
+A domain/application view over pinned Kristal artifacts. A projection may be people-first, process-first, place-first, work-first or domain-specific without changing Kristal semantics.
+
+## Derived glossary / index
+A rebuildable consumer navigation structure over concepts and linked assertions. It is not a second epistemic canon.

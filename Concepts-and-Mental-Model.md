@@ -111,3 +111,11 @@ Integrity protects artifacts. It does not decide whether every assertion is true
 Hashes, signatures, trust roots, and reproducibility checks answer whether an artifact is the artifact it claims to be.
 
 They do not erase uncertainty, disagreement, fiction, mythology, or scoped validation labels.
+
+---
+
+## Referents
+
+Kristal separates **identity of what an assertion is about** from the assertion itself. Referent Registry `1.0.0` provides stable refs and shallow kinds; Structured Epistemic State carries assertions, evidence, provenance, certainty, validation and authority.
+
+A referent is not a truth claim, and a consumer's preferred navigation lens is not Kristal ontology. See [Referents & Domain-Neutral Model](Referents-and-Domain-Neutral-Model).

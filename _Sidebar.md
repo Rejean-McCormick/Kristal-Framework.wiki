@@ -9,6 +9,7 @@
 ## Comprendre Kristal v5
 - [[What-is-Kristal]]
 - [[Concepts-and-Mental-Model]]
+* [Referents & Domain-Neutral Model](Referents-and-Domain-Neutral-Model)
 - [[Identity-and-Determinism]]
 - [[Trust-Authority-and-Signatures]]
 
