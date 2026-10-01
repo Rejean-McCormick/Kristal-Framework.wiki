@@ -1,89 +1,34 @@
 # Trust, Authority & Signatures
 
-Kristal v5 separates artifact integrity from authority recognition.
+Kristal v6 keeps integrity, validation and authority separate.
 
-A signature may prove that a key signed an artifact. It does not by itself prove universal truth, universal authority, or reader visibility.
-
----
-
-## Artifact integrity
+## Integrity
 
 Integrity asks:
 
-- Does the content hash match?
-- Was the declared technical canonicalization used?
-- Does the signature verify?
-- Is the key trusted for this purpose?
-- Has the artifact, key, or authority channel been revoked?
+- do canonical bytes hash to the declared digest?
+- does a signature verify?
+- is the signature over the correct content boundary?
+- is a key trusted for this technical purpose?
 
----
+## Validation
+
+Validation asks whether an assertion/artifact satisfies a declared evaluation policy.
 
 ## Authority recognition
 
-Authority recognition asks:
+Recognition asks whether an authority channel accepts or recognizes an assertion/artifact for a declared applicability envelope.
 
-- Which authority channel recognizes this artifact, assertion, dataset, shard, policy, or runtime pack?
-- For which scope?
-- Under which validation policy?
-- With which recognition status?
-- At what certainty level?
-- As what kind of assertion or corpus?
+## Record role does not manufacture authority
 
----
+Setting:
 
-## Authority channels
+```text
+record_role = authoritative_constraint
+```
 
-An authority channel may represent:
+does not make a statement official. The evidence/provenance/authority chain must point to the real institution, law, standard or official procedure.
 
-- an individual;
-- a community;
-- a research collective;
-- an academic institution;
-- a standards body;
-- a company;
-- a government;
-- an intergovernmental organization;
-- an AI validator;
-- a hybrid collective.
+## Actionability does not manufacture authority either
 
-Authority is scoped. A channel may be trusted for one domain, jurisdiction, tenant, language, time window, or environment and not another.
-
----
-
-## Signatures
-
-Signatures protect artifact identity and attest that a signer produced, published, validated, recognized, or approved a declared target.
-
-Consumers still need policy to decide whether that signer is acceptable for the target scope.
-
----
-
-## Authority Registry
-
-The Authority Registry records:
-
-- authority channels;
-- trust roots;
-- validation policies;
-- recognition policies;
-- revocation references;
-- scope rules.
-
-See: [[Artifact-Authority-Registry]]
-
----
-
-## Reader policy
-
-Even when an artifact verifies and an authority recognizes it, a reader policy may still hide or label it.
-
-Reader policy controls visibility.
-
----
-
-## Technical details
-
-- `kristal-docs-v5/01-core-spec/signatures-trust.md`
-- `kristal-docs-v5/01-core-spec/authority-recognition.md`
-- `kristal-docs-v5/02-schemas/authority-recognition.schema.json`
-- `kristal-docs-v5/02-schemas/authority-registry.schema.json`
+`actionability = automatic` means no human judgment is required under the represented policy. It does not grant a key, process or application permission to execute a cross-system mutation.

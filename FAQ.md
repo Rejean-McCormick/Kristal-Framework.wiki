@@ -1,45 +1,43 @@
 # FAQ
 
 ## What is Kristal, in one sentence?
-Kristal v5 is a deterministic, portable epistemic artifact system that compiles Structured Epistemic States into verifiable artifacts while keeping validation scoped, authority plural, certainty explicit, reader policy selectable, and disagreement preserved.
+Kristal v6 is a deterministic portable knowledge/state system that preserves atomic assertions with typed valuations, applicability, provenance, roles and explicit human/automation boundaries.
 
 ## Is Kristal a database?
-Not exactly. Kristal produces portable artifacts such as Exchanges and Runtime Packs that can be queried, but it is primarily a build, verification, distribution, federation, and reader-policy framework.
+Not primarily. It can be indexed or materialized into databases, but its canonical role is portable, traceable artifact/state representation.
 
-## Does Kristal decide what is universally true?
-No. Kristal records assertion status, certainty level, validation status, authority recognition, scope, and reader visibility. It prevents those labels from being confused.
+## Is it only about epistemic certainty?
+No. v6 generalizes the old certainty field into typed `valuations[]`. A valuation may represent proof closure, diagnostic support, necessity, applicability, compatibility, probability, state or another explicit dimension.
 
-## What is a Structured Epistemic State?
-It is the normative v5 input unit. It represents assertions with provenance, evidence, scope, certainty, validation, authority, and lineage metadata.
+## Is `high` a probability?
+Not unless the valuation uses probability semantics. In an ordinal valuation, `high` only has meaning on that declared scale.
 
-## Is Claim-IR still used?
-Yes, but as an extractor proposal profile. It is not the universal required input boundary for Kristal v5.
+## Does `unknown` mean zero?
+No. `unknown`, `not_applicable`, `indeterminate` and `not_measured` are value states.
 
-## What is the difference between Working and Reference artifacts?
-A Working Artifact is compiled and portable but may contain unvalidated, disputed, or incomplete material. A Reference Artifact is recognized by one or more authority channels for a declared scope.
+## What is `record_role`?
+It describes whether a record is, for example, an external authoritative constraint, observed state, organizational rule, reference knowledge, derived state, decision, action or structural record.
 
-## What is a Validation Report?
-A Validation Report records what was validated, under which policy and scope, by which authority or validator, with which findings, certainty level, and `validated_as` classification.
+## Does `authoritative_constraint` make a rule official?
+No. Authority comes from the actual source/provenance/recognition chain.
 
-## What is an Authority Registry?
-It is a registry of authority channels, trust roots, recognition policies, validation policies, revocation references, and scope rules.
+## What is `actionability`?
+It represents whether a proposed action is automatic, human-gated, manual/prohibited or lacks sufficient information under the declared policy.
 
-## What is a reader policy?
-A reader policy decides what material is visible or usable for a reader, query, export, renderer, or runtime. Examples include `reference_only`, `validated_only`, `research`, `creative`, and `all_with_labels`.
+## Does `automatic` let Kristal execute the action?
+No. Execution authority remains with the owning system and its admission/authorization contract.
 
-## Does validated-only mean all visible content is universally factual?
-No. Validated-only means the visible content satisfies that reader policy’s validation, authority, certainty, and scope filters. It may include material validated as a hypothesis, mythological corpus, fictional corpus, symbolic model, publisher declaration, or disputed position.
+## What happened to Working/Reference Exchange?
+They are retained as legacy/compatibility concepts. In v6, the canonical `kristal_state` has lifecycle/status, validation and recognition without requiring two universal artifact classes.
 
-## What are Shards and Federations?
-A shard is scoped material that can be validated, recognized, and updated independently. A federation composes shards while preserving source identity, authority, validation, certainty, scope, and disagreement labels.
+## What happened to Runtime Pack?
+Runtime/query materializations remain useful derived artifacts, but they are not the canonical truth layer.
 
-## What does strict verification mean?
-When hashes, signatures, trust roots, revocation checks, or activation rules are declared mandatory, consumers reject artifacts that do not satisfy those checks.
+## Can AI enrich a Kristal over time?
+Yes. That is a primary design goal: extraction, reasoning, human corrections, validation, decisions and new observations can accumulate as traceable structured work.
 
-## Where are the technical details?
-Use the technical docs in the main repository:
+## Can a domain reinterpret the main scale?
+Yes, by declaring the valuation dimension and semantics explicitly. The structural protocol is shared; domain meaning is specialized.
 
-- Core specs: `kristal-docs-v5/01-core-spec/`
-- Schemas: `kristal-docs-v5/02-schemas/`
-- Examples: `kristal-docs-v5/10-examples/`
-- Test vectors: `kristal-docs-v5/09-test-vectors/`
+## How do I migrate v5 data?
+See [[Migration-v5-to-v6]].

@@ -1,89 +1,130 @@
 # Kristal Framework — Wiki
 
-Kristal v5 is a deterministic, portable epistemic artifact system.
+**Active baseline: Kristal Standard 6.0.0.**
 
-It compiles **Structured Epistemic States** into immutable, verifiable, queryable artifacts while keeping validation scoped, authority plural, certainty explicit, reader policy selectable, and disagreement preserved.
+Kristal is a deterministic, portable knowledge/state artifact system. Its purpose is to preserve structured work — human or machine — as explicit, traceable, reusable assertions that can be enriched over time and made actionable without confusing knowledge with authority or automation with permission to act.
 
-This wiki is product and usage oriented. Normative requirements, JSON Schemas, examples, and conformance rules live in the technical docs under:
+Kristal v6 generalizes the older epistemic vocabulary into a domain-neutral state model:
 
 ```text
-C:\mycode\Kristal\kristal-framework\docs\Technical-Reference\kristal-docs-v5
+referents + atomic assertions
+        │
+        ├── valuations[]          typed measures / states
+        ├── coordinates          domain geometry
+        ├── applicability        where / when / for whom
+        ├── record_role          what kind of record this is
+        ├── actionability        automation / human boundary
+        ├── provenance/evidence  why and where it came from
+        ├── validation           policy evaluation
+        ├── recognition          scoped authority
+        ├── conflict/succession  disagreement and replacement
+        └── lineage              derivation / specialization
+        │
+        ▼
+reader policies + derived projections + authorized actions
 ```
+
+The central canonical artifact is **`kristal_state`**.
 
 ---
 
 ## Start here
 
-- **Quickstart:** [[Quickstart]]
-- **What is Kristal:** [[What-is-Kristal]]
-- **Mental model:** [[Concepts-and-Mental-Model]]
-- **Glossary:** [[Glossary]]
+- [[Quickstart]]
+- [[What-is-Kristal]]
+- [[Concepts-and-Mental-Model]]
+- [[Kristal-State]]
+- [[Valuations-and-Value-Semantics]]
+- [[Record-Roles]]
+- [[Actionability-and-Human-Boundaries]]
+- [[Glossary]]
 
 ---
 
-## What Kristal v5 does
+## Why v6 matters
 
-Kristal v5 lets teams:
+Kristal no longer assumes that one field called “certainty” always means the same thing. A domain may use an ordered valuation for proof closure, diagnostic support, constitutive necessity, applicability, taxonomic acceptance, intervention necessity, consensus, compatibility, or another explicit dimension.
 
-- compile structured epistemic work into portable artifacts;
-- preserve provenance, evidence, scope, certainty, validation, and authority metadata;
-- distribute artifacts that can be verified offline;
-- query or render selected material under explicit reader policy;
-- federate multiple authority channels without erasing disagreement;
-- operate rollouts, rollback, and compatibility checks safely.
+Likewise, values are not forced into one numeric scale. Kristal v6 can represent:
+
+- boolean values;
+- categorical values;
+- sets;
+- ordinal scales;
+- continuous scalars;
+- intervals;
+- probabilities;
+- distributions;
+- vectors;
+- partial orders;
+- state-machine states;
+- temporal values.
+
+`unknown`, `not_applicable`, `indeterminate`, and `not_measured` are value states, not disguised numbers.
 
 ---
 
-## Core distinction
-
-Kristal v5 keeps these concepts separate:
+## Core separation
 
 ```text
-artifact existence
-≠ artifact integrity
-≠ assertion status
-≠ certainty level
-≠ validation status
+artifact identity
+≠ assertion content
+≠ valuation
+≠ applicability
+≠ validation
 ≠ authority recognition
 ≠ reader visibility
-≠ runtime activation
+≠ actionability
+≠ execution authority
 ```
 
-An artifact can be signed, content-addressed, reproducible, and queryable while still containing assertions that are hypothetical, disputed, fictional, mythological, low-certainty, rejected by one authority channel, recognized by another, or hidden by a reader policy.
+This separation lets Kristal preserve nuance while still deriving simple operational decisions.
+
+A rule may be authoritative. An observation may simply record state. An organizational rule may reflect local practice. A derived conclusion may be machine-produced. An action may be eligible for automation. None of these roles silently changes who is allowed to execute the action.
 
 ---
 
-## Core artifacts
+## Human + AI memory
 
-- [[Artifact-Exchange]] — compiled working or reference artifact
-- [[Artifact-Runtime-Pack]] — offline/query-optimized runtime artifact
-- [[Artifact-Validation-Report]] — scoped validation results and findings
-- [[Artifact-Shard-Manifest]] — scoped shard pointer with authority and validation metadata
-- [[Artifact-Federation-Manifest]] — composition across shards and authority channels
-- [[Artifact-Authority-Registry]] — scoped authority channels, trust roots, and rules
+Kristal is designed so useful AI work does not disappear after one answer.
+
+```text
+research / extraction / reasoning
+        ↓
+traceable assertions
+        ↓
+Kristal State
+        ↓
+human correction / validation / new evidence
+        ↓
+richer Kristal State
+        ↓
+next human or AI starts from accumulated work
+```
+
+This makes the corpus a cumulative institutional memory rather than a sequence of disposable conversations.
 
 ---
 
-## Core workflows
+## Main v6 concepts
 
-- [[Workflow-Build-and-Validate]]
-- [[Workflow-Publish-and-Distribute]]
-- [[Workflow-Activate-Rollback-Downgrade]]
-- [[Workflow-Subsets-Recipes]]
-- [[Workflow-Federation-and-Curation]]
+- [[Kristal-State]] — canonical structured artifact
+- [[Valuations-and-Value-Semantics]] — typed measures and state semantics
+- [[Coordinates-and-Applicability]] — geometry vs applicability envelope
+- [[Record-Roles]] — external constraints, observations, rules, derivations, decisions and actions
+- [[Actionability-and-Human-Boundaries]] — automate deterministic work without bypassing authority
+- [[Identity-and-Determinism]] — content identity, hashing and reproducibility
+- [[Trust-Authority-and-Signatures]] — integrity vs recognition
+- [[Query]] — read/query projected material without creating parallel truth
+- [[Ecosystem-Integration]] — IK, Da’at, Orgo and communication boundaries
 
 ---
 
-## Technical docs
+## Legacy v5 surfaces
 
-For exact fields, schemas, conformance requirements, test vectors, and examples, use:
+Exchange and Runtime Pack documentation is retained for migration and compatibility context. It is no longer the conceptual center of Kristal v6.
 
-- `kristal-docs-v5/00-overview/`
-- `kristal-docs-v5/01-core-spec/`
-- `kristal-docs-v5/02-schemas/`
-- `kristal-docs-v5/09-test-vectors/`
-- `kristal-docs-v5/10-examples/`
+- [[Artifact-Exchange]] — historical/compatibility surface
+- [[Artifact-Runtime-Pack]] — historical/derived runtime surface
 
-## New in rc.3
-
-- [Referents & Domain-Neutral Model](Referents-and-Domain-Neutral-Model) — stable referents, shallow kinds, external-ID boundary and consumer-view neutrality.
+Use [[Migration-v5-to-v6]] when translating old field names or old consumers.

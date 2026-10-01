@@ -1,85 +1,39 @@
 # Getting Started
 
-Kristal v5 is a deterministic, portable epistemic artifact system. You build artifacts from structured epistemic work, validate and recognize them under scoped policies, distribute them with integrity metadata, and query or render them under reader policy.
+Kristal v6 starts with a small question: **what do you need to remember in a structured, traceable form?**
 
----
+## 1. Identify stable referents
 
-## What you can do with Kristal
+Give durable identities to the things your assertions are about: concepts, rules, components, taxa, recipes, institutions, symptoms, documents, processes, etc.
 
-- Compile Structured Epistemic States into Working Artifacts.
-- Preserve provenance, evidence, status, certainty, validation, authority, and scope labels.
-- Validate assertions or artifacts under explicit policy.
-- Recognize artifacts or assertions through authority channels.
-- Publish Reference Artifacts for declared scopes.
-- Build Runtime Packs for offline query.
-- Federate shards from multiple authorities without erasing disagreement.
-- Control visibility through reader policies.
+## 2. Write atomic assertions
 
----
+Use subject → predicate → object relationships small enough that evidence, applicability, measurement or disagreement can differ independently.
 
-## Core building blocks
+## 3. Add the right context
 
-- **Structured Epistemic State** — normative input unit.
-- **Exchange** — compiled artifact, either working or reference.
-- **Validation Report** — scoped validation findings and status.
-- **Authority Registry** — authority channels, trust roots, and rules.
-- **Shard Manifest** — scoped shard metadata.
-- **Federation Manifest** — deterministic composition of shards.
-- **Runtime Pack** — offline/query-optimized artifact.
-- **Reader Policy** — visibility and selection rules.
+- `coordinates` for domain geometry;
+- `applicability` for the conditions under which the assertion applies;
+- `record_role` when the functional role matters.
 
----
+## 4. Add valuations only when meaningful
 
-## Typical workflow
+Choose a dimension and a value semantics. Do not force structural assertions onto a metric; `not_applicable` is legitimate.
 
-1. **Represent**
-   - Create or ingest a Structured Epistemic State.
-   - Preserve provenance, evidence, scope, certainty, and assertion status.
+## 5. Preserve evidence and provenance
 
-2. **Compile**
-   - Produce a Working Exchange.
-   - Record build metadata and technical canonicalization/hash policy.
+Record where the assertion came from and what supports it.
 
-3. **Validate**
-   - Run schema, profile, policy, or domain validation.
-   - Produce Validation Reports.
+## 6. Keep validation and recognition separate
 
-4. **Recognize**
-   - Record authority recognition where applicable.
-   - Keep recognition scoped.
+A source does not automatically validate a claim. Validation does not automatically confer universal authority.
 
-5. **Publish & distribute**
-   - Publish working or reference artifacts.
-   - Include integrity and signature metadata where required.
+## 7. Add actionability only when policy is explicit
 
-6. **Package & activate**
-   - Build Runtime Packs.
-   - Activate only when local policy allows.
+If the organization knows when work can be automated vs when a human is required, represent that boundary. Do not infer it from a high valuation.
 
-7. **Query or render**
-   - Apply reader policy.
-   - Preserve labels for status, certainty, validation, authority, scope, and lineage.
+## 8. Derive views
 
----
+Build timelines, pathways, diagnostic views, indexes, readers or consumer projections from the canonical state rather than maintaining parallel truth stores.
 
-## If you are new
-
-Read these pages first:
-
-- [[What-is-Kristal]]
-- [[Concepts-and-Mental-Model]]
-- [[Artifacts]]
-- [[Workflow-Build-and-Validate]]
-- [[Query-Basics]]
-- [[FAQ]]
-
----
-
-## Technical details
-
-Use the main repository technical docs:
-
-- `kristal-docs-v5/00-overview/`
-- `kristal-docs-v5/01-core-spec/`
-- `kristal-docs-v5/02-schemas/`
-- `kristal-docs-v5/10-examples/`
+See [[Quickstart]] for a minimal example.

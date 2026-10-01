@@ -1,103 +1,32 @@
 # Operations: Observability & Troubleshooting
 
-This page describes what to monitor and how to diagnose Kristal v5 build, validation, distribution, activation, federation, reader policy, and query failures.
+## Identity failures
 
----
+Check standard/schema version, canonicalization profile, content boundary and hash/signature inputs.
 
-## What to observe
+## Query returns unexpected material
 
-### Build pipeline
+Check:
 
-- success/failure rate;
-- duration;
-- queue depth;
-- retries and timeouts;
-- compiler version and config hash;
-- reproducibility mismatches.
+- reader/view policy;
+- `applicability` filters;
+- valuation dimension/value state;
+- `record_role`;
+- validation/recognition filters;
+- conflicts/supersession.
 
-### Validation
+## Automation unexpectedly blocked
 
-- validation status counts;
-- validation policy failures;
-- evidence missing;
-- schema failures;
-- profile failures;
-- rejected or disputed assertions.
+Check `actionability.mode`, `requires_human_validation`, missing inputs and the downstream owner admission/authority policy.
 
-### Authority and trust
+## Automation unexpectedly attempted
 
-- signature verification failures;
-- trust root mismatch;
-- unrecognized authority channel;
-- revoked key or authority;
-- recognition status changes.
+Verify that a consumer did not infer actionability from valuation magnitude. `high` never means “execute”.
 
-### Distribution and activation
+## Missing/incorrect measurements
 
-- publish failures;
-- missing artifact references;
-- hash mismatch events;
-- activation failures;
-- rollback events;
-- downgrade blocks;
-- stale pack rejection.
+Verify that the valuation dimension and `value_semantics` are correct and that `unknown`/`not_applicable` have not been coerced.
 
-### Query and reader policy
+## Projection drift
 
-- query latency;
-- pagination errors;
-- capability mismatch;
-- reader policy denial;
-- missing labels;
-- unexpected visibility.
-
----
-
-## Recommended log fields
-
-Use structured logs with:
-
-- `tenant_id`
-- `environment`
-- `build_id`
-- `artifact_id`
-- `runtime_pack_id`
-- `authority_channel_id`
-- `reader_policy_id`
-- `validation_policy_id`
-- `scope.domain`
-- `scope.subdomain`
-- `stage`
-- `event`
-- `duration_ms`
-- `error_code`
-- `correlation_id`
-
----
-
-## Common troubleshooting paths
-
-### Artifact verifies but content is hidden
-
-Check reader policy, authority channel filters, validation status filters, certainty level filters, and scope filters.
-
-### Artifact exists but cannot activate
-
-Check activation policy, revocation state, compatibility, tenant/environment scope, and Runtime Pack source artifact status.
-
-### Federation shows conflicting claims
-
-This may be expected. Check whether the composition policy is `preserve_disagreement` and whether reader policy includes disputed positions.
-
-### Query result missing labels
-
-Check Runtime Pack materialization and query contract. The pack may not have preserved labels required by the reader policy.
-
----
-
-## Related pages
-
-- [[Operations]]
-- [[Operations-Release-Strategy]]
-- [[Query-Pagination-and-Capabilities]]
-- [[Workflow-Activate-Rollback-Downgrade]]
+Recompute the projection from the pinned source state and declared transform/profile. A derived store should be disposable and reproducible.

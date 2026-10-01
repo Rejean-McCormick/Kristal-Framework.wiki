@@ -1,84 +1,31 @@
 # Workflow: Publish & Distribute
 
-Publishing makes Kristal artifacts available. Distribution moves them across stores, mirrors, clients, or platforms.
+Publishing a Kristal v6 artifact means making a content-addressed state or projection available to consumers with enough metadata to verify and interpret it.
 
-Publishing does not by itself make every assertion validated, recognized, or visible.
+## Publish the canonical source
 
----
+Prefer publishing the `kristal_state` identity/hash plus any validation/recognition/reader-policy references required by the consumer contract.
 
-## What can be published
+## Derived materializations
 
-A publisher may publish:
+If distributing an index, runtime/query store or consumer projection, include:
 
-- Working Exchanges;
-- Reference Exchanges;
-- Validation Reports;
-- Authority Recognition artifacts;
-- Authority Registries;
-- Shard Manifests;
-- Federation Manifests;
-- Runtime Packs;
-- Reader Policies;
-- Revocation lists;
-- test vectors and examples.
+- source state identifier/hash;
+- transform/profile/version;
+- relevant reader/applicability policy;
+- integrity metadata;
+- enough labels to preserve valuation/role/actionability meaning.
 
----
+## Do not flatten
 
-## Publication metadata
+Distribution should not turn:
 
-Published artifacts should preserve:
+- unknown into false;
+- `not_applicable` into low;
+- a vector into an unexplained single score;
+- validation into authority;
+- `automatic` into execution permission.
 
-- artifact status;
-- content hashes;
-- signatures where applicable;
-- validation references;
-- authority recognition references;
-- reader policy references;
-- scope;
-- lineage;
-- revocation references.
+## Reference use
 
----
-
-## Working vs reference publication
-
-A Working Artifact may be published for review, research, staging, or collaboration.
-
-A Reference Artifact should indicate the authority channel, recognition status, scope, validation policy, and certainty metadata that support its reference use.
-
----
-
-## Distribution checks
-
-Consumers should enforce required verification when declared:
-
-- hash checks;
-- signature checks;
-- trust root checks;
-- revocation checks;
-- compatibility checks;
-- downgrade/rollback rules;
-- reader policy constraints.
-
----
-
-## Konnaxion role
-
-Konnaxion distribution flows may manage:
-
-- artifact retrieval;
-- manifest resolution;
-- signature verification;
-- activation pointers;
-- runtime pack delivery;
-- cache and rollback state;
-- reader-policy-selected access.
-
----
-
-## Related pages
-
-- [[Workflow-Activate-Rollback-Downgrade]]
-- [[Artifact-Runtime-Pack]]
-- [[Artifact-Federation-Manifest]]
-- [[Operations-Release-Strategy]]
+If an artifact is recommended for reference use, that recommendation should be backed by explicit artifact status and/or authority recognition for a declared applicability envelope.

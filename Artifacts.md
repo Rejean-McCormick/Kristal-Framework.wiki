@@ -1,98 +1,39 @@
 # Artifacts
 
-Kristal v5 produces a small set of standard artifacts that can be verified, distributed, queried, composed, and interpreted under reader policy.
+Kristal v6 centers on **Kristal State** as the canonical structured artifact. Other files are supporting records, policies, manifests or derived materializations.
 
-This page is a map of what exists, what it is for, and when you see it.
+## Canonical artifact
 
-> This wiki stays high-level. For exact fields and schemas, use `kristal-docs-v5/02-schemas/` and the examples in `kristal-docs-v5/10-examples/`.
+### Kristal State
 
----
+A `kristal_state` contains atomic assertions plus the labels required to interpret them safely: typed valuations, coordinates, applicability, roles, actionability, provenance/evidence, validation/recognition references, conflict/succession/lineage and integrity metadata.
 
-## Core artifacts
+See [[Kristal-State]].
 
-### Structured Epistemic State
+## Supporting artifacts
 
-**What it is:** the normative v5 input unit. It represents assertions with scope, status, certainty, provenance, evidence, validation, and authority metadata.
+### Validation / recognition records
 
-**When you get it:** before compilation, after extraction/resolution, or as an explicit submitted state.
+These record policy evaluation and scoped authority recognition. They do not rewrite the assertion into universal truth.
 
-### Exchange
+### Reader Policy
 
-**What it is:** a compiled working or reference artifact.
+Controls which labeled assertions or projections a consumer may expose.
 
-**When you get it:** after compiling a Structured Epistemic State or equivalent accepted input.
+### Referent Registry
 
-See: [[Artifact-Exchange]]
+Carries stable domain-neutral referent identities where a profile uses a separate registry.
 
-### Validation Report
+### Authority / trust material
 
-**What it is:** scoped validation findings for an assertion, artifact, shard, dataset, runtime pack, reader policy, federation, or authority surface.
+Trust roots, channels, signature metadata and related policy may be maintained separately from the state.
 
-See: [[Artifact-Validation-Report]]
+## Derived artifacts
 
-### Runtime Pack
+Indexes, query stores, runtime materializations, timelines, navigation graphs and consumer projections can be derived from canonical states.
 
-**What it is:** an offline/query-optimized package derived from an Exchange or shard set.
+They should remain tied to source state identifiers and rebuildable inputs.
 
-See: [[Artifact-Runtime-Pack]]
+## Legacy artifacts
 
----
-
-## Federation artifacts
-
-### Shard Manifest
-
-**What it is:** a manifest for a scoped shard, including scope, integrity, validation, and authority-channel metadata.
-
-See: [[Artifact-Shard-Manifest]]
-
-### Federation Manifest
-
-**What it is:** a deterministic composition of shards, authority channels, validation policies, reader policies, and disagreement-preserving composition rules.
-
-See: [[Artifact-Federation-Manifest]]
-
-### Authority Registry
-
-**What it is:** the artifact that defines authority channels, trust roots, recognition policies, validation policies, revocation rules, and scope rules.
-
-See: [[Artifact-Authority-Registry]]
-
----
-
-## Supporting artifact families
-
-Kristal v5 also uses or may reference:
-
-- Authority Recognition artifacts
-- Reader Policies
-- Revocations
-- Review bundles
-- Transparency log entries
-- Query contracts
-- Runtime pack manifests
-- Test vectors
-
----
-
-## Conceptual dependency graph
-
-```text
-Structured Epistemic State -> Exchange
-Exchange -> Runtime Pack
-Exchange / Shard / Assertion -> Validation Report
-Authority Channel -> Authority Recognition
-Shard Manifest -> Exchange or shard payload
-Federation Manifest -> Shard Manifests + authority registry + reader policies
-Reader Policy -> visible/queryable/renderable subset
-```
-
----
-
-## How to choose what you need
-
-- If you want to compile structured work: **Structured Epistemic State + Exchange**
-- If you want to evaluate status: **Validation Report**
-- If you want offline query: **Runtime Pack**
-- If you want multi-authority composition: **Shard Manifest + Federation Manifest + Authority Registry**
-- If you want controlled visibility: **Reader Policy**
+The v5 Exchange / Runtime Pack / shard / federation surfaces are retained in this wiki as compatibility documentation. New v6 models should not treat them as a second canonical truth layer.

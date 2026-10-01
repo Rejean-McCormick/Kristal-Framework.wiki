@@ -1,121 +1,74 @@
 # Concepts & Mental Model
 
-This page explains Kristal v5 in system terms: what the pieces are, how they fit, and what guarantees you should expect.
+Kristal v6 separates a stable structural substrate from domain-specific semantics.
 
----
+## Structural invariants
 
-## Mental model in one sentence
+Across domains, Kristal keeps these concerns stable:
 
-Kristal turns structured epistemic work into portable, verifiable artifacts without confusing existence, integrity, validation, authority, certainty, or reader visibility.
+1. stable identities / referents;
+2. atomic assertions;
+3. explicit applicability;
+4. typed valuations;
+5. provenance and evidence;
+6. validation and authority recognition;
+7. conflict, succession and lineage;
+8. deterministic identity and reproducibility;
+9. reader/projection separation;
+10. actionability distinct from execution authority.
 
----
+## Programmable semantics
 
-## The core loop
+What varies by domain is the interpretation of the structure.
 
-1. **Collect** signals, drafts, datasets, submissions, or extracted claims.
-2. **Represent** them as a Structured Epistemic State.
-3. **Compile** them into a Working Artifact.
-4. **Validate** assertions, datasets, artifacts, or shards under scoped policies.
-5. **Recognize** authority for declared scopes.
-6. **Publish** working or reference artifacts.
-7. **Package** Runtime Packs for offline/query use.
-8. **Read/query/render** through explicit reader policies.
-9. **Evolve** through versions, forks, revocations, rollback, and federation.
+The same ordinal valuation vocabulary might mean:
 
----
+- proof closure in mathematics;
+- diagnostic support in automotive troubleshooting;
+- constitutive necessity in recipes;
+- administrative applicability in an institutional pathway;
+- taxonomic acceptance in botany;
+- maintenance necessity in building operations.
 
-## The separation that matters
+The important rule is that the **dimension is explicit**. `high` has no universal meaning outside the valuation dimension that defines it.
+
+## Canonical core
 
 ```text
-artifact existence
-≠ artifact integrity
-≠ assertion status
-≠ certainty level
-≠ validation status
-≠ authority recognition
-≠ reader visibility
-≠ runtime activation
+referent
+   ↓
+assertion
+(subject → predicate → object)
+   │
+   ├── valuations[]
+   ├── coordinates
+   ├── applicability
+   ├── record_role
+   ├── actionability
+   ├── evidence / provenance
+   ├── validation / recognition
+   ├── conflicts / supersedes
+   └── lineage
 ```
 
-This is the core of Kristal v5.
+Readers and projections are built from this canonical layer. A timeline, diagnostic tree, admission pathway or cross-scale view does not need to be stored as a second truth source.
 
-An artifact may be technically valid and still contain uncertain, disputed, fictional, mythological, speculative, or rejected assertions.
+## Role of `not_applicable`
 
----
+One of the strongest safeguards in the model is the ability to say that a measurement dimension simply does not apply to a structural assertion.
 
-## Structured Epistemic State
+`not_applicable` is not “zero” and not “unknown”. It is a semantic firewall.
 
-The Structured Epistemic State is the normative input unit for Kristal v5.
+## Human/machine accumulation
 
-It can contain assertions, provenance, evidence, certainty, validation metadata, authority references, scope, and lineage.
+A Kristal can be improved incrementally:
 
-`Claim-IR` may still be used by extractors and resolvers, but it is not the universal required input boundary.
+- an AI extracts a relationship;
+- evidence is attached;
+- a human corrects its applicability;
+- a later authority recognizes it;
+- a new rule supersedes the old one;
+- a derived projection is rebuilt;
+- the next agent starts from that accumulated state.
 
----
-
-## Working vs Reference artifacts
-
-A **Working Artifact** is compiled, portable, and queryable. It may contain unvalidated or disputed material if those states are explicit.
-
-A **Reference Artifact** is recognized for a declared scope by one or more authority channels.
-
-Reference does not mean universal certainty or universal agreement.
-
----
-
-## Validation
-
-Validation is scoped. It answers questions like:
-
-- What was evaluated?
-- Which validation policy applied?
-- Which authority channel issued the validation?
-- What status was assigned?
-- What certainty level and `validated_as` classification apply?
-- Which evidence supports the result?
-
-Validation can apply to assertions, artifacts, datasets, shards, runtime packs, reader policies, and federations.
-
----
-
-## Authority
-
-Authority is plural.
-
-Different authority channels may recognize different assertions, corpora, policies, or reference artifacts for different scopes.
-
-Federation must preserve those authority labels rather than merging everything into a single undifferentiated truth layer.
-
----
-
-## Reader policy
-
-Reader policy determines what a reader, runtime, query, export, or renderer may expose.
-
-Examples:
-
-- `reference_only`
-- `validated_only`
-- `high_certainty_only`
-- `research`
-- `creative`
-- `all_with_labels`
-- `custom`
-
----
-
-## Integrity
-
-Integrity protects artifacts. It does not decide whether every assertion is true.
-
-Hashes, signatures, trust roots, and reproducibility checks answer whether an artifact is the artifact it claims to be.
-
-They do not erase uncertainty, disagreement, fiction, mythology, or scoped validation labels.
-
----
-
-## Referents
-
-Kristal separates **identity of what an assertion is about** from the assertion itself. Referent Registry `1.0.0` provides stable refs and shallow kinds; Structured Epistemic State carries assertions, evidence, provenance, certainty, validation and authority.
-
-A referent is not a truth claim, and a consumer's preferred navigation lens is not Kristal ontology. See [Referents & Domain-Neutral Model](Referents-and-Domain-Neutral-Model).
+The result is durable intellectual capital rather than disposable generated text.

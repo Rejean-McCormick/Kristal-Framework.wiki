@@ -1,5 +1,8 @@
 # Artifact: Shard Manifest
 
+> **Legacy / compatibility note (v6):** this page documents a v5-era packaging/materialization surface. New v6 domain models should treat `kristal_state` as the canonical state and use this surface only when a consumer contract explicitly requires it.
+
+
 A **Shard Manifest** describes a scoped shard of Kristal material and the metadata needed to verify, validate, recognize, and compose it.
 
 A shard may represent a domain, subdomain, tenant, time window, authority channel, dataset subset, or federation slice.

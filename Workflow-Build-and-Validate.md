@@ -1,96 +1,62 @@
 # Workflow: Build & Validate
 
-This workflow turns structured epistemic input into a compiled artifact and records validation findings without confusing validation with compilation.
-
----
-
 ## Inputs
 
-Typical inputs include:
+A v6 build may begin from:
 
-- Structured Epistemic State;
-- extractor outputs projected into Structured Epistemic State;
-- datasets;
-- institutional records;
-- research submissions;
-- local notes;
-- mythology or fiction corpora;
-- previous artifacts or shard inputs.
-
----
+- observations;
+- official rules/documents;
+- extracted assertions;
+- organizational policies;
+- prior Kristal States;
+- human decisions;
+- machine-derived conclusions.
 
 ## Build
 
-The build step compiles input into a Working Exchange.
+Normalize the input into atomic assertions with explicit:
 
-It should record:
+- referents / statements;
+- `coordinates` where domain geometry matters;
+- `applicability` where scope matters;
+- `valuations[]` where a measurement/state applies;
+- `record_role` where the functional role matters;
+- provenance/evidence;
+- actionability only when a real policy defines it.
 
-- source references;
-- build ID;
-- compiler name and version;
-- configuration hash;
-- technical canonicalization profile;
-- hash target policy;
-- reproducibility-affecting policies;
-- lineage.
-
----
+Then compute canonical identity/hash using the active v6 canonicalization contract.
 
 ## Validate
 
-Validation may target:
+Validation evaluates declared policies. It should not silently overwrite:
 
-- assertions;
-- Structured Epistemic States;
-- Exchanges;
-- shards;
-- datasets;
-- Runtime Packs;
-- reader policies;
-- federation manifests.
+- the underlying measurement;
+- source provenance;
+- authority recognition;
+- applicability;
+- actionability.
 
-Validation produces Validation Reports.
+A failed or incomplete validation does not necessarily mean the state may not exist. It means consumers must preserve the failure/unknown state and must not present unsupported recognition.
 
----
+## Human review
 
-## Important v5 distinction
+Human review is useful when:
 
-Validation is scoped.
+- applicability is ambiguous;
+- sources conflict;
+- a value cannot be defensibly measured;
+- the action requires judgment/authority;
+- a derived rule would change organizational behavior.
 
-A failed or incomplete validation does not necessarily mean the artifact cannot exist. It means the artifact or assertion must not be presented as validated outside the supporting policy, scope, certainty level, and authority channel.
+The resulting human decision can itself be recorded as traceable state.
 
----
+## Checklist
 
-## Outputs
-
-Common outputs:
-
-- Working Exchange;
-- Validation Reports;
-- warnings and errors;
-- lineage records;
-- optional Authority Recognition artifacts;
-- optional Reference Exchange when recognition applies.
-
----
-
-## Operational checklist
-
-- [ ] Is the input represented as or projected into Structured Epistemic State?
-- [ ] Are assertion statuses explicit?
-- [ ] Are certainty levels explicit?
-- [ ] Are validation policies declared?
-- [ ] Are authority channels declared where relevant?
-- [ ] Are scope fields present?
-- [ ] Are provenance and evidence references preserved?
-- [ ] Are build-affecting policies recorded?
-- [ ] Are Validation Reports emitted?
-
----
-
-## Related pages
-
-- [[Artifact-Exchange]]
-- [[Artifact-Validation-Report]]
-- [[Trust-Authority-and-Signatures]]
-- [[Identity-and-Determinism]]
+- [ ] Are assertions independently addressable?
+- [ ] Are valuation dimensions explicit?
+- [ ] Are `unknown` and `not_applicable` preserved correctly?
+- [ ] Are coordinates distinct from applicability?
+- [ ] Is source/evidence distinct from validation?
+- [ ] Is authority recognition explicit?
+- [ ] Is actionability distinct from measurement?
+- [ ] Would an automatic path still cross the target owner's authority boundary?

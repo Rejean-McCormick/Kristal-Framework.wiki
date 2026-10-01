@@ -1,5 +1,8 @@
 # Artifact: Federation Manifest
 
+> **Legacy / compatibility note (v6):** this page documents a v5-era packaging/materialization surface. New v6 domain models should treat `kristal_state` as the canonical state and use this surface only when a consumer contract explicitly requires it.
+
+
 A **Federation Manifest** defines deterministic composition across shards, authority channels, validation policies, reader policies, and disagreement-preserving rules.
 
 Federation does not rewrite shards or erase disagreement. It preserves shard identity, source authority, validation status, certainty level, and scope.

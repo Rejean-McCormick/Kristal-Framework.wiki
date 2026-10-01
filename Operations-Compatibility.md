@@ -1,82 +1,35 @@
 # Operations: Compatibility
 
-This page explains how to operate Kristal v5 artifacts without breaking consumers.
+Kristal v6 is a breaking semantic generation relative to v5. Within v6, compatibility should preserve both structural and semantic meaning.
 
-Compatibility is about preserving artifact identity, query expectations, runtime behavior, reader policy semantics, and verification rules.
+## Stable expectations
 
----
+Consumers should version-gate changes to:
 
-## Compatibility goals
+- canonicalization/hash boundaries;
+- `kristal_state` required structure;
+- valuation value semantics;
+- value-state meaning;
+- record-role vocabulary/semantics;
+- actionability semantics;
+- validation/recognition meaning;
+- reader/view-policy semantics.
 
-A compatibility strategy should ensure:
+## Additive evolution
 
-- consumers can reject incompatible artifacts early;
-- publishers can roll out changes gradually;
-- rollback remains possible;
-- reader policy behavior remains explicit;
-- authority and validation labels remain interpretable;
-- schema and profile changes are versioned.
+Profiles may add optional valuation dimensions, coordinates, projections or role-specific conventions when consumers can safely ignore what they do not understand.
 
----
+## Breaking evolution
 
-## What should remain stable
+Treat these as breaking unless explicitly versioned:
 
-Across compatible changes, keep stable:
+- changing the meaning of an existing valuation dimension;
+- coercing `unknown`/`not_applicable` into numeric values;
+- changing what `automatic` authorizes;
+- changing content-hash boundaries;
+- changing validation/recognition semantics;
+- silently promoting a derived projection to canonical truth.
 
-- artifact identity expectations;
-- technical canonicalization and hashing behavior;
-- signature verification semantics;
-- query contract semantics;
-- reader policy interpretation;
-- required labels for status, validation, certainty, authority, and scope.
+## Upgrade principle
 
----
-
-## What may change with coordination
-
-- additive optional fields;
-- new profiles;
-- new validation policies;
-- new reader policy modes;
-- new query capabilities;
-- new Runtime Pack policies;
-- new authority channels.
-
-These should be explicitly declared and versioned.
-
----
-
-## Breaking changes
-
-Treat these as breaking unless explicitly version-gated:
-
-- removing required fields;
-- changing field meaning;
-- changing technical canonicalization or hashing;
-- changing signature semantics;
-- changing reader policy semantics;
-- changing federation composition behavior;
-- changing Runtime Pack activation compatibility;
-- changing authority recognition semantics.
-
----
-
-## Upgrade playbook
-
-1. Publish new artifacts without activation.
-2. Validate schemas and profiles.
-3. Run smoke queries under representative reader policies.
-4. Verify rollback targets remain available.
-5. Canary activation for a small scope.
-6. Expand activation gradually.
-7. Keep prior artifacts available for audit and rollback.
-8. Deprecate old surfaces only after consumers have migrated.
-
----
-
-## Related pages
-
-- [[Workflow-Activate-Rollback-Downgrade]]
-- [[Operations-Release-Strategy]]
-- [[Operations-Observability-and-Troubleshooting]]
-- [[Query-Pagination-and-Capabilities]]
+Prefer machine-readable version gates and validation over heuristic compatibility.

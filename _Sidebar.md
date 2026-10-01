@@ -6,21 +6,30 @@
 - [[Quickstart]]
 - [[Glossary]]
 
-## Comprendre Kristal v5
+## Comprendre Kristal v6
 - [[What-is-Kristal]]
 - [[Concepts-and-Mental-Model]]
-* [Referents & Domain-Neutral Model](Referents-and-Domain-Neutral-Model)
+- [[Kristal-State]]
+- [[Referents-and-Domain-Neutral-Model]]
 - [[Identity-and-Determinism]]
 - [[Trust-Authority-and-Signatures]]
 
-## Artefacts
-- [[Artifacts]]
-- [[Artifact-Exchange]]
-- [[Artifact-Runtime-Pack]]
-- [[Artifact-Validation-Report]]
-- [[Artifact-Shard-Manifest]]
-- [[Artifact-Federation-Manifest]]
-- [[Artifact-Authority-Registry]]
+## Sémantique v6
+- [[Valuations-and-Value-Semantics]]
+- [[Coordinates-and-Applicability]]
+- [[Record-Roles]]
+- [[Actionability-and-Human-Boundaries]]
+- [[Automation-and-Organizational-Memory]]
+- [[Examples-and-Archetypes]]
+
+## Query & projections
+- [[Query]]
+- [[Query-Basics]]
+- [[Query-Pagination-and-Capabilities]]
+
+## Intégration
+- [[Ecosystem-Integration]]
+- [[Migration-v5-to-v6]]
 
 ## Workflows
 - [[Workflows]]
@@ -30,10 +39,14 @@
 - [[Workflow-Subsets-Recipes]]
 - [[Workflow-Federation-and-Curation]]
 
-## Query & reader policy
-- [[Query]]
-- [[Query-Basics]]
-- [[Query-Pagination-and-Capabilities]]
+## Legacy / compatibilité
+- [[Artifacts]]
+- [[Artifact-Exchange]]
+- [[Artifact-Runtime-Pack]]
+- [[Artifact-Validation-Report]]
+- [[Artifact-Shard-Manifest]]
+- [[Artifact-Federation-Manifest]]
+- [[Artifact-Authority-Registry]]
 
 ## Ops
 - [[Operations]]

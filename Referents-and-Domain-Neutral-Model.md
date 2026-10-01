@@ -1,51 +1,21 @@
 # Referents & Domain-Neutral Model
 
-Kristal v5.0.0-rc.3 introduces **Referent Registry 1.0.0** as a small identity layer for the things assertions talk about.
+Kristal keeps **identity of what an assertion is about** separate from the assertion itself.
 
-A referent has a stable internal `ref`, a shallow `kind`, one or more labels, and optional external identifiers/classifications.
+A referent may represent a person, collective, place, work, document, concept, process, object, system or another stable domain entity.
 
-Core kinds are deliberately limited:
+## Domain neutrality
 
-```text
-person
-collective
-work
-edition
-manifestation
-document
-concept
-place
-installation
-activity
-process
-event
-physical_object
-system
-other
-```
+The core should remain shallow enough that consumers can build different navigation lenses without redefining referent identity.
 
-This is **not** a universal domain ontology. A consumer may organize one corpus around people, another around installations/processes, and another around works. Those are projection/navigation choices, not changes to Kristal semantics.
+A botanical reader might navigate family → genus → species. An automotive reader might navigate manufacturer → platform → model → year. A historical reader might organize by technology → manifestation → occurrence.
 
-## Actors
-
-The profile fixes only two actor-oriented distinctions: `person` and `collective`. It does not require a universal split of collectives into organization, group, institution, company, council, movement, and so on. Such distinctions belong in classifications or domain extensions.
-
-## Concepts
-
-A concept may be a first-class referent, but concepts do not become a mandatory second axis parallel to people. A consumer glossary is normally a derived index over concepts linked to people, works, processes, documents and assertions.
+These are domain projections over stable identities.
 
 ## External identifiers
 
-Wikidata QIDs, VIAF IDs, Project Gutenberg IDs and similar identifiers are external anchors. They assist matching/discovery/provenance but do not replace the internal `ref` and do not establish epistemic validity.
+Wikidata, VIAF, provider IDs and similar identifiers are external anchors. They can aid matching and provenance; they do not replace the internal referent identity or establish the truth of assertions about it.
 
-## Documentary material
+## Taxon concept vs taxon name
 
-When relevant, preserve:
-
-```text
-work != edition != manifestation
-```
-
-The work is the intellectual/creative object, the edition is an editorial realization, and the manifestation is a concrete physical/digital carrier or provider file.
-
-Formal contract: `kristal-framework/docs/Technical-Reference/kristal-docs-v5/01-core-spec/referents-and-domain-neutral-model.md` and `02-schemas/referent-registry.schema.json`.
+The same principle becomes especially important in domains with changing classification: the referent concept should not be confused with one current label or external identifier.

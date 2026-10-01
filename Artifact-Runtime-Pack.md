@@ -1,5 +1,8 @@
 # Artifact: Runtime Pack
 
+> **Legacy / compatibility note (v6):** this page documents a v5-era packaging/materialization surface. New v6 domain models should treat `kristal_state` as the canonical state and use this surface only when a consumer contract explicitly requires it.
+
+
 A **Runtime Pack** is an offline-capable runtime/query artifact derived from an Exchange or shard set.
 
 It is optimized for activation and query performance while preserving the Kristal v5 labels needed for validation, certainty, authority, scope, provenance, and reader policy.

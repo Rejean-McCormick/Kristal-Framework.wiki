@@ -1,68 +1,36 @@
-# Workflow: Subsets & Recipes
+# Workflow Example: Recipes
 
-Subsets and recipes let builders produce scoped artifacts from larger inputs without losing determinism, provenance, or reader-policy-relevant labels.
+Recipes illustrate why v6 generalizes the old certainty concept.
 
----
+A recipe inventory is not primarily a step-by-step cookbook. It can model recipe identity, variants, ingredients, techniques and cultural context.
 
-## What a subset is
+## Ingredient valuation
 
-A subset is a selected portion of source material, such as:
+For ingredient-membership assertions, an ordinal valuation might mean **constitutive necessity**:
 
-- a domain;
-- a subdomain;
-- an authority channel;
-- a tenant;
-- a language;
-- a time window;
-- a reader-policy-selected view;
-- a research or review slice.
+```text
+established  defining / indispensable
+high         core
+medium       typical but substitutable
+low          common/peripheral
+```
 
----
+That is not a probability that the ingredient exists.
 
-## What a recipe is
+## Coordinates
 
-A recipe records how the subset was selected.
+Useful coordinates include:
 
-It should be stable, explicit, and reproducible.
+- tradition;
+- region;
+- variant family;
+- preparation structure;
+- ingredient function.
 
----
+## Historical assertions
 
-## What must be preserved
+Origin/history assertions can use a different valuation dimension such as documentary support. The assertion family determines the dimension.
 
-Subset generation must preserve:
+## Substitutions
 
-- source identity;
-- assertion IDs where possible;
-- assertion status;
-- certainty level;
-- validation status;
-- `validated_as`;
-- authority channel;
-- recognition status;
-- scope;
-- provenance;
-- evidence;
-- lineage.
-
----
-
-## Where subsets appear
-
-Subsets may produce:
-
-- Structured Epistemic States;
-- Working Exchanges;
-- Reference Exchanges;
-- Shards;
-- Runtime Packs;
-- query result bundles;
-- export artifacts.
-
----
-
-## Related pages
-
-- [[Identity-and-Determinism]]
-- [[Artifact-Shard-Manifest]]
-- [[Artifact-Runtime-Pack]]
-- [[Query-Basics]]
+An ingredient substitution can be acceptable in one variant family and incompatible with a stricter traditional definition. Preserve both the valuation and the conflict/applicability context.

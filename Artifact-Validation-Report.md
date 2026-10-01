@@ -1,8 +1,8 @@
 # Artifact: Validation Report
 
-A **Validation Report** records a scoped validation decision and the findings behind it.
+A **Validation Report** records a applicability enveloped validation decision and the findings behind it.
 
-It does not turn a claim into universal truth. It records what was evaluated, by whom or by which validator, under which policy, for which scope, with which result.
+It does not turn a claim into universal truth. It records what was evaluated, by whom or by which validator, under which policy, for which applicability envelope, with which result.
 
 ---
 
@@ -11,7 +11,7 @@ It does not turn a claim into universal truth. It records what was evaluated, by
 A Validation Report may target:
 
 - an assertion;
-- a Structured Epistemic State;
+- a Kristal State;
 - an Exchange;
 - a shard;
 - a Federation Manifest;
@@ -29,11 +29,11 @@ At a high level, it records:
 
 - target artifact or assertion;
 - target level;
-- scope;
+- applicability envelope;
 - issuer authority channel;
 - validation policy reference;
 - validation status;
-- certainty level;
+- valuation level;
 - `validated_as` classification;
 - findings;
 - evidence and provenance references;
@@ -62,8 +62,8 @@ Validation Reports make it possible to show readers:
 - validated as what;
 - by whom;
 - under which policy;
-- for which scope;
-- with what certainty;
+- for which applicability envelope;
+- with what valuation;
 - with what evidence;
 - with what limitations.
 

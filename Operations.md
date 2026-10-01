@@ -1,51 +1,24 @@
 # Operations
 
-Kristal operations cover release, distribution, activation, rollback, compatibility, observability, and troubleshooting.
+Operating Kristal v6 means protecting semantic meaning as carefully as byte integrity.
 
-The operational model preserves the v5 separations:
+Monitor:
 
-```text
-artifact existence
-≠ artifact integrity
-≠ validation status
-≠ authority recognition
-≠ reader visibility
-≠ runtime activation
-```
+- content-hash / signature failures;
+- unsupported schema/standard versions;
+- valuation dimension/value-semantics mismatches;
+- invalid value-state combinations;
+- missing provenance/evidence;
+- applicability drift;
+- reader/view-policy filtering;
+- validation/recognition conflicts;
+- actionability changes;
+- projection/source mismatch.
 
----
+## Operational invariant
 
-## Main operations pages
+An automated consumer should fail closed when it cannot interpret a required valuation, role or actionability policy safely.
 
-- [[Operations-Release-Strategy]]
-- [[Operations-Observability-and-Troubleshooting]]
-- [[Operations-Compatibility]]
+## Do not centralize operational ownership
 
----
-
-## Operational responsibilities
-
-Operators should ensure:
-
-- artifacts are published with stable identity;
-- required hashes and signatures verify;
-- revocations are applied;
-- activation is atomic;
-- rollback is available;
-- reader policy is enforced;
-- authority and scope labels are preserved;
-- Runtime Packs preserve validation and certainty labels;
-- monitoring surfaces integrity, validation, activation, and query failures separately.
-
----
-
-## What operations must not do
-
-Operations should not:
-
-- treat working artifacts as reference artifacts without recognition;
-- hide validation scope;
-- flatten authority channels;
-- strip certainty labels;
-- expose rejected or revoked material when policy blocks it;
-- present scoped validation as universal truth.
+Kristal may capture state from applications, but applications retain ownership of their mutable operational data unless an explicit architecture says otherwise.

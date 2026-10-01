@@ -1,91 +1,74 @@
 # What is Kristal?
 
-Kristal v5 is a deterministic, portable epistemic artifact system.
-
-It compiles structured epistemic work into immutable, verifiable, queryable artifacts while preserving the labels needed to understand what each assertion is, who recognizes it, how certain it is, and which reader policies may expose it.
-
----
+Kristal v6 is a **portable structured memory and actionability layer** for knowledge, state, rules, observations and decisions.
 
 ## One-sentence definition
 
-> Kristal v5 compiles Structured Epistemic States into portable and verifiable artifacts while keeping validation scoped, authority plural, certainty explicit, reader policy selectable, and disagreement preserved.
+> Kristal preserves domain knowledge as atomic, contextual, traceable assertions whose measurements, roles, applicability and automation boundaries remain explicit and reusable over time.
 
----
+Kristal is deliberately domain-neutral. It does not impose one universal ontology for mathematics, biology, regulation, recipes, diagnostics or organizational operations. It provides a stable infrastructure in which each domain can define its own geometry and measurement semantics without losing provenance, validation or identity.
 
 ## What Kristal is for
 
 Kristal is useful when you need to:
 
-- preserve provenance and evidence across compilation;
-- make artifacts reproducible and content-addressed;
-- validate claims, corpora, datasets, or artifacts under scoped policies;
-- recognize authority without pretending that one authority is universal;
-- publish offline-verifiable artifacts;
-- query selected material under explicit reader policies;
-- federate multiple sources without flattening disagreement.
-
----
+- preserve useful human and AI work instead of recreating it;
+- keep facts, rules, observations and local policies distinct;
+- represent uncertainty or graded properties without forcing binary answers;
+- keep source, evidence, validation and authority separate;
+- preserve disagreement and superseded knowledge;
+- derive views, paths, diagnostics or workflows from canonical assertions;
+- automate deterministic portions of a process without silently taking authority away from humans or source systems;
+- move the same structured knowledge between applications without turning Kristal into their mutable database.
 
 ## What Kristal is not
 
-Kristal is not a single global truth database.
+Kristal is not:
 
-It does not say that every assertion inside an artifact is universally true.
+- one global truth database;
+- one universal domain ontology;
+- a workflow engine;
+- an operational application database;
+- an authority that makes a rule official merely by storing it;
+- an actuator that may execute an action merely because it is marked `automatic`.
 
-A Kristal may contain:
+## Three common kinds of information
 
-- hypotheses;
-- claims;
-- sourced statements;
-- high-confidence facts;
-- institutional references;
-- publisher declarations;
-- legal or policy positions;
-- mythological corpora;
-- fictional corpora;
-- symbolic models;
-- disputed positions;
-- rejected or retracted claims.
+### 1. External authoritative constraints
 
-The system’s job is to prevent status confusion.
+Examples: laws, official procedures, standards, manufacturer requirements.
 
----
+Kristal records their identity, source, applicability and succession. It does not “improve” them.
 
-## Core rule
+### 2. Neutral observed state
 
-A Kristal may contain uncertain, disputed, fictional, mythological, speculative, incomplete, or erroneous assertions.
+Examples: document received, temperature measured, symptom observed, payment recorded.
 
-A Kristal must not present an assertion as validated outside the authority channel, scope, certainty level, and validation policy that support that status.
+Kristal records what happened, when, where and from which source.
 
----
+### 3. Organizational knowledge
 
-## Core pipeline
+Examples: internal thresholds, preferred diagnostic order, escalation policy, review rules, definitions of “ready”.
+
+Kristal preserves these as organization-scoped rules instead of pretending they are universal facts.
+
+These three categories can coexist in one state while remaining distinguishable through `record_role`, provenance and applicability.
+
+## Actionable without over-automation
+
+Kristal separates representation from execution:
 
 ```text
-Signal / Draft / Dataset / Submission
--> Structured Epistemic State
--> Compile
--> Working Artifact
--> Review / Validation / Attestation / Federation
--> Authority Recognition
--> Reference Artifact
--> Distribution / Runtime Pack / Reader Policy
+nuanced world
+    ↓
+Kristal State
+    ↓
+policy + actionability
+    ↓
+┌──────────────┬────────────────┐
+│ deterministic│ human expertise│
+│ automation   │ review/decision│
+└──────────────┴────────────────┘
 ```
 
----
-
-## Reader policy matters
-
-Readers do not have to see everything inside an artifact.
-
-A reader policy can select only:
-
-- reference material;
-- validated material;
-- high-certainty material;
-- research material;
-- creative or mythological material;
-- all material with labels;
-- a custom combination.
-
-A validated-only policy does not mean “universal truth.” It means visible assertions satisfy that policy’s validation, authority, certainty, and scope filters.
+The system can automate what does not require human judgment while routing ambiguity, authority, safety, interpretation and exceptions to people whose expertise is useful.
