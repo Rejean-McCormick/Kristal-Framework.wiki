@@ -41,3 +41,10 @@ Yes, by declaring the valuation dimension and semantics explicitly. The structur
 
 ## How do I migrate v5 data?
 See [[Migration-v5-to-v6]].
+
+
+## Does Kristal require a graph database?
+No. Kristal defines semantic boundaries, not a storage vendor. The same canonical meaning can be represented in graph, relational, document or event-oriented systems when identity, applicability, valuations, provenance and authority semantics are preserved. See [[Universal-Structure-and-Transposition]].
+
+## Should every nuanced value be reduced to a yes/no decision?
+No. Preserve the richest defensible representation first. A policy may later derive a binary or categorical action boundary. The projection must not erase information needed for human judgment or high-stakes reasoning. See [[Measurement-Scaling-and-Decision-Boundaries]].

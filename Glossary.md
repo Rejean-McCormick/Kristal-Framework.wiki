@@ -54,5 +54,21 @@ Typed measurement/state attached to an assertion. It declares a dimension, value
 ## Value semantics
 The mathematical/semantic shape of a valuation: boolean, categorical, set, ordinal, scalar, interval, probability, distribution, vector, partial order, state or temporal.
 
+
+## Authoritative constraint
+A record whose operative authority originates outside Kristal, such as a law, official procedure, standard or manufacturer requirement. Storing it does not create its authority.
+
+## Observed state
+A neutral capture of what was measured, received, reported or occurred, without silently converting the observation into policy or a decision.
+
+## Organizational rule
+An organization-scoped threshold, procedure, preference, escalation rule or interpretation. It may be operationally binding within that organization without being a universal fact.
+
+## Semantic transposition
+Preserving the same Kristal meaning across different physical data structures or storage systems, such as graph, relational, document or event-oriented implementations.
+
+## Decision boundary
+A policy-derived threshold or rule that maps nuanced measurements/state into an operational route such as automatic, human review, human decision or prohibited. Distinct from the underlying valuation.
+
 ## Working / Reference Exchange
 Legacy v5 packaging terminology retained for migration/compatibility. In v6 prefer Kristal State lifecycle/status plus validation/recognition.

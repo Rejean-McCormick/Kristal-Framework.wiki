@@ -9,6 +9,8 @@
 ## Comprendre Kristal v6
 - [[What-is-Kristal]]
 - [[Concepts-and-Mental-Model]]
+- [[Universal-Structure-and-Transposition]]
+- [[Information-Layers-and-Operational-Boundaries]]
 - [[Kristal-State]]
 - [[Referents-and-Domain-Neutral-Model]]
 - [[Identity-and-Determinism]]
@@ -16,6 +18,7 @@
 
 ## Sémantique v6
 - [[Valuations-and-Value-Semantics]]
+- [[Measurement-Scaling-and-Decision-Boundaries]]
 - [[Coordinates-and-Applicability]]
 - [[Record-Roles]]
 - [[Actionability-and-Human-Boundaries]]

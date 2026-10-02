@@ -49,3 +49,7 @@ ACTION       execution by an authorized owner
 ```
 
 Kristal can preserve all five as traceable records without turning them into one undifferentiated workflow state.
+
+The same principle applies to **external constraints, observed state and organizational rules**: they can contribute to one decision while retaining different authority and change boundaries. See [[Information-Layers-and-Operational-Boundaries]].
+
+Because Kristal semantics are portable across storage forms, this accumulated memory does not need to live in one monolithic database. Graph, relational, document and analytical projections may coexist when they preserve the canonical semantic boundaries. See [[Universal-Structure-and-Transposition]].

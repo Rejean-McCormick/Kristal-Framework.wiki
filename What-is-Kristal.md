@@ -8,6 +8,8 @@ Kristal v6 is a **portable structured memory and actionability layer** for knowl
 
 Kristal is deliberately domain-neutral. It does not impose one universal ontology for mathematics, biology, regulation, recipes, diagnostics or organizational operations. It provides a stable infrastructure in which each domain can define its own geometry and measurement semantics without losing provenance, validation or identity.
 
+Its universality comes from **preserving semantic invariants rather than imposing a storage engine**. The same Kristal meaning can be represented in a graph, relational database, JSON artifact, event stream or analytical projection as long as identity, applicability, valuations, provenance and authority boundaries remain intact. See [[Universal-Structure-and-Transposition]].
+
 ## What Kristal is for
 
 Kristal is useful when you need to:
@@ -52,7 +54,7 @@ Examples: internal thresholds, preferred diagnostic order, escalation policy, re
 
 Kristal preserves these as organization-scoped rules instead of pretending they are universal facts.
 
-These three categories can coexist in one state while remaining distinguishable through `record_role`, provenance and applicability.
+These three categories can coexist in one state while remaining distinguishable through `record_role`, provenance and applicability. The distinction is operationally important because external constraints, neutral observations and organizational rules have different owners and different change authority. See [[Information-Layers-and-Operational-Boundaries]].
 
 ## Actionable without over-automation
 

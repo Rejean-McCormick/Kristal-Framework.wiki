@@ -78,3 +78,7 @@ The threshold belongs to policy/actionability. It does not redefine the underlyi
 ## Avoid fake precision
 
 Do not convert qualitative review into `0.83` just because a scalar field exists. Use a measurement type only when the domain has a defensible interpretation and method.
+
+## Scaling and operational boundaries
+
+A rich measurement may later be projected to a simple action boundary, but the measurement and the policy threshold remain separate. See [[Measurement-Scaling-and-Decision-Boundaries]] for binary projections, continuous measures, vectors, partial orders and legacy down-projection.

@@ -33,6 +33,8 @@ The central canonical artifact is **`kristal_state`**.
 - [[Quickstart]]
 - [[What-is-Kristal]]
 - [[Concepts-and-Mental-Model]]
+- [[Universal-Structure-and-Transposition]]
+- [[Information-Layers-and-Operational-Boundaries]]
 - [[Kristal-State]]
 - [[Valuations-and-Value-Semantics]]
 - [[Record-Roles]]
@@ -110,6 +112,9 @@ This makes the corpus a cumulative institutional memory rather than a sequence o
 
 - [[Kristal-State]] — canonical structured artifact
 - [[Valuations-and-Value-Semantics]] — typed measures and state semantics
+- [[Measurement-Scaling-and-Decision-Boundaries]] — binary, ordinal, scalar, vector and policy thresholds
+- [[Universal-Structure-and-Transposition]] — one semantic substrate across graph, relational, document and event models
+- [[Information-Layers-and-Operational-Boundaries]] — external constraints, observations, organizational rules and derived work
 - [[Coordinates-and-Applicability]] — geometry vs applicability envelope
 - [[Record-Roles]] — external constraints, observations, rules, derivations, decisions and actions
 - [[Actionability-and-Human-Boundaries]] — automate deterministic work without bypassing authority

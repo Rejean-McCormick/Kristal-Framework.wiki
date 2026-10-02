@@ -1,6 +1,6 @@
 # Concepts & Mental Model
 
-Kristal v6 separates a stable structural substrate from domain-specific semantics.
+Kristal v6 separates a stable structural substrate from domain-specific semantics. The substrate is **storage-neutral**: graph, relational, document and event-oriented implementations can all preserve the same Kristal meaning. See [[Universal-Structure-and-Transposition]].
 
 ## Structural invariants
 
@@ -58,6 +58,17 @@ Readers and projections are built from this canonical layer. A timeline, diagnos
 One of the strongest safeguards in the model is the ability to say that a measurement dimension simply does not apply to a structural assertion.
 
 `not_applicable` is not “zero” and not “unknown”. It is a semantic firewall.
+
+## Information layers
+
+A mature Kristal also distinguishes the authority/change nature of records:
+
+- external authoritative constraints;
+- neutral observed state;
+- organization-scoped rules and policy;
+- derived conclusions, decisions and actions.
+
+These layers may interact without being collapsed. See [[Information-Layers-and-Operational-Boundaries]].
 
 ## Human/machine accumulation
 
