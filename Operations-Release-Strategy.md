@@ -1,64 +1,44 @@
 # Operations: Release Strategy
 
-A Kristal v6 release strategy controls how canonical states, policies, validation/recognition material and derived projections move through environments.
+A v8 release strategy treats canonical source material and optional capability/read artifacts as different release concerns.
 
-## Release units
+## Release units may include
 
-A release may include:
+- v6 `kristal_state` artifacts;
+- v7 semantic registries / Mesh / KOS material;
+- validation / recognition / trust material;
+- lexical Kristals and lexicon stacks;
+- query-index build profiles;
+- KQP capability metadata;
+- AI context/compact-encoding profiles;
+- semantic-fingerprint profiles;
+- compatibility adapters.
 
-- one or more `kristal_state` artifacts;
-- validation / recognition records;
-- Referent Registry changes;
-- reader/view policies;
-- authority/trust material;
-- derived indexes/query stores/runtime projections;
-- compatibility adapters for legacy Exchange/Runtime Pack consumers.
+## Recommended stages
 
-## Release stages
+1. validate canonical v6/v7 source material under inherited contracts;
+2. validate v8 companion schemas/capabilities;
+3. publish content-addressed canonical artifacts;
+4. publish lexical companions separately;
+5. build/rebuild derived query indexes;
+6. verify index/source fingerprint linkage;
+7. canary KQP behavior, completeness and continuation;
+8. validate AI context budgets/provenance/trust metadata;
+9. activate consumer capability/profile versions;
+10. monitor and retain rollback targets.
 
-Common stages:
+## Canary checks
 
-1. build canonical state;
-2. validate structure and declared policies;
-3. recognize under authority channels when applicable;
-4. publish content-addressed artifacts;
-5. derive consumer projections;
-6. verify projection/source linkage;
-7. activate consumer version;
-8. monitor semantic + operational behavior;
-9. rollback the active pointer when necessary.
+Verify:
 
-## Activation scope
-
-Activation may be scoped by:
-
-- tenant;
-- environment;
-- region/jurisdiction;
-- service;
-- authority channel;
-- reader/view policy;
-- source state hash;
-- projection profile/version.
-
-## Canary strategy
-
-Validate:
-
-- hash/signature verification;
-- query behavior;
-- valuation/value-state preservation;
-- role/actionability preservation;
-- reader policy enforcement;
-- no accidental promotion of `automatic` to authority;
-- rollback readiness.
+- inherited hash/signature behavior remains unchanged;
+- semantic ID meaning did not drift;
+- lexical fallback is deterministic;
+- unsupported query modes fail explicitly;
+- partial results are not treated as negatives;
+- model output does not bypass authorization;
+- rollback can restore previous read/capability versions without rewriting canonical history.
 
 ## Rollback
 
-Keep prior known-good states/projections available and verifiable. Rollback selects an older active target; it does not erase later canonical history.
-
-## Related pages
-
-- [[Workflow-Publish-and-Distribute]]
-- [[Workflow-Activate-Rollback-Downgrade]]
-- [[Operations-Compatibility]]
+Rollback normally selects an older capability/read-model/lexicon version. It should not erase later canonical history or rewrite assertions to compensate for lost v8 features.

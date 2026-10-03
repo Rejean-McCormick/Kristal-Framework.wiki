@@ -1,45 +1,53 @@
 # Getting Started
 
-Kristal v6 starts with a small question: **what do you need to remember in a structured, traceable form?**
+Kristal v8 does **not** require rewriting your existing v6/v7 material. Start with the semantic source you already have, then add only the capabilities you need.
 
-## 1. Identify stable referents
+## 1. Preserve the canonical substrate
 
-Give durable identities to the things your assertions are about: concepts, rules, components, taxa, recipes, institutions, symptoms, documents, processes, etc.
+For v6, keep `kristal_state/6.0` semantics intact. For v7, keep KQ/KP/KA/KS registries, Mesh/KOS/axes and source boundaries intact.
 
-## 2. Write atomic assertions
+## 2. Make semantic identity explicit
 
-Use subject → predicate → object relationships small enough that evidence, applicability, measurement or disagreement can differ independently.
+Give stable identities to concepts, entities, relations, assertions and sources. Do not use a label as identity.
 
-## 3. Classify what kind of information it is
+See [[Semantic-Identity-and-Registries]].
 
-Before adding measurements or automation, decide whether the record is primarily an external constraint, an observation, an organizational rule, reusable reference knowledge, a derived state, a decision or an action. This determines who may change it and how downstream automation should treat it.
+## 3. Preserve provenance, scope and epistemic distinctions
 
-See [[Information-Layers-and-Operational-Boundaries]].
+The existing v6 concerns still matter: valuations, applicability, record roles, evidence/provenance, validation/recognition, conflict/succession and actionability.
 
-## 4. Add the right context
+## 4. Add language externally
 
-- `coordinates` for domain geometry;
-- `applicability` for the conditions under which the assertion applies;
-- `record_role` when the functional role matters.
+If human rendering is needed, create/select lexical Kristals instead of adding every language to canonical semantic artifacts.
 
-## 5. Add valuations only when meaningful
+Example stack:
 
-Choose a dimension and a value semantics. Boolean, categorical, ordinal, scalar, interval, probability, distribution, vector, partial-order, state and temporal forms solve different problems. Do not force structural assertions onto a metric; `not_applicable` is legitimate. See [[Measurement-Scaling-and-Decision-Boundaries]].
+```text
+fr-core + fr-science + fr-chemistry + fr-CA + project-delta
+```
 
-## 6. Preserve evidence and provenance
+See [[Language-Layer]] and [[Lexical-Resolution]].
 
-Record where the assertion came from and what supports it.
+## 5. Build read-side indexes
 
-## 7. Keep validation and recognition separate
+Indexes are rebuildable accelerators, never source truth.
 
-A source does not automatically validate a claim. Validation does not automatically confer universal authority.
+```text
+READ MODEL != CANONICAL STATE
+```
 
-## 8. Add actionability only when policy is explicit
+## 6. Query through KQP
 
-If the organization knows when work can be automated vs when a human is required, represent that boundary. Do not infer it from a high valuation.
+Resolve semantic identities, validate typed scope/traversal/budgets, then execute exact graph/assertion/evidence queries.
 
-## 9. Derive views
+See [[Query]] and [[Query-Algebra-and-Planning]].
 
-Build timelines, pathways, diagnostic views, indexes, readers or consumer projections from the canonical state rather than maintaining parallel truth stores.
+## 7. Compile bounded AI context
 
-See [[Quickstart]] for a minimal example.
+Generate semantic atoms with provenance, completeness and omissions. Apply lexical rendering only after semantic selection.
+
+See [[AI-Context-Compiler]].
+
+## 8. Claim only implemented capabilities
+
+A deployment can implement only V8-Reader, or Reader + Language, or Reader + Query, etc. See [[Conformance-v8]].

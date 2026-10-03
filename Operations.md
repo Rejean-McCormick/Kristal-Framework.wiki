@@ -1,24 +1,35 @@
 # Operations
 
-Operating Kristal v6 means protecting semantic meaning as carefully as byte integrity.
+Operating Kristal v8 means protecting semantic meaning, compatibility and query completeness as carefully as byte integrity.
 
-Monitor:
+## Monitor
 
 - content-hash / signature failures;
-- unsupported schema/standard versions;
-- valuation dimension/value-semantics mismatches;
-- invalid value-state combinations;
+- unsupported schema/standard/capability versions;
+- semantic identity resolution failures;
+- valuation / value-state mismatches in v6 material;
 - missing provenance/evidence;
 - applicability drift;
-- reader/view-policy filtering;
 - validation/recognition conflicts;
-- actionability changes;
-- projection/source mismatch.
+- lexical missing/conflict rates;
+- query index/source fingerprint mismatch;
+- partial/truncated query rates and causes;
+- continuation invalidation;
+- unavailable shards / federation fan-out;
+- AI context omissions and budget exhaustion;
+- accidental promotion of model/read output to authority.
 
-## Operational invariant
+## Operational invariants
 
-An automated consumer should fail closed when it cannot interpret a required valuation, role or actionability policy safely.
+```text
+READ MODEL != CANONICAL STATE
+PARTIAL RESULT != NEGATIVE RESULT
+MODEL OUTPUT != AUTHORITY
+CACHE != AUTHORITY
+```
+
+Consumers should fail closed or expose an explicit unsupported/partial state when required semantics cannot be interpreted safely.
 
 ## Do not centralize operational ownership
 
-Kristal may capture state from applications, but applications retain ownership of their mutable operational data unless an explicit architecture says otherwise.
+Kristal can represent state/actionability from applications, but applications retain ownership of mutable operational data unless an explicit admission/authority architecture says otherwise.

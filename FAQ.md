@@ -1,50 +1,49 @@
 # FAQ
 
-## What is Kristal, in one sentence?
-Kristal v6 is a deterministic portable knowledge/state system that preserves atomic assertions with typed valuations, applicability, provenance, roles and explicit human/automation boundaries.
+## What is Kristal v8 in one sentence?
+Kristal v8 preserves the v6 portable state and v7 semantic identity model while adding external composable language Kristals and an AI-native exact query/context layer.
 
-## Is Kristal a database?
-Not primarily. It can be indexed or materialized into databases, but its canonical role is portable, traceable artifact/state representation.
+## Does v8 replace v6 or v7?
+No. v8 is additive. Valid v6/v7 artifacts remain valid unchanged and can be adapted/read by v8 processors.
 
-## Is it only about epistemic certainty?
-No. v6 generalizes the old certainty field into typed `valuations[]`. A valuation may represent proof closure, diagnostic support, necessity, applicability, compatibility, probability, state or another explicit dimension.
+## Is Kristal language-agnostic?
+The canonical semantic layer is intended to be language-independent. v8 externalizes human lexicalization into companion lexical Kristals.
 
-## Is `high` a probability?
-Not unless the valuation uses probability semantics. In an ordinal valuation, `high` only has meaning on that declared scale.
+## Are labels semantic identity?
+No. `IDENTITY != LABEL`. KQ/KP/KA/KS identities and v6 referent identities remain separate from French, English or other labels.
 
-## Does `unknown` mean zero?
-No. `unknown`, `not_applicable`, `indeterminate` and `not_measured` are value states.
+## Do we need 300 labels inside every Kristal to support 300 languages?
+No. Language/domain/region/project lexicons are separate, composable artifacts. Users load only the relevant lexical stack.
 
-## What is `record_role`?
-It describes whether a record is, for example, an external authoritative constraint, observed state, organizational rule, reference knowledge, derived state, decision, action or structural record.
+## What happens if a translation is missing?
+The resolver preserves the semantic ID and reports `lexical_status: missing`. It does not invent a canonical translation.
 
-## Does `authoritative_constraint` make a rule official?
-No. Authority comes from the actual source/provenance/recognition chain.
+## Is KQP just vector search/RAG?
+No. Approximate search can discover candidate IDs, but exact semantic query begins after identity resolution and traverses declared relations/assertions/evidence.
 
-## What is `actionability`?
-It represents whether a proposed action is automatic, human-gated, manual/prohibited or lacks sufficient information under the declared policy.
+## Can an AI query a Kristal without loading the entire thing?
+Yes. KQP supports bounded exact queries, pagination and semantic slices; the AI Context Compiler then selects semantic atoms under explicit byte/token budgets.
 
-## Does `automatic` let Kristal execute the action?
-No. Execution authority remains with the owning system and its admission/authorization contract.
+## Does a partial query mean the missing fact is false?
+No. `PARTIAL RESULT != NEGATIVE RESULT` and `OMISSION BY BUDGET != NEGATION`.
 
-## What happened to Working/Reference Exchange?
-They are retained as legacy/compatibility concepts. In v6, the canonical `kristal_state` has lifecycle/status, validation and recognition without requiring two universal artifact classes.
+## Are query indexes authoritative?
+No. They are rebuildable read models: `QUERY INDEX != SOURCE OF TRUTH`.
 
-## What happened to Runtime Pack?
-Runtime/query materializations remain useful derived artifacts, but they are not the canonical truth layer.
+## Can model output directly change a Kristal?
+Not merely because it came from a model. `MODEL OUTPUT != AUTHORITY`. Mutation/admission requires separate deterministic validation/authorization.
 
-## Can AI enrich a Kristal over time?
-Yes. That is a primary design goal: extraction, reasoning, human corrections, validation, decisions and new observations can accumulate as traceable structured work.
+## What is a semantic fingerprint?
+An optional versioned digest over a declared semantic projection. It is distinct from inherited canonical byte/content hashes.
 
-## Can a domain reinterpret the main scale?
-Yes, by declaring the valuation dimension and semantics explicitly. The structural protocol is shared; domain meaning is specialized.
+## Does v8 require a graph database?
+No. The standard defines semantic/query boundaries, not a storage vendor.
 
-## How do I migrate v5 data?
-See [[Migration-v5-to-v6]].
+## Does the reference runtime implement everything?
+It implements local Reader/Language/Query/AI-Context/Integrity reference behavior but does not currently claim remote V8-Federation transport conformance. See [[Reference-Runtime-v8]].
 
+## How do I migrate from v7?
+You normally do not rewrite the v7 core. Add capabilities around it. See [[Migration-v7-to-v8]].
 
-## Does Kristal require a graph database?
-No. Kristal defines semantic boundaries, not a storage vendor. The same canonical meaning can be represented in graph, relational, document or event-oriented systems when identity, applicability, valuations, provenance and authority semantics are preserved. See [[Universal-Structure-and-Transposition]].
-
-## Should every nuanced value be reduced to a yes/no decision?
-No. Preserve the richest defensible representation first. A policy may later derive a binary or categorical action boundary. The projection must not erase information needed for human judgment or high-stakes reasoning. See [[Measurement-Scaling-and-Decision-Boundaries]].
+## How do I migrate old v5 material?
+Use [[Migration-v5-to-v6]] first for the portable semantic generation, then add v7/v8 capabilities as appropriate.

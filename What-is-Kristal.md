@@ -1,76 +1,62 @@
 # What is Kristal?
 
-Kristal v6 is a **portable structured memory and actionability layer** for knowledge, state, rules, observations and decisions.
+Kristal is a **portable structured memory, semantic interoperability and bounded actionability standard** for preserving knowledge/state as explicit, traceable material that can be reused by humans and machines.
+
+In v8, the system is layered:
+
+```text
+v6 portable state
+   +
+v7 semantic identity / Kristall
+   +
+v8 Language + AI Query capabilities
+```
 
 ## One-sentence definition
 
-> Kristal preserves domain knowledge as atomic, contextual, traceable assertions whose measurements, roles, applicability and automation boundaries remain explicit and reusable over time.
-
-Kristal is deliberately domain-neutral. It does not impose one universal ontology for mathematics, biology, regulation, recipes, diagnostics or organizational operations. It provides a stable infrastructure in which each domain can define its own geometry and measurement semantics without losing provenance, validation or identity.
-
-Its universality comes from **preserving semantic invariants rather than imposing a storage engine**. The same Kristal meaning can be represented in a graph, relational database, JSON artifact, event stream or analytical projection as long as identity, applicability, valuations, provenance and authority boundaries remain intact. See [[Universal-Structure-and-Transposition]].
+> Kristal preserves structured meaning and provenance independently from storage, language and AI presentation, then exposes that meaning through deterministic projections and bounded queries without confusing read models with authority.
 
 ## What Kristal is for
 
 Kristal is useful when you need to:
 
-- preserve useful human and AI work instead of recreating it;
-- keep facts, rules, observations and local policies distinct;
-- represent uncertainty or graded properties without forcing binary answers;
-- keep source, evidence, validation and authority separate;
-- preserve disagreement and superseded knowledge;
-- derive views, paths, diagnostics or workflows from canonical assertions;
-- automate deterministic portions of a process without silently taking authority away from humans or source systems;
-- move the same structured knowledge between applications without turning Kristal into their mutable database.
+- preserve human and AI work instead of recreating it;
+- keep facts, rules, observations, local policies and derived work distinct;
+- preserve uncertainty, scope, provenance, disagreement and succession;
+- assign stable semantic identity independent from labels/language;
+- compose many Kristals into a larger Kristall without flattening source boundaries;
+- render the same semantic material through different languages/domain lexicons;
+- let AI retrieve exact semantic/evidence slices instead of loading an entire corpus;
+- automate deterministic portions of work without manufacturing execution authority.
 
 ## What Kristal is not
 
 Kristal is not:
 
-- one global truth database;
-- one universal domain ontology;
+- one global oracle or single truth database;
+- a mandatory graph database;
+- a language-specific ontology;
+- a vector database or RAG format;
 - a workflow engine;
 - an operational application database;
-- an authority that makes a rule official merely by storing it;
-- an actuator that may execute an action merely because it is marked `automatic`.
+- an authority that makes a claim official merely by storing it;
+- an actuator that gains permission because an action is marked automatic.
 
-## Three common kinds of information
+## Representation is not meaning
 
-### 1. External authoritative constraints
-
-Examples: laws, official procedures, standards, manufacturer requirements.
-
-Kristal records their identity, source, applicability and succession. It does not “improve” them.
-
-### 2. Neutral observed state
-
-Examples: document received, temperature measured, symptom observed, payment recorded.
-
-Kristal records what happened, when, where and from which source.
-
-### 3. Organizational knowledge
-
-Examples: internal thresholds, preferred diagnostic order, escalation policy, review rules, definitions of “ready”.
-
-Kristal preserves these as organization-scoped rules instead of pretending they are universal facts.
-
-These three categories can coexist in one state while remaining distinguishable through `record_role`, provenance and applicability. The distinction is operationally important because external constraints, neutral observations and organizational rules have different owners and different change authority. See [[Information-Layers-and-Operational-Boundaries]].
-
-## Actionable without over-automation
-
-Kristal separates representation from execution:
+Human labels are projections of semantic identity:
 
 ```text
-nuanced world
-    ↓
-Kristal State
-    ↓
-policy + actionability
-    ↓
-┌──────────────┬────────────────┐
-│ deterministic│ human expertise│
-│ automation   │ review/decision│
-└──────────────┴────────────────┘
+KQ… semantic identity
+     ├── fr lexical Kristal → terme français
+     ├── en lexical Kristal → English term
+     └── domain lexicon     → specialist term
 ```
 
-The system can automate what does not require human judgment while routing ambiguity, authority, safety, interpretation and exceptions to people whose expertise is useful.
+See [[Language-Layer]].
+
+## AI query is not truth creation
+
+An AI may discover candidate IDs and request exact semantic/evidence context. The deterministic query engine, capability gates and source contracts remain outside the model.
+
+See [[AI-Query-Layer]] and [[Security-and-Trust-Boundaries]].

@@ -1,33 +1,47 @@
 # Ecosystem Integration
 
-Kristal v6 is a knowledge/state artifact layer. It is designed to participate in a broader system without absorbing the authorities of those systems.
+Kristal v8 participates in larger systems without absorbing their authority.
 
-## Typical kOA pattern
+## General pattern
 
 ```text
 source system / acquisition
-        ↓ immutable snapshot / evidence
-      Da’at / ACL
-        ↓ mapping
-     Kristal State
-        ↓ projection / actionability
-Interaction Kernel / owner contract
         ↓
-Orgo / Konnaxion / other operational owner
+canonical evidence / state
+        ↓
+Kristal v6 / Kristall v7
+        ↓
+optional v8 Language + Query layers
+        ↓
+consumer / AI / interaction layer
+        ↓
+owner admission / execution contract
 ```
 
-## Interaction Kernel
+## AI integration
 
-IK transports explicit versioned Profiles and admission semantics. A Kristal artifact may inform an action, but IK/owner contracts remain the boundary for execution.
+AI clients should preferably use:
 
-## Orgo
+```text
+approximate discovery
+   ↓
+semantic identity resolution
+   ↓
+exact KQP query
+   ↓
+AI Context Compiler
+```
 
-Orgo may consume Kristal artifact-ready events as Signals and route deterministic vs human-required work using actionability metadata. It does not let Kristal directly mutate Cases or Tasks.
+rather than treating rendered prose or vector similarity as semantic authority.
 
-## SemantiK Architect / communication
+## Operational owners
 
-A communication system should not ingest arbitrary Kristal content and infer what must be said. An ACL should select the assertions that are intentionally communicable and preserve their traceability, valuations, applicability and actionability as context.
+Interaction kernels, workflow systems, Orgo/Konnaxion-like services or other owners remain responsible for admission and execution. Kristal can describe actionability and supply context; it does not acquire execution permission.
+
+## External KOS
+
+Wikidata, UNESCO, MeSH, GBIF, GeoNames and similar systems can be mapped through anti-corruption/KOS adapters. Their identifiers do not replace Kristall semantic identity merely because a mapping exists.
 
 ## Projection is not canon
 
-Consumer indexes, databases, timelines, UI summaries and Runtime-like packs are rebuildable views. They do not become a second source of truth merely because they are convenient to query.
+Consumer indexes, UI summaries, query caches, lexicalized views and AI context bundles are rebuildable projections.

@@ -1,39 +1,53 @@
 # Artifacts
 
-Kristal v6 centers on **Kristal State** as the canonical structured artifact. Other files are supporting records, policies, manifests or derived materializations.
+Kristal v8 distinguishes **canonical/source artifacts** from **external lexical companions** and **derived read artifacts**.
 
-## Canonical artifact
+## Canonical/source material
 
-### Kristal State
+### v6 Kristal State
 
-A `kristal_state` contains atomic assertions plus the labels required to interpret them safely: typed valuations, coordinates, applicability, roles, actionability, provenance/evidence, validation/recognition references, conflict/succession/lineage and integrity metadata.
+`kristal_state/6.0` remains a valid portable canonical artifact containing atomic assertions plus valuations, coordinates/applicability, roles, actionability, provenance/evidence, validation/recognition links, conflict/succession/lineage and integrity metadata.
 
 See [[Kristal-State]].
 
-## Supporting artifacts
+### v7 Kristall registries / Mesh
 
-### Validation / recognition records
+v7 semantic registries (`KQ/KP/KA/KS`), Mesh, KOS mappings, axes and source metadata remain the semantic identity/orchestration substrate for v8.
 
-These record policy evaluation and scoped authority recognition. They do not rewrite the assertion into universal truth.
+See [[Semantic-Identity-and-Registries]].
 
-### Reader Policy
+## v8 companion artifacts
 
-Controls which labeled assertions or projections a consumer may expose.
+### Lexical Kristal
 
-### Referent Registry
+External language/domain/region/project lexicalization. It represents human-facing forms and never becomes semantic authority.
 
-Carries stable domain-neutral referent identities where a profile uses a separate registry.
+### Lexicon Stack
 
-### Authority / trust material
+Declares ordered lexicons and deterministic fallback/precedence policy.
 
-Trust roots, channels, signature metadata and related policy may be maintained separately from the state.
+## v8 derived/read artifacts
 
-## Derived artifacts
+- query indexes;
+- normalized query plans;
+- KQP query results;
+- semantic slices;
+- AI context bundles;
+- compact symbol tables;
+- lexical-resolution caches;
+- search/vector indexes;
+- rendered human views.
 
-Indexes, query stores, runtime materializations, timelines, navigation graphs and consumer projections can be derived from canonical states.
+These must remain traceable/rebuildable from source state and are not canonical truth merely because they are faster to query.
 
-They should remain tied to source state identifiers and rebuildable inputs.
+```text
+READ MODEL != CANONICAL STATE
+```
+
+## Integrity artifacts
+
+Semantic fingerprints may be emitted as optional derived integrity keys under declared profiles. They do not replace inherited byte/content identities.
 
 ## Legacy artifacts
 
-The v5 Exchange / Runtime Pack / shard / federation surfaces are retained in this wiki as compatibility documentation. New v6 models should not treat them as a second canonical truth layer.
+v5 Exchange / Runtime Pack / shard / federation surfaces remain documented for compatibility. They are not promoted to the v8 canonical center.

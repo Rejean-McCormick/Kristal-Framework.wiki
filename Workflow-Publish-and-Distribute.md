@@ -1,31 +1,33 @@
 # Workflow: Publish & Distribute
 
-Publishing a Kristal v6 artifact means making a content-addressed state or projection available to consumers with enough metadata to verify and interpret it.
+Publishing v8 material means distributing canonical source artifacts and optional capability/read artifacts without confusing their authority roles.
 
-## Publish the canonical source
+## Publish canonical source independently
 
-Prefer publishing the `kristal_state` identity/hash plus any validation/recognition/reader-policy references required by the consumer contract.
+Publish inherited v6/v7 source identities/hashes and any required validation/recognition/trust references under their own contracts.
+
+## Publish lexical companions independently
+
+Lexical Kristals/stacks can be versioned and distributed separately by language/domain/region/project. Their lifecycle does not require rewriting semantic source artifacts.
 
 ## Derived materializations
 
-If distributing an index, runtime/query store or consumer projection, include:
+If distributing indexes, KQP caches/results, semantic slices or AI bundles, include enough lineage to identify:
 
-- source state identifier/hash;
-- transform/profile/version;
-- relevant reader/applicability policy;
-- integrity metadata;
-- enough labels to preserve valuation/role/actionability meaning.
+- source artifact/snapshot fingerprints;
+- build/query/profile version;
+- lexical stack if rendering was applied;
+- completeness/truncation/omission state;
+- integrity metadata.
 
 ## Do not flatten
 
-Distribution should not turn:
+Distribution must not turn:
 
-- unknown into false;
-- `not_applicable` into low;
-- a vector into an unexplained single score;
+- `unknown` into false;
+- `not_applicable` into zero;
+- partial into complete;
+- missing lexicalization into a guessed label;
+- similarity into equivalence;
 - validation into authority;
-- `automatic` into execution permission.
-
-## Reference use
-
-If an artifact is recommended for reference use, that recommendation should be backed by explicit artifact status and/or authority recognition for a declared applicability envelope.
+- model output into execution permission.

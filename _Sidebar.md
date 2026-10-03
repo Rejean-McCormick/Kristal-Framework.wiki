@@ -1,22 +1,54 @@
 # Kristal Wiki
 
-## Démarrer
+## v8 — Start
 - [[Home]]
+- [[Kristal-v8]]
+- [[Version-Stack-v6-v7-v8]]
 - [[Getting-Started]]
 - [[Quickstart]]
 - [[Glossary]]
 
-## Comprendre Kristal v6
+## v8 — Core boundaries
+- [[Core-Invariants-v8]]
+- [[Architecture-v8]]
+- [[Design-Rationale-v8]]
 - [[What-is-Kristal]]
 - [[Concepts-and-Mental-Model]]
-- [[Universal-Structure-and-Transposition]]
-- [[Information-Layers-and-Operational-Boundaries]]
-- [[Kristal-State]]
-- [[Referents-and-Domain-Neutral-Model]]
+- [[Semantic-Identity-and-Registries]]
 - [[Identity-and-Determinism]]
 - [[Trust-Authority-and-Signatures]]
+- [[Security-and-Trust-Boundaries]]
+- [[Semantic-Fingerprints-and-Integrity]]
 
-## Sémantique v6
+## v8 — Language
+- [[Language-Layer]]
+- [[Semantic-Universe-and-Lexical-Kristals]]
+- [[Lexical-Resolution]]
+
+## v8 — AI Query
+- [[AI-Query-Layer]]
+- [[Query]]
+- [[Query-Basics]]
+- [[Query-Algebra-and-Planning]]
+- [[Query-Pagination-and-Capabilities]]
+- [[Federation-Pagination-and-Continuations]]
+- [[AI-Context-Compiler]]
+- [[AI-Compact-Encoding]]
+
+## Compatibility & implementation
+- [[Adapters-v6-v7]]
+- [[Compatibility-v6-v7-v8]]
+- [[Migration-v7-to-v8]]
+- [[Migration-v5-to-v6]]
+- [[Conformance-v8]]
+- [[Reference-Runtime-v8]]
+- [[Ecosystem-Integration]]
+
+## Portable v6 state model
+- [[Kristal-State]]
+- [[Referents-and-Domain-Neutral-Model]]
+- [[Universal-Structure-and-Transposition]]
+- [[Information-Layers-and-Operational-Boundaries]]
 - [[Valuations-and-Value-Semantics]]
 - [[Measurement-Scaling-and-Decision-Boundaries]]
 - [[Coordinates-and-Applicability]]
@@ -24,15 +56,6 @@
 - [[Actionability-and-Human-Boundaries]]
 - [[Automation-and-Organizational-Memory]]
 - [[Examples-and-Archetypes]]
-
-## Query & projections
-- [[Query]]
-- [[Query-Basics]]
-- [[Query-Pagination-and-Capabilities]]
-
-## Intégration
-- [[Ecosystem-Integration]]
-- [[Migration-v5-to-v6]]
 
 ## Workflows
 - [[Workflows]]
@@ -42,7 +65,7 @@
 - [[Workflow-Subsets-Recipes]]
 - [[Workflow-Federation-and-Curation]]
 
-## Legacy / compatibilité
+## Legacy / compatibility surfaces
 - [[Artifacts]]
 - [[Artifact-Exchange]]
 - [[Artifact-Runtime-Pack]]

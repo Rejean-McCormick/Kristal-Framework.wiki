@@ -1,5 +1,7 @@
 # Record Roles
 
+> **v8 note:** This page documents the retained v6 portable-state semantics. Kristal v8 preserves this contract unchanged and adds optional v7/v8 capabilities around it. See [[Version-Stack-v6-v7-v8]].
+
 `record_role` identifies the functional role of an assertion or record in a Kristal State.
 
 This is essential when one artifact contains different kinds of information that must not be confused.

@@ -1,5 +1,7 @@
 # Kristal State
 
+> **v8 note:** This page documents the retained v6 portable-state semantics. Kristal v8 preserves this contract unchanged and adds optional v7/v8 capabilities around it. See [[Version-Stack-v6-v7-v8]].
+
 `kristal_state` is the primary canonical structured artifact in Kristal v6.
 
 It is a container for atomic assertions plus the context required to interpret them safely.

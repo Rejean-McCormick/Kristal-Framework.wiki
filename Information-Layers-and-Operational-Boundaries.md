@@ -1,5 +1,7 @@
 # Information Layers & Operational Boundaries
 
+> **v8 note:** This page documents the retained v6 portable-state semantics. Kristal v8 preserves this contract unchanged and adds optional v7/v8 capabilities around it. See [[Version-Stack-v6-v7-v8]].
+
 A useful Kristal often combines information with very different relationships to authority and change.
 
 The most important distinction is not “structured vs unstructured”. It is **what kind of thing the record represents and who is allowed to change its meaning**.

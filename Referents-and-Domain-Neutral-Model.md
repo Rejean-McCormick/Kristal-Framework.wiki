@@ -1,5 +1,7 @@
 # Referents & Domain-Neutral Model
 
+> **v8 note:** This page documents the retained v6 portable-state semantics. Kristal v8 preserves this contract unchanged and adds optional v7/v8 capabilities around it. See [[Version-Stack-v6-v7-v8]].
+
 Kristal keeps **identity of what an assertion is about** separate from the assertion itself.
 
 A referent may represent a person, collective, place, work, document, concept, process, object, system or another stable domain entity.

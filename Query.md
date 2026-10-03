@@ -1,27 +1,64 @@
-# Query
+# Query — Kristal Query Protocol (KQP)
 
-Kristal query surfaces expose selected assertions or derived projections under explicit reader/view policies.
+**Protocol:** `kristal-query/1.0`
 
-Query does not decide truth and does not create new authority. It retrieves what the selected state, filters and reader policy permit.
+KQP is the v8 machine contract for AI-oriented **read query**. It retrieves and projects canonical semantic material; it does not decide truth and does not create authority.
 
-## Useful query dimensions
+## Request
 
-A v6 query may filter or project by:
+A request can declare:
 
-- referent / subject / predicate / object;
-- assertion status;
-- valuation dimension;
-- value semantics / value state / value;
-- coordinates;
-- applicability;
-- record role;
-- actionability mode;
-- evidence/source;
-- validation or authority recognition;
-- conflicts / supersession / lineage.
+- `query_id` and query mode;
+- semantic roots;
+- optional discovery method;
+- namespace/Kristal/shard/source scope;
+- typed traversal direction and property constraints;
+- semantic/status/source filters;
+- evidence policy;
+- pagination/continuation cursor;
+- hard resource budget;
+- optional lexical rendering request;
+- output encoding preference.
 
-## Projection
+Free-form intent may guide ranking but cannot override typed constraints.
 
-A query can return a timeline, diagnostic candidate list, institutional path or other derived view. That view remains a projection of canonical assertions, not a parallel truth store.
+## Budget
 
-See [[Query-Basics]] and [[Query-Pagination-and-Capabilities]].
+Portable hard limits include:
+
+- `deadline_ms`;
+- `max_items`;
+- `max_nodes` / `max_edges` where relevant;
+- `max_bytes`;
+- optional `max_tokens` only with a declared `tokenizer_id`.
+
+Child/federated queries consume the parent budget; they do not receive a fresh independent budget.
+
+## Result
+
+A result declares:
+
+- normalized execution plan;
+- source-state fingerprints;
+- resolved roots / discovery candidates;
+- returned semantic material;
+- conflicts / unresolved items;
+- `status: complete|partial|error`;
+- semantic/evidence/source completeness;
+- truncation reasons;
+- continuation cursor;
+- explicit omissions.
+
+`partial` means useful but incomplete. It must never be interpreted as a negative answer about omitted material.
+
+## Derived status
+
+KQP results, indexes and plans are read models:
+
+```text
+QUERY INDEX != SOURCE OF TRUTH
+QUERY PLAN != ASSERTION
+PARTIAL RESULT != NEGATIVE RESULT
+```
+
+See [[Query-Basics]], [[Query-Algebra-and-Planning]] and [[Federation-Pagination-and-Continuations]].

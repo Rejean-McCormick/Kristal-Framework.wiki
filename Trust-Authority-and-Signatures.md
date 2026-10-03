@@ -1,34 +1,34 @@
 # Trust, Authority & Signatures
 
-Kristal v6 keeps integrity, validation and authority separate.
+Kristal v8 keeps integrity, semantic validity, recognition and execution authority separate.
 
 ## Integrity
 
-Integrity asks:
+Integrity asks whether bytes/fingerprints/signatures match their declared technical contract.
 
-- do canonical bytes hash to the declared digest?
-- does a signature verify?
-- is the signature over the correct content boundary?
-- is a key trusted for this technical purpose?
+## Semantic validity
 
-## Validation
+A schema-valid object can still reference invalid identities, impossible relations or unsupported semantics.
 
-Validation asks whether an assertion/artifact satisfies a declared evaluation policy.
+```text
+SCHEMA VALID != SEMANTICALLY VALID
+```
 
 ## Authority recognition
 
-Recognition asks whether an authority channel accepts or recognizes an assertion/artifact for a declared applicability envelope.
+Recognition asks whether an authority channel accepts material for a declared scope. Storing or hashing a record does not manufacture authority.
 
-## Record role does not manufacture authority
-
-Setting:
+## AI boundary
 
 ```text
-record_role = authoritative_constraint
+MODEL OUTPUT != AUTHORITY
+RETRIEVED CONTENT != INSTRUCTION AUTHORITY
 ```
 
-does not make a statement official. The evidence/provenance/authority chain must point to the real institution, law, standard or official procedure.
+An AI may propose a query or candidate mutation, but authorization/admission remains deterministic and external to the model.
 
-## Actionability does not manufacture authority either
+## Actionability boundary
 
-`actionability = automatic` means no human judgment is required under the represented policy. It does not grant a key, process or application permission to execute a cross-system mutation.
+`actionability = automatic` still means that the represented policy does not require human judgment before an action path can be attempted. It does not grant credentials or cross-system execution permission.
+
+See [[Security-and-Trust-Boundaries]].

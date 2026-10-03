@@ -1,35 +1,37 @@
 # Operations: Compatibility
 
-Kristal v6 is a breaking semantic generation relative to v5. Within v6, compatibility should preserve both structural and semantic meaning.
+Kristal v8 is additive over v6/v7. Operational compatibility should preserve inherited semantics while allowing optional v8 capabilities to be deployed independently.
 
 ## Stable expectations
 
 Consumers should version-gate changes to:
 
-- canonicalization/hash boundaries;
-- `kristal_state` required structure;
-- valuation value semantics;
-- value-state meaning;
-- record-role vocabulary/semantics;
-- actionability semantics;
+- v6 canonicalization/hash boundaries and `kristal_state` semantics;
+- v7 KQ/KP/KA/KS identity semantics;
+- valuation/value-state meaning;
+- record-role/actionability meaning;
 - validation/recognition meaning;
-- reader/view-policy semantics.
+- lexical stack resolution policy;
+- KQP query/result contracts;
+- semantic-fingerprint profiles;
+- compact encoding profiles.
 
 ## Additive evolution
 
-Profiles may add optional valuation dimensions, coordinates, projections or role-specific conventions when consumers can safely ignore what they do not understand.
+Deployments may add optional lexicons, query indexes, context compilers, encodings and specialized query modes when capability negotiation makes support explicit.
 
 ## Breaking evolution
 
-Treat these as breaking unless explicitly versioned:
+Treat as breaking unless explicitly versioned:
 
-- changing the meaning of an existing valuation dimension;
-- coercing `unknown`/`not_applicable` into numeric values;
-- changing what `automatic` authorizes;
-- changing content-hash boundaries;
-- changing validation/recognition semantics;
-- silently promoting a derived projection to canonical truth.
+- redefining an existing semantic ID or property;
+- turning a label into semantic identity;
+- changing inherited content-hash boundaries;
+- silently promoting a derived read model to canonical truth;
+- treating `partial` as negative/complete;
+- changing lexical precedence without declaring stack/profile changes;
+- changing semantic-fingerprint projection under the same profile ID.
 
 ## Upgrade principle
 
-Prefer machine-readable version gates and validation over heuristic compatibility.
+Prefer machine-readable capabilities, adapters and validation over heuristic compatibility. See [[Compatibility-v6-v7-v8]].

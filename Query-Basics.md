@@ -1,43 +1,41 @@
 # Query Basics
 
-Kristal v6 queries should preserve labels that matter to interpretation.
+v8 querying starts from **semantic identity**, not from a blob of rendered prose.
 
 ## Basic flow
 
-1. Select a `kristal_state` or derived read model.
-2. Apply applicability and reader/view policy.
-3. Filter by content and/or semantic metadata.
-4. Return assertions with enough labels to avoid semantic ambiguity.
+1. Select source Kristal/Kristall material or a declared read model.
+2. Resolve query roots to stable identities.
+3. Validate typed scope, filters, capabilities and budget.
+4. Execute exact traversal/assertion/evidence operations.
+5. Return completeness, unresolved/conflict state and continuation metadata.
+6. Optionally resolve lexical forms and compile an AI context bundle.
 
-## Common filters
+## Discovery is not semantic answer
+
+Approximate lexical/vector search may propose candidates, but exact query begins only after identity resolution.
+
+```text
+FUZZY DISCOVERY != SEMANTIC ANSWER
+```
+
+If identity remains ambiguous, return candidates/conflict instead of silently selecting one.
+
+## Direction matters
+
+Traversal is not implicitly bidirectional. `out`, `in` and `both` are explicit. Following an incoming edge is not the same as asserting the inverse semantic relation.
+
+## v6 dimensions remain valid
+
+When querying v6 portable state, preserve semantics such as:
 
 - subject / predicate / object;
-- `assertion_status`;
-- `record_role`;
-- valuation `dimension`;
-- valuation `value_semantics`;
-- valuation `value_state`;
-- coordinates;
-- applicability;
-- actionability mode;
+- assertion status / record role;
+- valuation dimension / value semantics / value state;
+- coordinates / applicability;
+- actionability;
 - source/evidence;
-- validation/recognition.
+- validation/recognition;
+- conflict/supersession/lineage.
 
-## Do not flatten valuations
-
-A query asking for `high` without a dimension is usually ambiguous. Prefer:
-
-```text
-dimension = diagnostic_support
-value = high
-```
-
-not simply:
-
-```text
-value = high
-```
-
-## `unknown` vs `not_applicable`
-
-Treat these as different states. Do not sort either as numeric zero.
+Do not flatten a valuation such as `high` without its dimension, and do not collapse `unknown` into `not_applicable` or zero.

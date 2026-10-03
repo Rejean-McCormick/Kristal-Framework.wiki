@@ -1,32 +1,47 @@
 # Operations: Observability & Troubleshooting
 
-## Identity failures
+## Identity / integrity failures
 
-Check standard/schema version, canonicalization profile, content boundary and hash/signature inputs.
+Check standard/schema version, inherited canonicalization profile, content boundary, byte hash/signature inputs and — when used — the declared semantic-fingerprint profile. Do not compare a semantic fingerprint as if it were an inherited byte hash.
 
 ## Query returns unexpected material
 
 Check:
 
-- reader/view policy;
-- `applicability` filters;
-- valuation dimension/value state;
-- `record_role`;
-- validation/recognition filters;
-- conflicts/supersession.
+- resolved semantic roots;
+- normalized query plan;
+- traversal direction and property constraints;
+- source/shard scope;
+- v6 applicability / valuation / record-role filters where relevant;
+- evidence policy;
+- query-index source fingerprints;
+- conflicts / unresolved identities.
 
-## Automation unexpectedly blocked
+## Query appears to say “nothing exists”
 
-Check `actionability.mode`, `requires_human_validation`, missing inputs and the downstream owner admission/authority policy.
+First verify completeness. A `partial` result, exhausted budget, unavailable shard or continuation requirement cannot be treated as a negative factual answer.
 
-## Automation unexpectedly attempted
+```text
+PARTIAL RESULT != NEGATIVE RESULT
+BUDGET EXHAUSTION != ABSENCE
+```
 
-Verify that a consumer did not infer actionability from valuation magnitude. `high` never means “execute”.
+## Continuation fails
 
-## Missing/incorrect measurements
+Check that the cursor still matches the normalized query, source fingerprint/snapshot set and ordering profile. A safe implementation should fail rather than resume against incompatible source state.
 
-Verify that the valuation dimension and `value_semantics` are correct and that `unknown`/`not_applicable` have not been coerced.
+## Missing / wrong lexicalization
 
-## Projection drift
+Check requested BCP 47 locale, lexicon-stack order, explicit fallback policy and conflicting equal-precedence entries. If no term resolves, preserve the semantic ID; do not synthesize a canonical label.
 
-Recompute the projection from the pinned source state and declared transform/profile. A derived store should be disposable and reproducible.
+## AI context seems incomplete
+
+Inspect the context bundle's source fingerprints, semantic/evidence closure, omissions, selection policy and byte/token budgets. Verify that semantic atoms preserve the identities/provenance needed to interpret each selected claim/edge.
+
+## Automation unexpectedly blocked or attempted
+
+Check `actionability.mode`, human-validation requirements, missing inputs and downstream owner admission/authority policy. A valuation such as `high` never means “execute,” and model output does not grant execution authority.
+
+## Projection / index drift
+
+Rebuild the derived projection/index from the pinned source state and declared transform/profile. Derived stores should be disposable/reproducible where their contract promises determinism.

@@ -1,1 +1,1 @@
-Kristal Standard 6.0.0 — Structure stable, sémantique typée, traçabilité stable, actionnabilité sans transfert d’autorité.
+Kristal Framework **v8.0.0** · [[Home]] · [[Core-Invariants-v8]] · [[Language-Layer]] · [[AI-Query-Layer]] · [[Compatibility-v6-v7-v8]]

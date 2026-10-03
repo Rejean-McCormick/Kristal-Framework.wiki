@@ -1,26 +1,34 @@
 # Workflow: Federation & Curation
 
-Federation combines multiple sources or Kristal States without erasing disagreement.
+Federation combines semantic or lexical shards without erasing source identity, disagreement or uncertainty.
 
 ## Preserve source identity
 
-Each assertion should remain traceable to the source state/evidence/provenance that produced it.
+Every assertion, mapping and lexical entry should remain traceable to the source artifact/shard and relevant provenance.
 
-## Preserve semantic dimensions
+## Preserve semantic distinctions
 
-Do not merge assertions merely because their text looks similar when they differ in:
+Do not merge material merely because rendered text looks similar. Differences may exist in:
 
+- semantic ID / property;
 - valuation dimension;
-- coordinates;
-- applicability;
+- coordinates/applicability;
 - record role;
 - validation/recognition;
-- conflict or succession relationship.
+- temporal scope;
+- lexical scope/locale;
+- conflict or succession relations.
 
-## Competing assertions
+## Domain stewardship
 
-Conflicting taxonomies, historical interpretations, diagnostics or organizational policies may coexist. Use explicit incompatibility/conflict edges and applicability rather than choosing a silent winner.
+Specialist communities may curate subject shards (for example chemistry or botany) while global contracts preserve identity, provenance, fingerprint profiles, query semantics and compatibility.
 
-## Supersession
+## Federated query
 
-When a rule or classification is replaced, preserve the older assertion with its time/applicability and link the newer one via succession/supersession rather than deleting history.
+A coordinator must preserve shard/source provenance and parent budgets. Unavailable shards yield explicit partial/unknown state instead of silent absence.
+
+## Lexical federation
+
+Semantic and lexical shards are orthogonal. A domain semantic shard can be resolved through different language stacks without changing the semantic shard.
+
+See [[Semantic-Universe-and-Lexical-Kristals]] and [[Federation-Pagination-and-Continuations]].

@@ -1,30 +1,30 @@
 # Workflows
 
-Kristal v6 workflows preserve canonical state while allowing validation, recognition, projection and operational routing to evolve independently.
+Kristal v8 keeps canonical semantic work separate from language/query projections and operational execution.
 
 A common lifecycle is:
 
 ```text
 source / observation / rule / human or AI work
         ↓
-Kristal State
+canonical v6/v7 semantic material
         ↓
-validation / recognition / correction / supersession
+validation / recognition / correction / succession
         ↓
-updated or successor Kristal State
+optional lexical companions + rebuildable indexes
         ↓
-reader/query/projection
+KQP query / human projection / AI context
         ↓
-optional actionability routing
+consumer reasoning or proposed action
         ↓
-explicit operational owner contract
+explicit admission / authority boundary
 ```
 
 ## Key rule
 
-Compilation, validation, recognition, visibility, actionability and execution are different transitions.
+Compilation, validation, recognition, lexicalization, query, context selection, actionability and execution are different transitions.
 
-A state can exist before validation. A validated assertion may still require human decision. An automatically actionable item still requires the target system's admission/authority.
+A model-generated proposal may be useful but remains a proposal until admitted. A partial query remains partial. A lexical override changes rendering preference, not semantic truth.
 
 ## Main workflows
 

@@ -1,21 +1,35 @@
 # Query: Pagination & Capabilities
 
-Query contracts should advertise what they can filter/project rather than assuming every backend supports every semantic dimension.
+v8 processors advertise only the capabilities they actually implement. A consumer must not assume every engine supports every KQP mode, encoding, index or federation feature.
 
-Useful capability flags may cover:
+## Capability examples
 
-- valuation-dimension filtering;
-- ordinal/scalar/range queries;
-- categorical/set membership;
-- coordinates;
-- applicability;
-- record role;
-- actionability;
-- validation/recognition;
-- conflict/supersession/lineage;
-- source/evidence joins;
-- projection-specific operations.
+- exact identity lookup;
+- typed neighborhood/traversal;
+- evidence closure;
+- temporal/diff operations;
+- lexical resolution;
+- AI context compilation;
+- `expanded_json` / `symbol_table_v1` output;
+- local or remote federation;
+- v6/v7 adapters.
 
-Pagination must not change semantic ordering unless the query contract declares an ordering rule.
+Unsupported operations should fail explicitly rather than be guessed.
 
-If a backend cannot safely interpret a required value semantics, it should reject or expose the limitation rather than coercing the value.
+## Pagination
+
+Pagination must preserve a stable semantic ordering. An opaque cursor should bind to:
+
+- normalized query fingerprint;
+- source snapshot/fingerprint set;
+- ordering profile;
+- last emitted position;
+- expiry/validity policy where applicable.
+
+If source state is incompatible with the continuation contract, resume must fail rather than silently continue against a different snapshot.
+
+## Completeness
+
+Every bounded/federated result should make clear whether its semantic/evidence/source coverage is complete, partial, not requested or unknown.
+
+See [[Federation-Pagination-and-Continuations]].

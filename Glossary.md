@@ -1,74 +1,100 @@
 # Glossary
 
+## AI context bundle
+A bounded derived projection designed for model consumption. Not canonical state.
+
+## BCP 47 locale
+A language tag such as `fr`, `fr-CA` or `sr-Cyrl` used for lexical/rendering selection.
+
+## Canonical state
+Inherited v6/v7 source-of-truth material under its own contract.
+
+## Completeness
+Declared extent to which a query/result satisfied requested semantic, evidence and source scope.
+
+## Continuation
+Opaque cursor/state used to resume a stable paginated query.
+
+## Discovery
+Approximate or exact process that proposes semantic identity candidates before exact traversal.
+
+## KQP
+Kristal Query Protocol `kristal-query/1.0`.
+
+## Kristal
+Portable state/projection. In v6, `kristal_state` is the central portable artifact.
+
+## Kristall
+Encyclopedic knowledge space/meta-orchestrator introduced in v7 over many Kristals, registries, Mesh/KOS mappings and projections.
+
+## Lexical Kristal
+External companion mapping semantic references to language-specific forms.
+
+## Lexicon stack
+Ordered set of lexical Kristals plus deterministic resolution/fallback policy.
+
+## Partial result
+Useful result that did not fully cover requested scope. Not evidence that omitted facts do not exist.
+
+## Query index
+Rebuildable derived structure used to accelerate query. Not semantic authority.
+
+## Semantic atom
+Context unit containing enough identities, relation/assertion material and provenance to remain interpretable when selected independently.
+
+## Semantic fingerprint
+Versioned derived digest over a declared semantic projection. Distinct from inherited byte/content hash.
+
+## Semantic universe
+Federated language-neutral semantic space using v7 identities, mappings and shards.
+
+## Symbol table
+Local compact mapping inside an AI bundle used to reduce repeated IDs. Never a persistent semantic identity.
+
+## Trust class
+Metadata describing how retrieved context should be treated by an AI/control plane. It does not itself establish factual truth.
+
 ## Applicability
-The envelope in which an assertion applies: domain, jurisdiction, time window, environment, language or other declared context.
+Envelope in which an assertion applies: domain, jurisdiction, time window, environment or other declared context.
 
 ## Assertion
-An atomic statement, typically subject → predicate → object, wrapped with semantic/traceability metadata.
+Atomic statement, typically subject → predicate → object, with semantic/traceability metadata.
 
 ## Actionability
-The policy-oriented human/automation boundary for an action. It does not itself grant execution authority.
+Policy-oriented human/automation boundary. It does not itself grant execution authority.
 
 ## Authority recognition
-A scoped recognition decision by an authority channel. Distinct from validation and signatures.
-
-## Canonicalization
-Technical process that turns JSON content into stable bytes for hashing/signing. Not a truth or authority judgment.
+Scoped recognition by an authority channel. Distinct from validation, signatures and model confidence.
 
 ## Coordinates
-Domain-specific position/context of an assertion: scale, layer, variant, operating condition, taxonomy axis, process phase, etc.
+Domain-specific position/context of an assertion.
 
 ## Derived projection
-A rebuildable view/index/materialization produced from canonical state and declared transform/policy inputs.
+Rebuildable view/index/materialization produced from canonical state and declared inputs.
 
 ## Evidence
 Material directly supporting an assertion. Distinct from provenance and validation.
 
-## Kristal State
-The primary v6 canonical structured artifact (`artifact_type: kristal_state`).
-
 ## `not_applicable`
-A value state saying the valuation dimension does not apply to the assertion. Not equivalent to low or zero.
+Value state saying a valuation dimension does not apply. Not equivalent to zero.
 
 ## `unknown`
-A value state saying the dimension applies but the value is unresolved. Not equivalent to zero.
+Value state saying a dimension applies but is unresolved. Not equivalent to zero.
 
 ## Provenance
-Trace of where an assertion/representation came from and how it was produced.
-
-## Reader / view policy
-Policy controlling which labeled material a consumer may expose.
+Trace of where material came from and how it was produced.
 
 ## Record role
-Functional role of a record, such as authoritative constraint, observed state, organizational rule, reference knowledge, derived state, decision, action or structural record.
+Functional role such as authoritative constraint, observed state, organizational rule, reference knowledge, derived state, decision, action or structural record.
 
 ## Referent
-Stable identity for what assertions are about. Distinct from the assertions themselves.
+Stable identity for what v6 assertions are about.
 
 ## Validation
-Policy evaluation of an assertion/artifact. Distinct from source existence and authority recognition.
+Policy evaluation of an assertion/artifact. Distinct from authority recognition.
 
 ## Valuation
-Typed measurement/state attached to an assertion. It declares a dimension, value semantics, value state and optional value/method/unit/scale metadata.
+Typed measurement/state attached to an assertion.
 
 ## Value semantics
-The mathematical/semantic shape of a valuation: boolean, categorical, set, ordinal, scalar, interval, probability, distribution, vector, partial order, state or temporal.
-
-
-## Authoritative constraint
-A record whose operative authority originates outside Kristal, such as a law, official procedure, standard or manufacturer requirement. Storing it does not create its authority.
-
-## Observed state
-A neutral capture of what was measured, received, reported or occurred, without silently converting the observation into policy or a decision.
-
-## Organizational rule
-An organization-scoped threshold, procedure, preference, escalation rule or interpretation. It may be operationally binding within that organization without being a universal fact.
-
-## Semantic transposition
-Preserving the same Kristal meaning across different physical data structures or storage systems, such as graph, relational, document or event-oriented implementations.
-
-## Decision boundary
-A policy-derived threshold or rule that maps nuanced measurements/state into an operational route such as automatic, human review, human decision or prohibited. Distinct from the underlying valuation.
-
-## Working / Reference Exchange
-Legacy v5 packaging terminology retained for migration/compatibility. In v6 prefer Kristal State lifecycle/status plus validation/recognition.
+Mathematical/semantic shape of a valuation: boolean, categorical, set, ordinal, scalar, interval, probability, distribution, vector, partial order, state or temporal.

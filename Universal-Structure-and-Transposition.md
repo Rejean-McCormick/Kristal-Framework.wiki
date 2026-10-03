@@ -1,5 +1,7 @@
 # Universal Structure & Transposition
 
+> **v8 note:** This page documents the retained v6 portable-state semantics. Kristal v8 preserves this contract unchanged and adds optional v7/v8 capabilities around it. See [[Version-Stack-v6-v7-v8]].
+
 Kristal is universal **not because every domain has the same ontology**, but because very different domains repeatedly require the same structural capabilities:
 
 ```text

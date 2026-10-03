@@ -1,85 +1,50 @@
 # Concepts & Mental Model
 
-Kristal v6 separates a stable structural substrate from domain-specific semantics. The substrate is **storage-neutral**: graph, relational, document and event-oriented implementations can all preserve the same Kristal meaning. See [[Universal-Structure-and-Transposition]].
+Kristal v8 separates four concerns that should never be collapsed:
 
-## Structural invariants
+1. **canonical semantic state** — inherited v6/v7 source material;
+2. **semantic identity/orchestration** — v7 Kristall identities, Mesh, KOS mappings and projections;
+3. **human lexicalization** — external v8 lexical Kristals;
+4. **AI/human access projections** — v8 query indexes, KQP results and context bundles.
 
-Across domains, Kristal keeps these concerns stable:
+## Stable structure, programmable domains
 
-1. stable identities / referents;
-2. atomic assertions;
-3. explicit applicability;
-4. typed valuations;
-5. provenance and evidence;
-6. validation and authority recognition;
-7. conflict, succession and lineage;
-8. deterministic identity and reproducibility;
-9. reader/projection separation;
-10. actionability distinct from execution authority.
+The v6 portable substrate remains storage-neutral and domain-neutral: referents, assertions, applicability, typed valuations, provenance/evidence, roles, actionability, conflict/succession and lineage.
 
-## Programmable semantics
+v7 adds shared opaque identity (`KQ/KP/KA/KS`) and large-corpus factorization without turning labels into identity.
 
-What varies by domain is the interpretation of the structure.
+v8 keeps language and AI retrieval outside that semantic authority boundary.
 
-The same ordinal valuation vocabulary might mean:
-
-- proof closure in mathematics;
-- diagnostic support in automotive troubleshooting;
-- constitutive necessity in recipes;
-- administrative applicability in an institutional pathway;
-- taxonomic acceptance in botany;
-- maintenance necessity in building operations.
-
-The important rule is that the **dimension is explicit**. `high` has no universal meaning outside the valuation dimension that defines it.
-
-## Canonical core
+## The essential v8 separations
 
 ```text
-referent
-   ↓
-assertion
-(subject → predicate → object)
-   │
-   ├── valuations[]
-   ├── coordinates
-   ├── applicability
-   ├── record_role
-   ├── actionability
-   ├── evidence / provenance
-   ├── validation / recognition
-   ├── conflicts / supersedes
-   └── lineage
+meaning          != label
+semantic ID      != external ID
+canonical state  != query index
+exact relation   != similarity score
+AI context       != canonical state
+partial result   != negative result
+model proposal   != authority
 ```
 
-Readers and projections are built from this canonical layer. A timeline, diagnostic tree, admission pathway or cross-scale view does not need to be stored as a second truth source.
+## Accumulation
 
-## Role of `not_applicable`
+Human and AI work can accumulate safely when each contribution preserves provenance and role:
 
-One of the strongest safeguards in the model is the ability to say that a measurement dimension simply does not apply to a structural assertion.
+```text
+source / observation / research
+        ↓
+structured assertions
+        ↓
+canonical Kristal / Kristall
+        ↓
+indexes + language + context projections
+        ↓
+human / AI use
+        ↓
+new candidate work
+        ↓
+validation / admission boundary
+```
 
-`not_applicable` is not “zero” and not “unknown”. It is a semantic firewall.
-
-## Information layers
-
-A mature Kristal also distinguishes the authority/change nature of records:
-
-- external authoritative constraints;
-- neutral observed state;
-- organization-scoped rules and policy;
-- derived conclusions, decisions and actions.
-
-These layers may interact without being collapsed. See [[Information-Layers-and-Operational-Boundaries]].
-
-## Human/machine accumulation
-
-A Kristal can be improved incrementally:
-
-- an AI extracts a relationship;
-- evidence is attached;
-- a human corrects its applicability;
-- a later authority recognizes it;
-- a new rule supersedes the old one;
-- a derived projection is rebuilt;
-- the next agent starts from that accumulated state.
-
-The result is durable intellectual capital rather than disposable generated text.
+The final arrow matters: model output does not automatically mutate canonical state.

@@ -1,50 +1,57 @@
-# Quickstart
+# Quickstart — v8
 
-A minimal conceptual v6 assertion might look like:
+v8 adoption is additive. A minimal deployment can keep an existing v6/v7 artifact unchanged and add language/query companions around it.
+
+## Minimal architecture
+
+```text
+canonical Kristal/Kristall
+        │
+        ├── lexical stack (optional)
+        └── query index (derived)
+                 ↓
+              KQP query
+                 ↓
+          AI context bundle
+```
+
+## Example: semantic identity + language
+
+Canonical semantic material can use stable IDs:
+
+```text
+KQ847291 -- KP31 --> KQ42
+```
+
+A French lexical companion can resolve only the human-facing representation. It does not alter the relation.
+
+If no French term is available, the resolver returns the semantic ID plus an explicit missing lexical status instead of guessing.
+
+## Example: AI query
+
+A KQP request can ask for a bounded semantic slice:
 
 ```json
 {
-  "statement": {
-    "subject": {"kind": "item", "id": "urn:asset:pump-17"},
-    "predicate": "maintenance.indicates_inspection",
-    "object": {"kind": "item", "id": "urn:inspection:bearing"}
+  "mode": "semantic_slice",
+  "roots": ["KQ847291"],
+  "traversal": {
+    "direction": "out",
+    "max_depth": 2
   },
-  "assertion_status": "sourced",
-  "record_role": "derived_state",
-  "coordinates": [
-    {"axis": "operating_condition", "value": "high_vibration"}
-  ],
-  "applicability": {
-    "domain": "operations",
-    "subdomain": "maintenance"
-  },
-  "valuations": [
-    {
-      "dimension": "intervention_necessity",
-      "value_semantics": "ordinal",
-      "value_state": "known",
-      "value": "high"
-    }
-  ],
-  "actionability": {
-    "mode": "human_review",
-    "requires_human_validation": true
-  },
-  "evidence_refs": ["urn:sensor:vibration:event-834"]
+  "budget": {
+    "max_nodes": 120,
+    "max_bytes": 131072
+  }
 }
 ```
 
-The important point is the separation:
-
-- the observation/evidence is not the decision;
-- `high` is high **intervention necessity**, not universal truth;
-- `human_review` is a routing boundary, not a measurement;
-- the artifact does not itself execute the inspection.
+The result must say whether it is complete or partial and why anything was omitted. The AI Context Compiler can then convert the result into semantic atoms and optional `symbol_table_v1` compact encoding.
 
 ## Next steps
 
-- [[Valuations-and-Value-Semantics]]
-- [[Coordinates-and-Applicability]]
-- [[Record-Roles]]
-- [[Actionability-and-Human-Boundaries]]
-- [[Identity-and-Determinism]]
+- [[Version-Stack-v6-v7-v8]]
+- [[Language-Layer]]
+- [[AI-Query-Layer]]
+- [[Core-Invariants-v8]]
+- [[Reference-Runtime-v8]]

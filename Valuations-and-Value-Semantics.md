@@ -1,5 +1,7 @@
 # Valuations & Value Semantics
 
+> **v8 note:** This page documents the retained v6 portable-state semantics. Kristal v8 preserves this contract unchanged and adds optional v7/v8 capabilities around it. See [[Version-Stack-v6-v7-v8]].
+
 Kristal v6 replaces the old assumption of one universal `certainty_level` with **typed valuations**.
 
 A valuation answers two separate questions:

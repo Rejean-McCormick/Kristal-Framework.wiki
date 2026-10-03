@@ -1,33 +1,33 @@
 # Identity & Determinism
 
-Kristal v6 remains deterministic and content-addressable.
+Kristal v8 preserves inherited deterministic identity while adding a separate optional semantic-fingerprint mechanism.
 
-The semantic upgrade does not change the basic integrity rule: equivalent canonical content must produce stable bytes under the declared canonicalization profile and therefore stable hashes/identifiers.
+## Three different identities
+
+Do not collapse:
+
+1. **semantic identity** — stable KQ/KP/KA/KS or v6 referent identity;
+2. **byte/content identity** — inherited canonical bytes/hash under the source contract;
+3. **semantic fingerprint** — optional v8 derived digest over a declared semantic projection.
+
+```text
+IDENTITY != LABEL
+SEMANTIC FINGERPRINT != BYTE HASH
+HASH IDENTITY != FACTUAL AUTHORITY
+```
 
 ## Canonicalization
 
-The active v6 profile is:
-
-```text
-kristal.v6:jcs-rfc8785
-```
-
-Canonicalization is a technical hashing/signature process. It is **not** the act of declaring an assertion canonical, authoritative or true.
-
-## Hash target
-
-Identity calculations must follow the active contract's explicit content boundary. Identity fields, computed content hashes and signatures are normally excluded from the content they themselves identify.
-
-Do not invent a local exclusion list in each consumer.
+The v6 canonicalization profile and inherited v7 content/hash boundaries remain unchanged. Enabling v8 must not recalculate old identities merely because a language/query capability was added.
 
 ## Deterministic projections
 
-A derived projection should declare its source state(s), transform/configuration and relevant policy inputs. If those inputs are identical, the derived output should be reproducible where the projection contract promises determinism.
+Derived indexes, lexical resolutions, query plans and AI bundles should declare source state/fingerprints and their transformation/profile inputs so reproducible outputs can be rebuilt where promised.
 
-## Mutation
+## Semantic fingerprint
 
-When canonical content changes, recompute affected identifiers and signatures. Do not preserve old hashes across semantic mutation.
+A semantic fingerprint can ignore non-semantic presentation fields under a versioned profile, but it never replaces source byte identity. See [[Semantic-Fingerprints-and-Integrity]].
 
 ## Identity is not authority
 
-A perfectly reproducible hash proves content identity. It does not prove factual correctness, validation or authority recognition.
+A reproducible digest proves identity/integrity under its profile. It does not prove factual correctness, validation or authority recognition.
