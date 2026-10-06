@@ -1,53 +1,63 @@
 # Getting Started
 
-Kristal v8 does **not** require rewriting your existing v6/v7 material. Start with the semantic source you already have, then add only the capabilities you need.
+Kristal v9 does **not** require rewriting valid v6/v7/v8 material. Adoption starts by identifying what is already canonical and what is derived.
 
-## 1. Preserve the canonical substrate
+## 1. Identify the native canon
 
-For v6, keep `kristal_state/6.0` semantics intact. For v7, keep KQ/KP/KA/KS registries, Mesh/KOS/axes and source boundaries intact.
+Ask:
 
-## 2. Make semantic identity explicit
+- What data structure actually owns the domain meaning?
+- Which files are portable projections?
+- Which are read indexes/caches?
+- Which external systems retain authority?
 
-Give stable identities to concepts, entities, relations, assertions and sources. Do not use a label as identity.
+Do not choose a storage codec first.
 
-See [[Semantic-Identity-and-Registries]].
+## 2. Preserve inherited contracts
 
-## 3. Preserve provenance, scope and epistemic distinctions
+Keep existing `kristal_state/6.0`, KQ/KP/KA/KS and v8 query/language artifacts valid under their original rules.
 
-The existing v6 concerns still matter: valuations, applicability, record roles, evidence/provenance, validation/recognition, conflict/succession and actionability.
+## 3. Define Logical Artifact boundaries
 
-## 4. Add language externally
+Choose domain units with coherent schema, identity, authority and lifecycle.
 
-If human rendering is needed, create/select lexical Kristals instead of adding every language to canonical semantic artifacts.
+A tiny v6 state can remain one Logical Artifact. A complex research system may have several native artifacts.
 
-Example stack:
+## 4. Define commitments
+
+For every native contract, define:
+
+- ordered vs set-like collections;
+- logical fields;
+- default/null/absent semantics;
+- excluded physical metadata;
+- commitment profile.
+
+## 5. Create an immutable State Snapshot
+
+Pin exact owned artifact commitments and any external state/artifact dependencies.
+
+## 6. Declare Derivations where reproducibility matters
+
+Separate build provenance from epistemic provenance.
+
+## 7. Materialize only as needed
+
+- small artifact → inline;
+- huge homogeneous relation → factorized/segmented;
+- graph/DAG/AST → keep native if appropriate;
+- query/search indexes → Runtime/Derived.
+
+## 8. Preserve v8 language/query layers
+
+Lexical Kristals, KQP and AI context compilation remain valid read-side capabilities around the v9 state.
+
+## 9. Publish then activate
 
 ```text
-fr-core + fr-science + fr-chemistry + fr-CA + project-delta
+BUILD → VALIDATE → PUBLISH IMMUTABLE SNAPSHOT → ACTIVATE
 ```
 
-See [[Language-Layer]] and [[Lexical-Resolution]].
+## 10. Claim only implemented conformance profiles
 
-## 5. Build read-side indexes
-
-Indexes are rebuildable accelerators, never source truth.
-
-```text
-READ MODEL != CANONICAL STATE
-```
-
-## 6. Query through KQP
-
-Resolve semantic identities, validate typed scope/traversal/budgets, then execute exact graph/assertion/evidence queries.
-
-See [[Query]] and [[Query-Algebra-and-Planning]].
-
-## 7. Compile bounded AI context
-
-Generate semantic atoms with provenance, completeness and omissions. Apply lexical rendering only after semantic selection.
-
-See [[AI-Context-Compiler]].
-
-## 8. Claim only implemented capabilities
-
-A deployment can implement only V8-Reader, or Reader + Language, or Reader + Query, etc. See [[Conformance-v8]].
+See [[Conformance-v9]] and [[KristalDiag-v9]].

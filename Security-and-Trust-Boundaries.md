@@ -1,5 +1,8 @@
 # Security and Trust Boundaries
 
+> **v9 note:** These trust boundaries remain valid. V9 adds materialization, publication and confidentiality concerns in [[Security-and-Confidentiality-v9]].
+
+
 ## Model is an untrusted planner
 
 An AI can propose a typed query, projection or mutation request. It is not the final authority for privileged effects.

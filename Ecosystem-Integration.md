@@ -1,5 +1,8 @@
 # Ecosystem Integration
 
+> **v9 note:** V9 preserves ecosystem authority boundaries while adding pinned state/artifact composition. See [[Federation-and-Coverage-v9]].
+
+
 Kristal v8 participates in larger systems without absorbing their authority.
 
 ## General pattern

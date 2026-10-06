@@ -1,5 +1,8 @@
 # v8 Architecture
 
+> **v9 note:** This page documents the preserved v8 language/query architecture. V9 adds representation-independent logical state below/around these read capabilities. See [[Architecture-v9]].
+
+
 ## Layer model
 
 ```text

@@ -1,6 +1,6 @@
 # Identity & Determinism
 
-Kristal v8 preserves inherited deterministic identity while adding a separate optional semantic-fingerprint mechanism.
+Kristal v9 preserves inherited deterministic identity and v8 semantic fingerprints while adding separate artifact/state Logical Commitments.
 
 ## Three different identities
 

@@ -1,53 +1,76 @@
 # Artifacts
 
-Kristal v8 distinguishes **canonical/source artifacts** from **external lexical companions** and **derived read artifacts**.
+Kristal v9 distinguishes **logical authority** from **physical representation**.
 
-## Canonical/source material
+## v9 core artifacts
+
+### Logical Artifact
+
+Domain-native logical knowledge governed by a named `logical_contract` and protected by a Logical Commitment.
+
+See [[Logical-Artifacts]].
+
+### State Snapshot
+
+Immutable composition of owned Logical Artifacts and pinned external references.
+
+See [[State-Snapshots-v9]].
+
+### Derivation
+
+Build-lineage record describing declared inputs, transform, parameters/toolchain and outputs.
+
+See [[Derivations-and-Reproducibility-v9]].
+
+### Materialization Manifest
+
+Binds one exact source Logical Artifact commitment to physical blobs/segments under a named materialization profile.
+
+See [[Materialization-v9]].
+
+### Exchange
+
+Portable/verifiable packaging of a State Snapshot and materializations.
+
+See [[Exchange-and-Runtime-v9]].
+
+### Activation record
+
+Operational pointer transition selecting a published immutable State Snapshot. Activation is not part of the logical state itself.
+
+See [[Build-Publish-Activate-v9]].
+
+## Preserved v6/v7/v8 artifacts
 
 ### v6 Kristal State
 
-`kristal_state/6.0` remains a valid portable canonical artifact containing atomic assertions plus valuations, coordinates/applicability, roles, actionability, provenance/evidence, validation/recognition links, conflict/succession/lineage and integrity metadata.
+`kristal_state/6.0` remains a valid portable epistemic artifact.
 
-See [[Kristal-State]].
+### v7 registries / Mesh
 
-### v7 Kristall registries / Mesh
+KQ/KP/KA/KS registries, Mesh/KOS mappings, axes and projections remain the semantic identity/orchestration substrate.
 
-v7 semantic registries (`KQ/KP/KA/KS`), Mesh, KOS mappings, axes and source metadata remain the semantic identity/orchestration substrate for v8.
+### v8 lexical/query companions
 
-See [[Semantic-Identity-and-Registries]].
+Lexical Kristals, lexicon stacks, query indexes/results and AI context bundles remain read/access-side artifacts.
 
-## v8 companion artifacts
+## Derived/read artifacts
 
-### Lexical Kristal
+Examples:
 
-External language/domain/region/project lexicalization. It represents human-facing forms and never becomes semantic authority.
-
-### Lexicon Stack
-
-Declares ordered lexicons and deterministic fallback/precedence policy.
-
-## v8 derived/read artifacts
-
-- query indexes;
+- query/search/vector indexes;
 - normalized query plans;
-- KQP query results;
 - semantic slices;
 - AI context bundles;
-- compact symbol tables;
-- lexical-resolution caches;
-- search/vector indexes;
-- rendered human views.
-
-These must remain traceable/rebuildable from source state and are not canonical truth merely because they are faster to query.
+- local dictionaries;
+- adjacency/reverse indexes;
+- rendered human views;
+- runtime databases.
 
 ```text
 READ MODEL != CANONICAL STATE
 ```
 
-## Integrity artifacts
+## Legacy packaging
 
-Semantic fingerprints may be emitted as optional derived integrity keys under declared profiles. They do not replace inherited byte/content identities.
-
-## Legacy artifacts
-
-v5 Exchange / Runtime Pack / shard / federation surfaces remain documented for compatibility. They are not promoted to the v8 canonical center.
+V5 Exchange / Runtime Pack / shard / federation pages remain in the wiki because older deployments may still expose those contracts. Do not confuse the legacy artifact names with the v9 Logical Artifact / State Snapshot model.

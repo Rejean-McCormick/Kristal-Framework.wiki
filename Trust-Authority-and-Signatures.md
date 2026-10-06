@@ -1,6 +1,6 @@
 # Trust, Authority & Signatures
 
-Kristal v8 keeps integrity, semantic validity, recognition and execution authority separate.
+Kristal v9 keeps integrity, logical commitment, semantic validity, recognition, publication and execution authority separate.
 
 ## Integrity
 

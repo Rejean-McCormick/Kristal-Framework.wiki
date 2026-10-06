@@ -1,35 +1,57 @@
 # Workflows
 
-Kristal v8 keeps canonical semantic work separate from language/query projections and operational execution.
+Kristal v9 separates semantic authoring, derivation, materialization, publication and read-side access.
 
-A common lifecycle is:
+## Canonical authoring
 
 ```text
-source / observation / rule / human or AI work
+source / observation / domain model
         ↓
-canonical v6/v7 semantic material
+normalize under domain contract
         ↓
-validation / recognition / correction / succession
+validate semantic/epistemic rules
         ↓
-optional lexical companions + rebuildable indexes
-        ↓
-KQP query / human projection / AI context
-        ↓
-consumer reasoning or proposed action
-        ↓
-explicit admission / authority boundary
+Logical Artifact commitment
 ```
 
-## Key rule
+## State construction
 
-Compilation, validation, recognition, lexicalization, query, context selection, actionability and execution are different transitions.
+```text
+Logical Artifacts + pinned external refs
+        ↓
+State Snapshot
+```
 
-A model-generated proposal may be useful but remains a proposal until admitted. A partial query remains partial. A lexical override changes rendering preference, not semantic truth.
+## Physical build
 
-## Main workflows
+```text
+State / Artifact
+        ↓
+Materialization profiles
+        ↓
+Exchange + Runtime
+```
+
+## Publication
+
+```text
+BUILD
+  ↓
+VALIDATE
+  ↓
+PUBLISH immutable snapshot
+  ↓
+ACTIVATE channel
+```
+
+## Query/language
+
+V8 query, lexical and AI-context workflows remain derived/access-side layers around the v9 state.
+
+See:
 
 - [[Workflow-Build-and-Validate]]
 - [[Workflow-Publish-and-Distribute]]
 - [[Workflow-Activate-Rollback-Downgrade]]
-- [[Workflow-Subsets-Recipes]]
-- [[Workflow-Federation-and-Curation]]
+- [[Build-Publish-Activate-v9]]
+- [[Migration-v8-to-v9]]

@@ -1,28 +1,40 @@
 # Workflow: Activate, Roll Back, Downgrade
 
-Activation normally selects which canonical source, lexicon stack, query index/profile and projection a consumer uses. It does not rewrite historical source state.
+V9 makes activation an explicit operation over immutable published snapshots.
 
-## Activation inputs
+## Activation
 
-A decision can include:
+An activation decision selects an exact State Snapshot commitment for a channel such as `production`.
 
-- source state / content hash;
-- v7 semantic snapshot;
-- lifecycle/validation/recognition status;
-- lexical stack and locale policy;
-- query capability/profile;
-- index/source fingerprint alignment;
+Typical inputs include:
+
+- target State commitment;
+- expected previous State commitment;
+- validation/recognition status;
 - environment/tenant scope;
-- AI context budget/encoding profile;
+- runtime/materialization compatibility;
+- v8 lexical/query profile compatibility;
 - operational owner policy.
+
+The pointer transition should be atomic within the claimed transport/profile.
+
+## Compare-and-swap
+
+A publisher may require that the current active commitment still equals the base it built from. If not, activation must fail/rebase rather than silently overwrite another publication.
 
 ## Rollback
 
-Rollback selects a prior known-good source/read/lexical/profile target. Do not rewrite newer canonical state to pretend it never existed.
+Rollback selects a retained prior immutable snapshot.
+
+```text
+ROLLBACK != HISTORY REWRITE
+```
+
+Do not rewrite newer canonical history to pretend it never existed.
 
 ## Downgrade
 
-Dropping from v8 capabilities to a v7/v6 consumer may lose lexical/query/context conveniences. The downgrade must not rewrite semantic assertions to compensate for that loss.
+Dropping from v9 to v8/v7/v6 may lose materialization/lifecycle conveniences. It must not rewrite semantic claims to simulate those capabilities.
 
 ```text
 DOWNGRADE LOSS != SEMANTIC REWRITE
@@ -30,4 +42,4 @@ DOWNGRADE LOSS != SEMANTIC REWRITE
 
 ## Legacy Runtime Packs
 
-Old Runtime Pack consumers may remain as compatibility targets. Treat them as derived materializations tied to inherited canonical source state.
+Older Runtime Pack consumers may remain compatibility targets. Treat them as derived materializations bound to inherited canonical source state.

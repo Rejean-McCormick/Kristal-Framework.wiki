@@ -1,52 +1,63 @@
 # Workflow: Build & Validate
 
-## Inputs
+## 1. Identify canonical meaning first
 
-A build may begin from observations, official rules/documents, extracted assertions, organizational policies, prior Kristals, human decisions or machine-derived candidates.
+A build may begin from observations, source documents, extracted claims, domain-native models, organizational rules, prior Kristals or machine-generated candidates.
 
-## Build canonical meaning first
+Preserve the domain's true native structure. Do not flatten a DAG/AST/graph merely because a generic assertion representation exists.
 
-For v6 material, normalize into atomic assertions with explicit referents, coordinates/applicability, valuations, roles, provenance/evidence and actionability where policy actually defines it.
+## 2. Preserve inherited semantics
 
-For v7/Kristall material, preserve KQ/KP/KA/KS identity, source boundaries, Mesh/KOS mappings and unresolved/conflicting states.
+For v6, preserve referents, assertions, valuations, applicability, roles, provenance/evidence and actionability.
 
-Do **not** add language-specific labels as semantic identity merely because a human view needs them.
+For v7, preserve KQ/KP/KA/KS identity, Mesh/KOS mappings and unresolved/conflicting states.
 
-## Validate in layers
+For v8, preserve language/query boundaries and completeness semantics.
+
+## 3. Normalize under the Logical Contract
+
+The domain contract determines collection semantics, defaults and logical projection before the v9 Logical Commitment is calculated.
+
+## 4. Validate in layers
 
 ```text
 schema validation
         ↓
-semantic / referential validation
+domain semantic validation
         ↓
-authority / admission validation where applicable
+epistemic/referential validation
         ↓
-canonical acceptance
+authority/admission policy where applicable
+        ↓
+Logical Commitment verification
 ```
 
-A schema-valid artifact can still be semantically invalid or unauthorized.
+Schema validity alone is not semantic validity or authority.
 
-## Add v8 capabilities separately
+## 5. Record the Derivation
 
-After canonical semantic material is valid:
+Declare exact source commitments, transform identity/version, parameters and toolchain/policy inputs that affect the result.
 
-1. validate/build lexical companions;
-2. build rebuildable query indexes;
-3. expose KQP capabilities;
-4. test completeness/continuation;
-5. compile AI contexts under bounded budgets.
+```text
+EPISTEMIC PROVENANCE != BUILD PROVENANCE
+```
 
-## Human review
+## 6. Build derived capabilities separately
 
-Human/domain review is especially useful when identity resolution is ambiguous, lexical candidates conflict, sources disagree, applicability is uncertain, or a proposed model output would change canonical/operational behavior.
+After logical artifacts are valid:
+
+- build v6 portable projections where needed;
+- build v8 lexical/query companions;
+- build v9 materializations/runtime packs;
+- verify every derived output binds to the correct source commitment.
 
 ## Checklist
 
-- [ ] Are semantic identities stable and not label-derived?
-- [ ] Are v6/v7 inherited semantics unchanged?
-- [ ] Are provenance/evidence and authority distinct?
-- [ ] Are lexical artifacts external/non-authoritative?
-- [ ] Are indexes/read models rebuildable?
-- [ ] Does KQP expose complete/partial/error correctly?
-- [ ] Are omissions/budgets explicit?
+- [ ] Is the native canon explicit?
+- [ ] Are semantic IDs stable and not label-derived?
+- [ ] Are ordered/set-like collections defined before hashing?
+- [ ] Is epistemic provenance separate from build lineage?
+- [ ] Are derived indexes rebuildable?
+- [ ] Does the declared Logical Commitment recompute exactly?
+- [ ] Are external dependencies pinned rather than mutable?
 - [ ] Does model output still pass deterministic admission gates?

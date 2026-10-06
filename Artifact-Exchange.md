@@ -1,7 +1,6 @@
 # Artifact: Exchange
 
-> **Legacy / compatibility note (v6):** this page documents a v5-era packaging/materialization surface. New v6 domain models should treat `kristal_state` as the canonical state and use this surface only when a consumer contract explicitly requires it.
-
+> **Legacy compatibility surface:** this page describes the historical v5-era Exchange contract. Kristal v9 does not promote this historical schema to its semantic core. For the current architecture see [[Artifacts]], [[Exchange-and-Runtime-v9]], [[State-Snapshots-v9]] and [[Federation-and-Coverage-v9]].
 
 An **Exchange** is a compiled Kristal artifact.
 

@@ -1,26 +1,44 @@
 # Workflow: Publish & Distribute
 
-Publishing v8 material means distributing canonical source artifacts and optional capability/read artifacts without confusing their authority roles.
+V9 publication creates immutable logical snapshots and distributes physical representations without confusing the two.
 
-## Publish canonical source independently
+## Publish immutable state
 
-Publish inherited v6/v7 source identities/hashes and any required validation/recognition/trust references under their own contracts.
+A publisher should first verify:
 
-## Publish lexical companions independently
+- Logical Artifact commitments;
+- pinned external references;
+- required validations/recognition policy;
+- materialization bindings;
+- inherited compatibility surfaces.
 
-Lexical Kristals/stacks can be versioned and distributed separately by language/domain/region/project. Their lifecycle does not require rewriting semantic source artifacts.
+Then create/publish a new immutable State Snapshot.
 
-## Derived materializations
+## Distribute Exchange separately
 
-If distributing indexes, KQP caches/results, semantic slices or AI bundles, include enough lineage to identify:
+A portable Exchange may package the State Snapshot, Materialization Manifests and required blobs.
 
-- source artifact/snapshot fingerprints;
-- build/query/profile version;
+```text
+EXCHANGE PACKAGE != LOGICAL STATE
+```
+
+Repacking or recompressing an Exchange must not silently create a new logical revision.
+
+## Publish lexical/read artifacts independently
+
+V8 lexical Kristals, indexes and AI bundles can continue to evolve on their own lifecycle when their source commitments are explicit.
+
+## Required lineage for derived material
+
+Include enough information to identify:
+
+- source artifact/state commitment;
+- build/materialization profile;
+- completeness/coverage where partial;
 - lexical stack if rendering was applied;
-- completeness/truncation/omission state;
 - integrity metadata.
 
-## Do not flatten
+## Do not flatten semantic distinctions
 
 Distribution must not turn:
 

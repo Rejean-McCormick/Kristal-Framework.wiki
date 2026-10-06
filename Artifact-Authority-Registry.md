@@ -1,5 +1,7 @@
 # Authority Registry / Recognition Material
 
+> **Legacy compatibility surface:** this page describes the historical v5-era Authority Registry contract. Kristal v9 does not promote this historical schema to its semantic core. For the current architecture see [[Artifacts]], [[Exchange-and-Runtime-v9]], [[State-Snapshots-v9]] and [[Federation-and-Coverage-v9]].
+
 Kristal v6 treats authority as plural and scoped.
 
 An authority record may describe:

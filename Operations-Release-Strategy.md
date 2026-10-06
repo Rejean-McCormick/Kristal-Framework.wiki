@@ -1,44 +1,46 @@
 # Operations: Release Strategy
 
-A v8 release strategy treats canonical source material and optional capability/read artifacts as different release concerns.
+A v9 release strategy treats **logical state**, **physical materialization** and **activation** as separate release concerns.
 
 ## Release units may include
 
-- v6 `kristal_state` artifacts;
-- v7 semantic registries / Mesh / KOS material;
-- validation / recognition / trust material;
-- lexical Kristals and lexicon stacks;
-- query-index build profiles;
-- KQP capability metadata;
-- AI context/compact-encoding profiles;
-- semantic-fingerprint profiles;
-- compatibility adapters.
+- v9 State Snapshot;
+- Logical Artifact descriptors/content;
+- Derivation records;
+- Materialization Manifests and blobs;
+- Exchange manifest/package;
+- v6 portable projections;
+- v7 registries/Mesh/KOS material;
+- v8 lexical/query capability artifacts;
+- validation/recognition/trust material;
+- activation record/channel update.
 
 ## Recommended stages
 
-1. validate canonical v6/v7 source material under inherited contracts;
-2. validate v8 companion schemas/capabilities;
-3. publish content-addressed canonical artifacts;
-4. publish lexical companions separately;
-5. build/rebuild derived query indexes;
-6. verify index/source fingerprint linkage;
-7. canary KQP behavior, completeness and continuation;
-8. validate AI context budgets/provenance/trust metadata;
-9. activate consumer capability/profile versions;
+1. validate inherited v6/v7/v8 contracts;
+2. validate domain Logical Artifacts;
+3. recompute Logical Commitments independently;
+4. build and verify materializations;
+5. construct/verify immutable State Snapshot;
+6. publish snapshot and Exchange artifacts;
+7. build/rebuild runtime indexes;
+8. canary query/language/runtime behavior;
+9. atomically activate the target State commitment;
 10. monitor and retain rollback targets.
 
 ## Canary checks
 
 Verify:
 
-- inherited hash/signature behavior remains unchanged;
-- semantic ID meaning did not drift;
-- lexical fallback is deterministic;
-- unsupported query modes fail explicitly;
+- inherited identity rules remain unchanged;
+- Logical Commitments match recomputation;
+- repack/recompression does not change logical identity;
+- indexes bind to the correct source state;
 - partial results are not treated as negatives;
+- external child refs remain pinned;
 - model output does not bypass authorization;
-- rollback can restore previous read/capability versions without rewriting canonical history.
+- rollback can reselect a retained snapshot without rewriting history.
 
-## Rollback
+## Release qualification
 
-Rollback normally selects an older capability/read-model/lexicon version. It should not erase later canonical history or rewrite assertions to compensate for lost v8 features.
+Use the Framework's native validators/TCK plus an independent examiner such as [[KristalDiag-v9]]. A disagreement must remain visible until explicitly resolved.

@@ -1,5 +1,8 @@
 # Semantic Fingerprints and Integrity
 
+> **v9 note:** V8 semantic fingerprints remain valid under their profiles. They are not retroactively replaced by v9 Logical Commitments; see [[Identity-and-Commitments-v9]].
+
+
 v8 separates **byte/content identity** from **semantic fingerprinting**.
 
 ```text

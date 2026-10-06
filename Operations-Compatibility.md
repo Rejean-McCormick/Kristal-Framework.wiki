@@ -1,6 +1,6 @@
 # Operations: Compatibility
 
-Kristal v8 is additive over v6/v7. Operational compatibility should preserve inherited semantics while allowing optional v8 capabilities to be deployed independently.
+Kristal v9 is additive over v6/v7/v8. Operational compatibility must preserve inherited semantics while allowing v9 state/materialization capabilities to be adopted independently.
 
 ## Stable expectations
 

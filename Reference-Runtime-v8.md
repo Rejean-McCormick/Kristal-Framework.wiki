@@ -1,5 +1,8 @@
 # Reference Runtime v8
 
+> **v9 note:** This page describes the v8 reference surface. The current runtime also implements v9 state/commitment/lifecycle behavior; see [[Reference-Runtime-v9]].
+
+
 The repository includes a **non-normative JavaScript reference runtime** targeting Kristal v8.0.0. The specification, schemas and TCK remain authoritative for conformance.
 
 ## Implemented profiles / behavior

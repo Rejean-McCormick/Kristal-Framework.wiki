@@ -1,50 +1,47 @@
 # Concepts & Mental Model
 
-Kristal v8 separates four concerns that should never be collapsed:
+Kristal v9 separates concerns that must not collapse into one artifact or authority.
 
-1. **canonical semantic state** — inherited v6/v7 source material;
-2. **semantic identity/orchestration** — v7 Kristall identities, Mesh, KOS mappings and projections;
-3. **human lexicalization** — external v8 lexical Kristals;
-4. **AI/human access projections** — v8 query indexes, KQP results and context bundles.
+## The five planes
 
-## Stable structure, programmable domains
+1. **domain/epistemic knowledge** — v6/v7 or a v9 domain-native Logical Artifact;
+2. **semantic identity/orchestration** — v7 KQ/KP/KA/KS, Mesh, KOS mappings and projections;
+3. **language/query access** — v8 lexical Kristals, KQP and AI contexts;
+4. **derivation/materialization** — v9 build lineage and physical representations;
+5. **publication/activation** — immutable State Snapshots selected by operational channels.
 
-The v6 portable substrate remains storage-neutral and domain-neutral: referents, assertions, applicability, typed valuations, provenance/evidence, roles, actionability, conflict/succession and lineage.
-
-v7 adds shared opaque identity (`KQ/KP/KA/KS`) and large-corpus factorization without turning labels into identity.
-
-v8 keeps language and AI retrieval outside that semantic authority boundary.
-
-## The essential v8 separations
+## The three identities
 
 ```text
-meaning          != label
-semantic ID      != external ID
-canonical state  != query index
-exact relation   != similarity score
-AI context       != canonical state
-partial result   != negative result
-model proposal   != authority
+semantic ID      → which logical object?
+logical commitment → which exact logical revision/content?
+blob digest       → which exact bytes?
 ```
 
-## Accumulation
+These are deliberately different.
 
-Human and AI work can accumulate safely when each contribution preserves provenance and role:
+## Native shape, common lifecycle
+
+Kristal does not require every knowledge domain to share one data structure. The common architecture standardizes identity, integrity, provenance, composition and lifecycle while allowing the payload to remain domain-native.
+
+## Accumulation
 
 ```text
 source / observation / research
         ↓
-structured assertions
+domain-native canonical artifact(s)
         ↓
-canonical Kristal / Kristall
+State Snapshot
         ↓
-indexes + language + context projections
+materializations + query/language/runtime projections
         ↓
 human / AI use
         ↓
 new candidate work
         ↓
-validation / admission boundary
+validation / admission / publication boundary
 ```
 
-The final arrow matters: model output does not automatically mutate canonical state.
+The final boundary matters: model output, a query index or a runtime cache does not automatically mutate canonical state.
+
+See [[Version-Stack-v6-v7-v8-v9]].

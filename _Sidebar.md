@@ -1,31 +1,55 @@
 # Kristal Wiki
 
-## v8 — Start
+## v9 — Start
 - [[Home]]
-- [[Kristal-v8]]
-- [[Version-Stack-v6-v7-v8]]
+- [[Kristal-v9]]
+- [[Status-v9]]
+- [[Version-Stack-v6-v7-v8-v9]]
 - [[Getting-Started]]
 - [[Quickstart]]
 - [[Glossary]]
 
-## v8 — Core boundaries
-- [[Core-Invariants-v8]]
-- [[Architecture-v8]]
-- [[Design-Rationale-v8]]
-- [[What-is-Kristal]]
+## v9 — Semantic State Architecture
+- [[Core-Invariants-v9]]
+- [[Architecture-v9]]
 - [[Concepts-and-Mental-Model]]
-- [[Semantic-Identity-and-Registries]]
-- [[Identity-and-Determinism]]
+- [[Logical-Artifacts]]
+- [[State-Snapshots-v9]]
+- [[Identity-and-Commitments-v9]]
+- [[Derivations-and-Reproducibility-v9]]
+- [[Materialization-v9]]
+- [[Exchange-and-Runtime-v9]]
+
+## v9 — Lifecycle & federation
+- [[Build-Publish-Activate-v9]]
+- [[Federation-and-Coverage-v9]]
+- [[Contract-Evolution-v9]]
+- [[Polymorphism-and-Workloads-v9]]
+
+## v9 — Trust & security
+- [[Authority-Provenance-and-Trust-v9]]
+- [[Security-and-Confidentiality-v9]]
 - [[Trust-Authority-and-Signatures]]
 - [[Security-and-Trust-Boundaries]]
 - [[Semantic-Fingerprints-and-Integrity]]
 
-## v8 — Language
+## v9 — Compatibility & implementation
+- [[Compatibility-v6-v7-v8-v9]]
+- [[Migration-v8-to-v9]]
+- [[Conformance-v9]]
+- [[KristalDiag-v9]]
+- [[Reference-Runtime-v9]]
+- [[Ecosystem-Integration]]
+
+## Preserved v8 — Language
+- [[Kristal-v8]]
+- [[Core-Invariants-v8]]
+- [[Architecture-v8]]
 - [[Language-Layer]]
 - [[Semantic-Universe-and-Lexical-Kristals]]
 - [[Lexical-Resolution]]
 
-## v8 — AI Query
+## Preserved v8 — AI Query
 - [[AI-Query-Layer]]
 - [[Query]]
 - [[Query-Basics]]
@@ -35,17 +59,10 @@
 - [[AI-Context-Compiler]]
 - [[AI-Compact-Encoding]]
 
-## Compatibility & implementation
-- [[Adapters-v6-v7]]
-- [[Compatibility-v6-v7-v8]]
-- [[Migration-v7-to-v8]]
-- [[Migration-v5-to-v6]]
-- [[Conformance-v8]]
-- [[Reference-Runtime-v8]]
-- [[Ecosystem-Integration]]
-
-## Portable v6 state model
+## Portable v6/v7 semantic substrate
 - [[Kristal-State]]
+- [[Semantic-Identity-and-Registries]]
+- [[Identity-and-Determinism]]
 - [[Referents-and-Domain-Neutral-Model]]
 - [[Universal-Structure-and-Transposition]]
 - [[Information-Layers-and-Operational-Boundaries]]
@@ -57,15 +74,19 @@
 - [[Automation-and-Organizational-Memory]]
 - [[Examples-and-Archetypes]]
 
-## Workflows
+## Workflows & Ops
 - [[Workflows]]
 - [[Workflow-Build-and-Validate]]
 - [[Workflow-Publish-and-Distribute]]
 - [[Workflow-Activate-Rollback-Downgrade]]
 - [[Workflow-Subsets-Recipes]]
 - [[Workflow-Federation-and-Curation]]
+- [[Operations]]
+- [[Operations-Release-Strategy]]
+- [[Operations-Observability-and-Troubleshooting]]
+- [[Operations-Compatibility]]
 
-## Legacy / compatibility surfaces
+## Legacy packaging surfaces
 - [[Artifacts]]
 - [[Artifact-Exchange]]
 - [[Artifact-Runtime-Pack]]
@@ -74,11 +95,13 @@
 - [[Artifact-Federation-Manifest]]
 - [[Artifact-Authority-Registry]]
 
-## Ops
-- [[Operations]]
-- [[Operations-Release-Strategy]]
-- [[Operations-Observability-and-Troubleshooting]]
-- [[Operations-Compatibility]]
+## Historical migration
+- [[Version-Stack-v6-v7-v8]]
+- [[Compatibility-v6-v7-v8]]
+- [[Migration-v7-to-v8]]
+- [[Migration-v5-to-v6]]
+- [[Conformance-v8]]
+- [[Reference-Runtime-v8]]
 
 ## Support
 - [[FAQ]]

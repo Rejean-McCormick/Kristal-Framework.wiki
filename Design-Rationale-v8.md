@@ -1,5 +1,8 @@
 # v8 Design Rationale
 
+> **v9 note:** V8 rationale remains relevant for language/query boundaries. V9 extends the architecture with logical-state/materialization separation; see [[Kristal-v9]].
+
+
 v8 deliberately applies established architecture/security patterns only where they protect Kristal's semantic contracts.
 
 ## Patterns used in the standard

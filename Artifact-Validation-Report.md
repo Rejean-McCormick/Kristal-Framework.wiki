@@ -1,5 +1,7 @@
 # Artifact: Validation Report
 
+> **Legacy compatibility surface:** this page describes the historical v5-era Validation Report contract. Kristal v9 does not promote this historical schema to its semantic core. For the current architecture see [[Artifacts]], [[Exchange-and-Runtime-v9]], [[State-Snapshots-v9]] and [[Federation-and-Coverage-v9]].
+
 A **Validation Report** records a applicability enveloped validation decision and the findings behind it.
 
 It does not turn a claim into universal truth. It records what was evaluated, by whom or by which validator, under which policy, for which applicability envelope, with which result.

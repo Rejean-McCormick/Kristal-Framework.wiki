@@ -1,100 +1,170 @@
 # Glossary
 
-## AI context bundle
-A bounded derived projection designed for model consumption. Not canonical state.
+## Activation
+Selection of a published immutable State Snapshot for a mutable operational channel such as `production` or `HEAD`.
 
-## BCP 47 locale
-A language tag such as `fr`, `fr-CA` or `sr-Cyrl` used for lexical/rendering selection.
+## Artifact Descriptor
+V9 metadata identifying a Logical Artifact contract/commitment and related representation information.
 
-## Canonical state
-Inherited v6/v7 source-of-truth material under its own contract.
+## Blob
+Exact stored bytes.
 
-## Completeness
-Declared extent to which a query/result satisfied requested semantic, evidence and source scope.
+## Blob Digest
+Digest over exact physical bytes. Distinct from a Logical Commitment.
 
-## Continuation
-Opaque cursor/state used to resume a stable paginated query.
+## Build
+Computation that produces candidate logical artifacts/materializations. Does not imply publication or activation.
 
-## Discovery
-Approximate or exact process that proposes semantic identity candidates before exact traversal.
+## Build provenance
+Declared computational lineage: inputs, transform, parameters, toolchain and policies.
 
-## KQP
-Kristal Query Protocol `kristal-query/1.0`.
+## Canon / canonical state
+The authoritative logical content under a declared authority/domain contract. A runtime index is not canon merely because an application uses it.
 
-## Kristal
-Portable state/projection. In v6, `kristal_state` is the central portable artifact.
+## Commitment profile
+Versioned rules for logical projection, normalization, ordering, domain separation and digest generation.
 
-## Kristall
-Encyclopedic knowledge space/meta-orchestrator introduced in v7 over many Kristals, registries, Mesh/KOS mappings and projections.
+## Coverage
+Metadata describing which part of a logical state/artifact is available in a materialization/runtime.
 
-## Lexical Kristal
-External companion mapping semantic references to language-specific forms.
+## Derivation
+Machine-readable transformation relationship from exact inputs to outputs.
 
-## Lexicon stack
-Ordered set of lexical Kristals plus deterministic resolution/fallback policy.
+## Derived artifact
+Rebuildable artifact produced from declared source state. It is not automatically semantic authority.
 
-## Partial result
-Useful result that did not fully cover requested scope. Not evidence that omitted facts do not exist.
+## Epistemic overlay
+Epistemic metadata/claims attached to domain-native identities without forcing the native payload into a universal assertion shape.
 
-## Query index
-Rebuildable derived structure used to accelerate query. Not semantic authority.
+## Epistemic provenance
+Evidence/source/authority lineage relevant to why knowledge is supported or how it should be interpreted.
 
-## Semantic atom
-Context unit containing enough identities, relation/assertion material and provenance to remain interpretable when selected independently.
+## Exchange
+Portable/verifiable packaging of a State Snapshot and its physical materializations.
 
-## Semantic fingerprint
-Versioned derived digest over a declared semantic projection. Distinct from inherited byte/content hash.
+## Factorization
+Non-destructive sharing of repeated structure/metadata while preserving effective logical reconstruction.
 
-## Semantic universe
-Federated language-neutral semantic space using v7 identities, mappings and shards.
+## HEAD
+Mutable operational pointer to an immutable state. `HEAD` is not the State Snapshot itself.
 
-## Symbol table
-Local compact mapping inside an AI bundle used to reduce repeated IDs. Never a persistent semantic identity.
+## Identity migration
+Explicit change in the rules defining semantic identity, including split/merge/remapping.
 
-## Trust class
-Metadata describing how retrieved context should be treated by an AI/control plane. It does not itself establish factual truth.
+## Logical Artifact
+Domain-native logical unit governed by a named Logical Contract.
 
-## Applicability
-Envelope in which an assertion applies: domain, jurisdiction, time window, environment or other declared context.
+## Logical Commitment
+Digest over normalized logical content under a named commitment profile.
 
-## Assertion
-Atomic statement, typically subject → predicate → object, with semantic/traceability metadata.
+## Logical Contract
+Versioned domain contract defining artifact structure, semantics, normalization and validation rules.
 
-## Actionability
-Policy-oriented human/automation boundary. It does not itself grant execution authority.
+## Materialization
+Physical representation of one Logical Artifact.
 
-## Authority recognition
-Scoped recognition by an authority channel. Distinct from validation, signatures and model confidence.
+## Materialization Manifest
+Binding from a source Logical Artifact commitment to physical segments/blobs under a materialization profile.
 
-## Coordinates
+## Materialization Profile
+Versioned rules defining how logical content is encoded and reconstructed physically.
+
+## Owned member
+Logical Artifact that participates directly in a State Snapshot's owned membership.
+
+## Pinned reference
+Reference to an exact immutable external artifact/state commitment.
+
+## Projection
+Explicit transformation from one logical contract/view to another. May be partial or lossy and must declare that fact.
+
+## Publish
+Creation/admission of an immutable State Snapshot according to release policy.
+
+## Repack
+Physical reorganization that preserves logical content: resegmentation, recompression, dictionary rebuild, etc.
+
+## Runtime Pack
+Derived optimized representation for lookup/query/computation. It must not silently become canonical authority.
+
+## Segment
+Immutable physical storage unit. Not a semantic shard by default.
+
+## Semantic ID
+Stable identity answering which logical object is referenced.
+
+## Shard
+Semantic/governance/lifecycle partition that may be independently curated/versioned.
+
+## State Snapshot
+Immutable composition of owned Logical Artifacts and pinned external references.
+
+---
+
+## Preserved v6/v7/v8 terms
+
+### Applicability
+Envelope in which an assertion applies: domain, jurisdiction, time, environment or other context.
+
+### Assertion
+Independently addressable statement, commonly subject → predicate → object plus epistemic metadata.
+
+### Actionability
+Human/automation policy boundary. Does not itself grant execution authority.
+
+### Authority recognition
+Scoped recognition by an authority channel. Distinct from validation and signature authenticity.
+
+### BCP 47 locale
+Language tag such as `fr`, `fr-CA` or `sr-Cyrl` used by v8 lexical resolution.
+
+### Completeness
+Declared extent to which a query/result satisfied requested semantic/evidence/source scope.
+
+### Continuation
+Opaque state used to resume a stable paginated query.
+
+### Coordinates
 Domain-specific position/context of an assertion.
 
-## Derived projection
-Rebuildable view/index/materialization produced from canonical state and declared inputs.
+### Evidence
+Material directly supporting a claim. Distinct from provenance, validation and build lineage.
 
-## Evidence
-Material directly supporting an assertion. Distinct from provenance and validation.
+### KQP
+Kristal Query Protocol `kristal-query/1.0` from v8.
 
-## `not_applicable`
-Value state saying a valuation dimension does not apply. Not equivalent to zero.
+### Kristal
+A structured knowledge artifact/state. In v6, `kristal_state/6.0` is the central portable artifact; in v9, a broader state may compose multiple domain-native Logical Artifacts.
 
-## `unknown`
-Value state saying a dimension applies but is unresolved. Not equivalent to zero.
+### Kristall
+v7 encyclopedic knowledge space/meta-orchestrator over registries, Mesh/KOS mappings, projections and many Kristals.
 
-## Provenance
-Trace of where material came from and how it was produced.
+### Lexical Kristal
+External v8 companion mapping semantic references to language-specific forms.
 
-## Record role
+### Partial result
+Useful result that did not cover all requested scope. Not evidence that omitted facts do not exist.
+
+### Query index
+Rebuildable read-side structure used to accelerate query. Not canonical truth.
+
+### Record role
 Functional role such as authoritative constraint, observed state, organizational rule, reference knowledge, derived state, decision, action or structural record.
 
-## Referent
+### Referent
 Stable identity for what v6 assertions are about.
 
-## Validation
-Policy evaluation of an assertion/artifact. Distinct from authority recognition.
+### Semantic fingerprint
+V8 versioned digest over a declared semantic projection. It remains distinct from v9 artifact/state Logical Commitments.
 
-## Valuation
+### Symbol table
+Local compact mapping used by an AI/context bundle. Never a persistent semantic identity.
+
+### Validation
+Policy evaluation of an artifact/claim. Distinct from authority recognition and truth.
+
+### Valuation
 Typed measurement/state attached to an assertion.
 
-## Value semantics
-Mathematical/semantic shape of a valuation: boolean, categorical, set, ordinal, scalar, interval, probability, distribution, vector, partial order, state or temporal.
+### Value state
+Explicit status such as `unknown` or `not_applicable`; not interchangeable with numeric zero/false.

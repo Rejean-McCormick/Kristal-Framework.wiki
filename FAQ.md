@@ -1,49 +1,73 @@
 # FAQ
 
-## What is Kristal v8 in one sentence?
-Kristal v8 preserves the v6 portable state and v7 semantic identity model while adding external composable language Kristals and an AI-native exact query/context layer.
+## What is Kristal v9 in one sentence?
+Kristal v9 is a polymorphic Semantic State Architecture that separates what knowledge **is** from how it is built, physically materialized, distributed and consumed.
 
-## Does v8 replace v6 or v7?
-No. v8 is additive. Valid v6/v7 artifacts remain valid unchanged and can be adapted/read by v8 processors.
+## Does v9 replace v6, v7 or v8?
+No. V9 is additive. V6 portable epistemic state, v7 semantic identities and v8 language/query contracts remain inherited compatibility surfaces.
 
-## Is Kristal language-agnostic?
-The canonical semantic layer is intended to be language-independent. v8 externalizes human lexicalization into companion lexical Kristals.
+## Does every v9 Kristal need a `kristal_state/6.0` as its native canon?
+No. A v6 state remains a valid portable truth artifact, but a domain-native graph, DAG, AST, hierarchy or research corpus may be the richer native canon and expose v6 only as a projection.
 
-## Are labels semantic identity?
-No. `IDENTITY != LABEL`. KQ/KP/KA/KS identities and v6 referent identities remain separate from French, English or other labels.
+## Are assertions obsolete?
+No. Assertions remain the natural logical unit for independently addressable claims. V9 only rejects the idea that every domain structure must be flattened into assertions.
 
-## Do we need 300 labels inside every Kristal to support 300 languages?
-No. Language/domain/region/project lexicons are separate, composable artifacts. Users load only the relevant lexical stack.
+## What is a Logical Artifact?
+A typed, independently identifiable logical unit whose internal shape is defined by a domain `logical_contract`.
 
-## What happens if a translation is missing?
-The resolver preserves the semantic ID and reports `lexical_status: missing`. It does not invent a canonical translation.
+## What is a State Snapshot?
+An immutable composition of exact Logical Artifact commitments and pinned external references.
 
-## Is KQP just vector search/RAG?
-No. Approximate search can discover candidate IDs, but exact semantic query begins after identity resolution and traverses declared relations/assertions/evidence.
+## What is the difference between a semantic ID and a Logical Commitment?
+A semantic ID identifies **which object**. A Logical Commitment identifies **the exact normalized logical content of a revision**.
 
-## Can an AI query a Kristal without loading the entire thing?
-Yes. KQP supports bounded exact queries, pagination and semantic slices; the AI Context Compiler then selects semantic atoms under explicit byte/token budgets.
+## What is a Blob Digest?
+A hash of exact physical bytes. Recompression, re-encryption or resegmentation can change the Blob Digest without changing the Logical Commitment.
 
-## Does a partial query mean the missing fact is false?
-No. `PARTIAL RESULT != NEGATIVE RESULT` and `OMISSION BY BUDGET != NEGATION`.
+## Why not just gzip the large v6 JSON?
+Compression can solve disk/network size while leaving monolithic parse cost, update amplification, partial-read limitations and representation-coupled identity unresolved.
+
+## Does v9 require Parquet or Arrow?
+No. They may be useful optional profiles, not core semantics.
+
+## Is a shard the same as a segment?
+No. A shard is a semantic/governance/lifecycle boundary. A segment is physical storage partitioning.
+
+## Can two different files have the same Logical Commitment?
+Yes, if they reconstruct the same normalized logical content under the same profile.
+
+## Does a parent state own referenced children?
+No. `REFERENCE != OWNERSHIP TRANSFER`.
+
+## Does state composition merge authority?
+No. `STATE COMPOSITION != AUTHORITY MERGE`.
+
+## What happens when only part of a state is local?
+The runtime/query layer must expose incomplete coverage. Missing local material is not evidence of logical absence or falsity.
+
+## What is the difference between build provenance and epistemic provenance?
+Build provenance says how software produced an artifact. Epistemic provenance says why knowledge is supported and how it should be interpreted.
+
+## What is Build / Publish / Activate?
+Build creates candidates. Publish creates an immutable snapshot. Activate changes a mutable operational pointer to select a published snapshot.
 
 ## Are query indexes authoritative?
-No. They are rebuildable read models: `QUERY INDEX != SOURCE OF TRUTH`.
+No. V8's rule remains: `QUERY INDEX != SOURCE OF TRUTH`.
 
-## Can model output directly change a Kristal?
-Not merely because it came from a model. `MODEL OUTPUT != AUTHORITY`. Mutation/admission requires separate deterministic validation/authorization.
+## Can model output directly modify canonical state?
+Not merely because it came from a model. `MODEL OUTPUT != AUTHORITY`.
 
-## What is a semantic fingerprint?
-An optional versioned digest over a declared semantic projection. It is distinct from inherited canonical byte/content hashes.
+## Does v9 require distributed consensus?
+No. The baseline requires safe immutable publication and atomic activation within the claimed transport/profile. Distributed consensus is deployment-specific.
 
-## Does v8 require a graph database?
-No. The standard defines semantic/query boundaries, not a storage vendor.
+## Why is the current version `9.0.0-draft.1` rather than final?
+The architecture is implemented and testable, but finalization means freezing commitment rules and machine contracts so independent implementations can rely on them permanently. Independent qualification is part of that freeze process.
 
-## Does the reference runtime implement everything?
-It implements local Reader/Language/Query/AI-Context/Integrity reference behavior but does not currently claim remote V8-Federation transport conformance. See [[Reference-Runtime-v8]].
+## What is KristalDiag v9?
+An independent Python examiner that recalculates v9 commitments and validates conformance without reusing the Framework JavaScript commitment code. See [[KristalDiag-v9]].
 
-## How do I migrate from v7?
-You normally do not rewrite the v7 core. Add capabilities around it. See [[Migration-v7-to-v8]].
+## How do I migrate from v8?
+Start with authority/canon inventory, wrap native logical artifacts, create immutable snapshots, then optimize materializations only where useful. See [[Migration-v8-to-v9]].
 
 ## How do I migrate old v5 material?
-Use [[Migration-v5-to-v6]] first for the portable semantic generation, then add v7/v8 capabilities as appropriate.
+Use [[Migration-v5-to-v6]] for the portable semantic substrate, then add v7/v8/v9 capabilities as appropriate.

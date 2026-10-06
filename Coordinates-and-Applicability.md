@@ -1,6 +1,6 @@
 # Coordinates & Applicability
 
-> **v8 note:** This page documents the retained v6 portable-state semantics. Kristal v8 preserves this contract unchanged and adds optional v7/v8 capabilities around it. See [[Version-Stack-v6-v7-v8]].
+> **v9 compatibility note:** This page documents the retained v6 portable-state semantics. V9 preserves the contract as a frozen substrate and may wrap/project it through Logical Artifacts without redefining it. See [[Version-Stack-v6-v7-v8-v9]].
 
 Kristal v6 distinguishes **where an assertion sits in the domain** from **where the assertion applies**.
 

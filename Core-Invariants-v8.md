@@ -1,5 +1,8 @@
 # v8 Core Invariants
 
+> **v9 note:** These v8 invariants remain valid. V9 adds state/materialization/lifecycle invariants in [[Core-Invariants-v9]].
+
+
 v8 inherits the earlier invariants and adds explicit boundaries for language, query, AI context and trust.
 
 ## Language

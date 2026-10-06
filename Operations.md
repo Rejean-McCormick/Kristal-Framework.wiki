@@ -1,35 +1,47 @@
 # Operations
 
-Operating Kristal v8 means protecting semantic meaning, compatibility and query completeness as carefully as byte integrity.
+Operating Kristal v9 means protecting logical meaning, compatibility, immutable publication and query completeness as carefully as byte integrity.
 
 ## Monitor
 
-- content-hash / signature failures;
-- unsupported schema/standard/capability versions;
+- blob-digest failures;
+- Logical Commitment mismatches;
+- stale Runtime Packs/indexes against source State commitment;
+- unsupported contract/profile versions;
 - semantic identity resolution failures;
-- valuation / value-state mismatches in v6 material;
+- mutable/unpinned references in publication candidates;
+- derivation inputs that are not pinned;
 - missing provenance/evidence;
-- applicability drift;
-- validation/recognition conflicts;
+- applicability/value-state drift;
 - lexical missing/conflict rates;
-- query index/source fingerprint mismatch;
-- partial/truncated query rates and causes;
-- continuation invalidation;
-- unavailable shards / federation fan-out;
-- AI context omissions and budget exhaustion;
-- accidental promotion of model/read output to authority.
+- query partial/truncated rates and causes;
+- unavailable shards/segments;
+- activation compare-and-swap conflicts;
+- rollback/revocation policy violations;
+- accidental promotion of read/model output to authority.
 
 ## Operational invariants
 
 ```text
+STATE SNAPSHOT != HEAD
+BUILD != PUBLISH != ACTIVATE
 READ MODEL != CANONICAL STATE
 PARTIAL RESULT != NEGATIVE RESULT
-MODEL OUTPUT != AUTHORITY
-CACHE != AUTHORITY
+STORE WRITE != PUBLISH AUTHORITY != ACTIVATE AUTHORITY
 ```
 
-Consumers should fail closed or expose an explicit unsupported/partial state when required semantics cannot be interpreted safely.
+## Release shape
 
-## Do not centralize operational ownership
+Prefer:
 
-Kristal can represent state/actionability from applications, but applications retain ownership of mutable operational data unless an explicit admission/authority architecture says otherwise.
+```text
+candidate blobs
+→ verified materializations
+→ immutable State Snapshot
+→ publication
+→ atomic activation
+```
+
+The active pointer moves last.
+
+See [[Build-Publish-Activate-v9]], [[Operations-Release-Strategy]] and [[Operations-Observability-and-Troubleshooting]].

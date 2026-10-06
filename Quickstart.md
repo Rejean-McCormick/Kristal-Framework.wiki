@@ -1,57 +1,53 @@
-# Quickstart — v8
+# Quickstart — v9
 
-v8 adoption is additive. A minimal deployment can keep an existing v6/v7 artifact unchanged and add language/query companions around it.
+The smallest v9 deployment can keep existing canonical bytes and add only the new state envelope.
 
 ## Minimal architecture
 
 ```text
-canonical Kristal/Kristall
+existing canonical artifact
         │
-        ├── lexical stack (optional)
-        └── query index (derived)
-                 ↓
-              KQP query
-                 ↓
-          AI context bundle
+        ├── Logical Artifact descriptor + commitment
+        │
+        └── State Snapshot
+                 │
+                 ├── existing v8 query/language companions
+                 └── optional materialization/runtime profiles
 ```
 
-## Example: semantic identity + language
+## Existing v6 state
 
-Canonical semantic material can use stable IDs:
+An unchanged `kristal_state/6.0` may be adopted as one Logical Artifact. You do not need to decompose it simply because v9 exists.
+
+## Domain-native canon
+
+If the domain already has a richer native canon — for example a recipe ProcedureGraph — preserve it as the Logical Artifact and keep the v6 state as a declared projection.
+
+## Logical commitment
+
+The commitment identifies normalized logical content, not the filename, compression or storage URI.
+
+## State Snapshot
+
+Compose exact artifact commitments. External dependencies are pinned, not `latest`.
+
+## Runtime/query
+
+Reuse the v8 rule:
 
 ```text
-KQ847291 -- KP31 --> KQ42
+READ MODEL != CANONICAL STATE
 ```
 
-A French lexical companion can resolve only the human-facing representation. It does not alter the relation.
+## Lifecycle
 
-If no French term is available, the resolver returns the semantic ID plus an explicit missing lexical status instead of guessing.
-
-## Example: AI query
-
-A KQP request can ask for a bounded semantic slice:
-
-```json
-{
-  "mode": "semantic_slice",
-  "roots": ["KQ847291"],
-  "traversal": {
-    "direction": "out",
-    "max_depth": 2
-  },
-  "budget": {
-    "max_nodes": 120,
-    "max_bytes": 131072
-  }
-}
-```
-
-The result must say whether it is complete or partial and why anything was omitted. The AI Context Compiler can then convert the result into semantic atoms and optional `symbol_table_v1` compact encoding.
+Build candidate → validate → publish immutable snapshot → atomically activate.
 
 ## Next steps
 
-- [[Version-Stack-v6-v7-v8]]
-- [[Language-Layer]]
-- [[AI-Query-Layer]]
-- [[Core-Invariants-v8]]
-- [[Reference-Runtime-v8]]
+- [[Version-Stack-v6-v7-v8-v9]]
+- [[Logical-Artifacts]]
+- [[State-Snapshots-v9]]
+- [[Identity-and-Commitments-v9]]
+- [[Materialization-v9]]
+- [[Conformance-v9]]
