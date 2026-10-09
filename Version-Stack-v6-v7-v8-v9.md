@@ -1,5 +1,7 @@
 # Version Stack: v6 → v7 → v8 → v9
 
+**Historical v9-focused view.** For the current additive hosted-network layer, see [[Version-Stack-v6-v7-v8-v9-v10]].
+
 Kristal versions are best understood as a stack of responsibilities, not as mutually exclusive generations.
 
 ## v6 — portable epistemic state

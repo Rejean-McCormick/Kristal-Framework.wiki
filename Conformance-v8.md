@@ -1,6 +1,6 @@
 # v8 Conformance
 
-> **v9 note:** V8 conformance remains an inherited capability surface. Current v9 profiles are documented in [[Conformance-v9]].
+> **v9 note:** V8 conformance remains an inherited capability surface. Inherited v9 profiles are documented in [[Conformance-v9]], and hosted-network qualification in [[Conformance-v10]].
 
 
 v8 defines additive profiles. A deployment claims only the profiles it actually implements.

@@ -1,6 +1,6 @@
 # Artifact: Runtime Pack
 
-> **Legacy compatibility surface:** this page describes the historical v5-era Runtime Pack contract. Kristal v9 does not promote this historical schema to its semantic core. For the current architecture see [[Artifacts]], [[Exchange-and-Runtime-v9]], [[State-Snapshots-v9]] and [[Federation-and-Coverage-v9]].
+> **Legacy compatibility surface:** this page describes the historical v5-era Runtime Pack contract. Kristal v9 does not promote this historical schema to its semantic core. For the inherited v9 semantic-state architecture see [[Artifacts]], [[Exchange-and-Runtime-v9]], [[State-Snapshots-v9]] and [[Federation-and-Coverage-v9]]; for the v10 hosted network see [[Architecture-v10]].
 
 A **Runtime Pack** is an offline-capable runtime/query artifact derived from an Exchange or shard set.
 

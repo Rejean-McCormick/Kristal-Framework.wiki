@@ -1,6 +1,6 @@
 # Compatibility: v6, v7 and v8
 
-> **Historical baseline:** this page describes the compatibility contract as of v8. The current v9 compatibility model is [[Compatibility-v6-v7-v8-v9]].
+> **Historical baseline:** this page describes the compatibility contract as of v8. The inherited v9 compatibility model is [[Compatibility-v6-v7-v8-v9]]; for v10 see [[Compatibility-v9-v10]].
 
 V8 is additive over v6/v7. Valid inherited artifacts remain valid without rewrite.
 

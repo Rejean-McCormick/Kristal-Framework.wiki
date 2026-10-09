@@ -1,7 +1,7 @@
 # Kristal v8
 
 **Historical standard version:** `8.0.0`
-**Current architecture:** see [[Kristal-v9]].
+**Current hosted-network architecture:** see [[Kristal-v10]]; v9 semantic state is documented in [[Kristal-v9]].
 
 Kristal v8 is the compatibility-preserving capability layer that standardized:
 
@@ -25,4 +25,4 @@ V9 does not remove these capabilities. It places them explicitly on the read/acc
 - [[Compatibility-v6-v7-v8]]
 - [[Conformance-v8]]
 
-For the current stack see [[Version-Stack-v6-v7-v8-v9]].
+For the current stack see [[Version-Stack-v6-v7-v8-v9-v10]].

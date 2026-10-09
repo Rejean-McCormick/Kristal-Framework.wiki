@@ -1,5 +1,9 @@
 # Getting Started
 
+**For a new hosted-network deployment (v10 `10.0.0-draft.3`):** first identify or preserve the exact v9 semantic state below; then add a node manifest, host binding(s) and capabilities. The GitHub host profile is optional. Use [[Migration-v9-to-v10]], [[GitHub-Reference-Profile-v10]] and [[Workflow-GitHub-v10]] for the operational path.
+
+The steps below remain the **v9 semantic authoring foundation**, not the full v10 host setup.
+
 Kristal v9 does **not** require rewriting valid v6/v7/v8 material. Adoption starts by identifying what is already canonical and what is derived.
 
 ## 1. Identify the native canon

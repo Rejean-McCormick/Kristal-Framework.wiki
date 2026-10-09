@@ -1,6 +1,6 @@
 # v9 Status
 
-**Current working baseline:** `9.0.0-draft.1`.
+**Historical v9 semantic-state baseline:** `9.0.0-draft.1`. The current Framework proposed standard in the supplied snapshot is v10 `10.0.0-draft.3`; see [[Status-v10]].
 
 The v9 architecture is implemented and testable: normative draft prose, schemas, TCK vectors, reference JavaScript behavior and an independent Python KristalDiag qualification surface exist.
 

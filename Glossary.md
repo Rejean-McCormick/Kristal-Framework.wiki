@@ -1,5 +1,40 @@
 # Glossary
 
+## V10 hosted-network terms
+
+### Node Manifest
+`kristal_node_manifest` describes an operational node with stable `node_id` and roles; it is not a v9 State Snapshot.
+
+### Collection node
+A node hosting one or many independently committed states; a repository is an operational boundary, not semantic identity.
+
+### Host Binding
+`kristal_host_binding` links a node to one host and profile, without changing v9 commitments.
+
+### Publication Record
+`kristal_publication` binds exact v9 state and verified resource bytes to a hosted publication location, independently of activation.
+
+### Directory
+`kristal_directory` advertises mutable node discovery locations. It does not confer authority or exact federation membership.
+
+### GitHub read surface
+Derived projection (`kristal.github-read-surface/1.0`) listing exact readable files; it is not canonical state.
+
+### Sync Manifest
+`kristal.github-sync-manifest/1.0` records the Manager-owned hosted reader subtree and integrity metadata.
+
+### Collection Index
+`kristal.github-collection-index/1.0` is derived reader discovery under `kristals/index.json`, not a semantic directory.
+
+### Sync
+Mutable reader-surface transport, distinct from immutable Publication and optional Activation.
+
+See [[Kristal-v10]] and [[Core-Invariants-v10]].
+
+---
+
+## V9 semantic-state terms (preserved)
+
 ## Activation
 Selection of a published immutable State Snapshot for a mutable operational channel such as `production` or `HEAD`.
 

@@ -1,6 +1,6 @@
 # Artifact: Exchange
 
-> **Legacy compatibility surface:** this page describes the historical v5-era Exchange contract. Kristal v9 does not promote this historical schema to its semantic core. For the current architecture see [[Artifacts]], [[Exchange-and-Runtime-v9]], [[State-Snapshots-v9]] and [[Federation-and-Coverage-v9]].
+> **Legacy compatibility surface:** this page describes the historical v5-era Exchange contract. Kristal v9 does not promote this historical schema to its semantic core. For the inherited v9 semantic-state architecture see [[Artifacts]], [[Exchange-and-Runtime-v9]], [[State-Snapshots-v9]] and [[Federation-and-Coverage-v9]]; for the v10 hosted network see [[Architecture-v10]].
 
 An **Exchange** is a compiled Kristal artifact.
 

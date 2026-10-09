@@ -1,6 +1,6 @@
 # Version Stack: v6 → v7 → v8
 
-> **Historical page:** this page explains the stack before v9. For the current model see [[Version-Stack-v6-v7-v8-v9]].
+> **Historical page:** this page explains the stack before v9. For the v9 state model see [[Version-Stack-v6-v7-v8-v9]] and for v10 see [[Version-Stack-v6-v7-v8-v9-v10]].
 
 ## v6
 

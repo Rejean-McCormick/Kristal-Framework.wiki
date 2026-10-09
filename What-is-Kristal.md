@@ -4,14 +4,17 @@ Kristal is a portable, deterministic architecture for structured knowledge, epis
 
 It is not one database format or one ontology model.
 
-## Four accumulated generations
+**Current snapshot:** v10 `10.0.0-draft.3` adds a hosted-network layer to unchanged v9 semantic state; see [[Kristal-v10]].
+
+## Five accumulated generations
 
 - **v6** defines portable epistemic state and independently addressable assertions;
 - **v7** adds stable semantic identity, registries, factorization and orchestration;
 - **v8** externalizes language and adds exact semantic query/read models;
-- **v9** separates logical state from build, physical materialization and runtime access.
+- **v9** separates logical state from build, physical materialization and runtime access;
+- **v10** adds nodes, host bindings, publication and discovery without changing v9 commitments.
 
-## The v9 mental model
+## The inherited v9 semantic-state model
 
 ```text
 what knowledge means

@@ -1,1 +1,1 @@
-Kristal Framework **9.0.0-draft.1** · [[Home]] · [[Core-Invariants-v9]] · [[Architecture-v9]] · [[Compatibility-v6-v7-v8-v9]] · [[Conformance-v9]]
+Kristal Framework **10.0.0-draft.3 (proposed)** · [[Home]] · [[Kristal-v10]] · [[Core-Invariants-v10]] · [[Conformance-v10]] · [[Kristal-v9]]

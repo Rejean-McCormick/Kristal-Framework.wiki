@@ -1,4 +1,6 @@
-# Quickstart — v9
+# Quickstart — v9 semantic state + optional v10 network
+
+**Current hosted-network baseline:** v10 `10.0.0-draft.3`. For GitHub, use [[Workflow-GitHub-v10]] and [[GitHub-Reference-Profile-v10]]. The workflow below is the **minimal inherited v9 semantic-state path** and remains valid.
 
 The smallest v9 deployment can keep existing canonical bytes and add only the new state envelope.
 

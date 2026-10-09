@@ -1,5 +1,24 @@
 # FAQ
 
+## What is the current Kristal Framework baseline in these snapshots?
+The supplied Framework snapshot is **v10 `10.0.0-draft.3` (proposed standard)**. It adds a hosted-network layer to the unchanged v9 state architecture; see [[Kristal-v10]] and [[Status-v10]].
+
+## Does adopting v10 invalidate or rehash v9 State Snapshots?
+No. Existing logical state and commitment profiles remain unchanged. Host movement, mirrors, read-surface Sync and discovery-index rebuilds do not by themselves create new logical revisions; see [[Compatibility-v9-v10]].
+
+## Is one GitHub repository required per Kristal?
+No. A `collection` node can host multiple independent Kristals in `kristals/<slug>/` read surfaces; permission/lifecycle boundaries should drive repository allocation; see [[Nodes-and-Collections-v10]].
+
+## Does Manager Sync publish or activate a Kristal?
+No. Manager Sync projects a derived reader surface. Immutable publication and optional activation belong to the GitHub Bootstrap/Setup lifecycle; see [[Workflow-GitHub-v10]].
+
+## Does the supplied KristalDiag snapshot qualify Framework draft.3?
+Its README identifies a pinned **draft.2** target. Do not infer draft.3 qualification without checking the actual examiner lock and evidence; see [[Status-v10]].
+
+---
+
+## v9 semantic-state FAQ (preserved)
+
 ## What is Kristal v9 in one sentence?
 Kristal v9 is a polymorphic Semantic State Architecture that separates what knowledge **is** from how it is built, physically materialized, distributed and consumed.
 
@@ -60,7 +79,7 @@ Not merely because it came from a model. `MODEL OUTPUT != AUTHORITY`.
 ## Does v9 require distributed consensus?
 No. The baseline requires safe immutable publication and atomic activation within the claimed transport/profile. Distributed consensus is deployment-specific.
 
-## Why is the current version `9.0.0-draft.1` rather than final?
+## Why was v9 `9.0.0-draft.1` labeled draft?
 The architecture is implemented and testable, but finalization means freezing commitment rules and machine contracts so independent implementations can rely on them permanently. Independent qualification is part of that freeze process.
 
 ## What is KristalDiag v9?

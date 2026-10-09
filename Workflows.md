@@ -1,5 +1,7 @@
 # Workflows
 
+**V10 operational entrypoint:** [[Workflow-GitHub-v10]] separates Local Kit semantic build, Manager derived reader Sync, GitHub Setup qualification/immutable publication, and optional activation. The v9 workflow below is preserved as the state lifecycle foundation.
+
 Kristal v9 separates semantic authoring, derivation, materialization, publication and read-side access.
 
 ## Canonical authoring

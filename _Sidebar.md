@@ -1,13 +1,38 @@
 # Kristal Wiki
 
-## v9 — Start
+## v10 — Start
 - [[Home]]
-- [[Kristal-v9]]
-- [[Status-v9]]
-- [[Version-Stack-v6-v7-v8-v9]]
+- [[Kristal-v10]]
+- [[Status-v10]]
+- [[Version-Stack-v6-v7-v8-v9-v10]]
 - [[Getting-Started]]
 - [[Quickstart]]
 - [[Glossary]]
+
+## v10 — Hosted network
+- [[Core-Invariants-v10]]
+- [[Architecture-v10]]
+- [[Nodes-and-Collections-v10]]
+- [[Host-Bindings-v10]]
+- [[Publication-and-Discovery-v10]]
+- [[Directories-and-Federation-v10]]
+- [[Compatibility-v9-v10]]
+- [[Migration-v9-to-v10]]
+
+## v10 — GitHub & toolchain
+- [[GitHub-Reference-Profile-v10]]
+- [[GitHub-Read-Surfaces-v10]]
+- [[Workflow-GitHub-v10]]
+- [[Toolchain-v10]]
+- [[Security-and-Confidentiality-v10]]
+- [[Conformance-v10]]
+- [[Reference-Runtime-v10]]
+
+
+## v9 — Historical semantic-state baseline
+- [[Kristal-v9]]
+- [[Status-v9]]
+- [[Version-Stack-v6-v7-v8-v9]]
 
 ## v9 — Semantic State Architecture
 - [[Core-Invariants-v9]]
