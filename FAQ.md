@@ -1,7 +1,11 @@
+**Current baseline:** Framework `11.0.0-draft.4` (proposed), with preserved v10 hosting and v9 commitments. The v10 answer below is a historical snapshot. See [[Status-v11]] and [[Kristal-v11]].
+
+---
+
 # FAQ
 
 ## What is the current Kristal Framework baseline in these snapshots?
-The supplied Framework snapshot is **v10 `10.0.0-draft.3` (proposed standard)**. It adds a hosted-network layer to the unchanged v9 state architecture; see [[Kristal-v10]] and [[Status-v10]].
+The supplied Framework snapshot is **v10 `10.0.0-draft.3.2` (proposed standard)**. It adds a hosted-network layer to the unchanged v9 state architecture; see [[Kristal-v10]] and [[Status-v10]].
 
 ## Does adopting v10 invalidate or rehash v9 State Snapshots?
 No. Existing logical state and commitment profiles remain unchanged. Host movement, mirrors, read-surface Sync and discovery-index rebuilds do not by themselves create new logical revisions; see [[Compatibility-v9-v10]].

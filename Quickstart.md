@@ -1,6 +1,10 @@
+**v11 note:** the active *proposed* standard is [[Kristal-v11]] (`11.0.0-draft.4`). This document retains the foundational v9/v10 workflow; for a new strict KQ/KP graph use [[Authoring-Kit-v11]] and [[Dictionary-Management-v11]]. For older text-identified graphs use [[Legacy-Migration-v11]], never a global word replacement.
+
+---
+
 # Quickstart — v9 semantic state + optional v10 network
 
-**Current hosted-network baseline:** v10 `10.0.0-draft.3`. For GitHub, use [[Workflow-GitHub-v10]] and [[GitHub-Reference-Profile-v10]]. The workflow below is the **minimal inherited v9 semantic-state path** and remains valid.
+**Current hosted-network baseline:** v10 `10.0.0-draft.3.2`. For GitHub, use [[Workflow-GitHub-v10]] and [[GitHub-Reference-Profile-v10]]. The workflow below is the **minimal inherited v9 semantic-state path** and remains valid.
 
 The smallest v9 deployment can keep existing canonical bytes and add only the new state envelope.
 

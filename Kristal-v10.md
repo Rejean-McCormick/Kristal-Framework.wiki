@@ -1,6 +1,10 @@
+**Historical v10 reference:** this page documents the frozen v10 hosted-network baseline. The **current proposed Framework draft is v11 `11.0.0-draft.4`**; see [[Home]], [[Kristal-v11]] and [[Status-v11]]. Its semantic identity/dictionary contracts are additive, not a replacement for historical v10 hosting.
+
+---
+
 # Kristal v10 — Hosted Kristal Network Architecture
 
-**Working Framework baseline:** `10.0.0-draft.3` (8 October 2026 snapshot). **Status:** proposed standard / draft, not final.
+**Working Framework baseline:** `10.0.0-draft.3.2` (13 October 2026 update). **Status:** proposed standard / draft, not final.
 
 V10 builds a portable hosted network *around* the v9 Semantic State Architecture. It describes how a Kristal node is hosted, published and found without changing what its logical state means.
 
@@ -47,3 +51,7 @@ The first **optional** reference host profile is `kristal.host/github/1.0`; GitH
 - [[Kristal-v9]] for the unchanged semantic-state architecture.
 
 *Normative source in supplied Framework snapshot: `spec/v10/01-core-spec/kristal-v10-core-spec.md`, `docs/00_STATUS.md` and `schemas/v10/`.*
+
+## Reader Discovery (optional operational profile)
+
+The three derived, noncanonical reader-discovery documents from Authoring Kit 3.3.0 describe Arketype type/usage, tracked physical bytes and advisory parser strategies. They do not modify any v9 commitment. See [[Reader-Discovery-and-Arketype-v10]].

@@ -1,66 +1,53 @@
 # Kristal Framework — Wiki
 
-**Current Framework proposed-standard baseline: `10.0.0-draft.3` (8 October 2026 snapshot).**
-
-Kristal v10 is the **Hosted Kristal Network Architecture**. It adds nodes, host bindings, immutable publication records and mutable discovery directories around the **unchanged v9 Semantic State Architecture**. The inherited v6/v7/v8 layers remain valid.
+**Current proposed standard: `11.0.0-draft.4` (16 October 2026)** — **Canonical Semantic Identity & Lexical Separation**. This is a **draft**, not final standard certification. The archived v6–v10 specification and TCK baselines remain distinct and valid under their original contracts.
 
 ```text
-v6 portable epistemic state
-    + v7 semantic identity / Kristall
-    + v8 language, exact query and read models
-    + v9 polymorphic logical state / commitments / materialization
-    + v10 hosting / publication / discovery
+v6  portable epistemic state
+v7  KQ/KP/KA/KS semantic registries and alignment
+v8  language-neutral concepts, lexical layers and query
+v9  logical artifacts, commitments and state snapshots
+v10 hosted nodes, publication, discovery and read surfaces
+v11 strict canonical identity + Wikidata crosswalk + diK dictionary interoperability
 ```
 
-## Start here
+## Start with v11
 
-- [[Kristal-v10]] — scope, contract names and new boundaries
-- [[Status-v10]] — exact draft and supplied tool baselines
-- [[Version-Stack-v6-v7-v8-v9-v10]] — the additive architectural stack
-- [[Architecture-v10]] — semantic versus hosted-network planes
-- [[Core-Invariants-v10]] — required boundaries
-- [[Getting-Started]] and [[Quickstart]] — adoption path
-- [[Glossary]] — terms shared across generations
+| Topic | Page |
+|---|---|
+| New canonical semantic contract | [[Kristal-v11]], [[Core-Invariants-v11]] |
+| Namespace-scoped KQ/KP/KA/KS | [[Semantic-Identity-v11]] |
+| External Wikidata Q/P correspondence | [[Wikidata-Crosswalk-v11]] |
+| Subject classification / icons, UNESCO companion | [[UNESCO-Thesaurus-Classification-v11]] |
+| 300+ language dictionary governance | [[Dictionary-Management-v11]] |
+| diK app, authoring handoff and coverage | [[diK-Integration-v11]], [[diK-Authoring-Exchange-v11]] |
+| Opt-in Authoring Kit 4 workflow | [[Authoring-Kit-v11]] |
+| Safe legacy conversion | [[Legacy-Migration-v11]], [[Migration-v10-to-v11]] |
+| Draft conformance and test boundaries | [[Conformance-v11]], [[Status-v11]] |
+| Overall generation stack | [[Version-Stack-v6-v7-v8-v9-v10-v11]] |
+| Tutorials and technical vocabulary | [[Getting-Started]], [[Quickstart]], [[Glossary]], [[FAQ]] |
 
-## V10 — Hosted network
+## Three separate responsibilities
 
-- [[Nodes-and-Collections-v10]] — a node is not a repository, a collection can hold many Kristals
-- [[Host-Bindings-v10]] — portable hosting without semantic mutation
-- [[Publication-and-Discovery-v10]] — verifiable Releases and mutable discovery
-- [[Directories-and-Federation-v10]] — discovery is not federation membership
-- [[GitHub-Reference-Profile-v10]] — optional GitHub host
-- [[GitHub-Read-Surfaces-v10]] — draft.3 AI reader projections and collection indexes
-- [[Security-and-Confidentiality-v10]] — privacy, host execution and trust
+- **Canonical semantic identity** is namespace-scoped `KQ` (entity or concept), `KP` (property), `KA` (assertion) and `KS` (source). Natural-language words and directly copied Wikidata Q/P IDs **do not** become canonical graph identities.
+- **Lexical dictionaries** attach words/aliases to KQ/KP for a particular language. Per-language completeness is measured rather than presumed; a fallback is not a translated term.
+- **External crosswalks** document and review KQ↔Wikidata Q / KP↔Wikidata P. A future Wikidata entry can be mapped to an existing KQ without changing the historical KQ or committed source.
 
-## Build and operations
+**Important:** text remains valid as an explicitly typed literal (documents, citations, string-valued properties). The prohibition concerns structural **semantic identity**, not all words in a Kristal.
 
-- [[Toolchain-v10]] — Local Kit, Manager, Bootstrap, KristalDiag and optional Kompiler
-- [[Workflow-GitHub-v10]] — local build, reader Sync, immutable Publish, optional Activate
-- [[Conformance-v10]] — qualification profiles and evidence
-- [[Migration-v9-to-v10]] and [[Compatibility-v9-v10]] — additive migration
+## Ecosystem scope
 
-## The decisive invariants
+**Framework** defines schemas/TCK and reference validators; **Authoring Kit `4.0.0-draft.3`** optionally builds strict v11 authoring profiles; **diK `1.0.0-alpha.7`** offers a local CLI for dictionary inspection, Wikidata-local lexical imports and KQ/KP coverage; **Arketype `1.5.0`** creates optional blank v11-ready scaffolds and can request read-only diK reports. No one component's metadata inspection qualifies all the others.
 
-```text
-SEMANTIC STATE != HOSTING != PUBLICATION LOCATION != DISCOVERY DIRECTORY
-LOGICAL STATE != PHYSICAL MATERIALIZATION
-HOST LOCATION != SEMANTIC IDENTITY
-READ SURFACE != SEMANTIC STATE
-COLLECTION INDEX != AUTHORITY
-SYNC != PUBLICATION != ACTIVATION
-```
+## Preserved historical reference
 
-A valid v9 State Snapshot does not need rewriting merely because its repository, host, read projection, directory entry or published bytes change. Exact external state federation remains pinned by the v9 State Snapshot, not declared by a mutable directory.
+- v10: [[Kristal-v10]] · [[Status-v10]] · [[Architecture-v10]] · [[Compatibility-v9-v10]] · [[Publication-and-Discovery-v10]]
+- v9: [[Kristal-v9]] · [[Logical-Artifacts]] · [[State-Snapshots-v9]] · [[Identity-and-Commitments-v9]]
+- v8 and v7: [[Language-Layer]] · [[Semantic-Universe-and-Lexical-Kristals]] · [[Semantic-Identity-and-Registries]]
 
-## Preserved semantic foundation
+**UNESCO integration note (2026-10-28):** Manager/Icon Generator use a single UNESCO Thesaurus subject taxonomy; historical ISCED-F categories are not active and Arketype is independent. See [[UNESCO-Thesaurus-Classification-v11]]. This is a companion integration policy, not a new canonical v11 release.
 
-- [[Kristal-v9]], [[Architecture-v9]], [[Logical-Artifacts]], [[State-Snapshots-v9]]
-- [[Identity-and-Commitments-v9]], [[Materialization-v9]], [[Build-Publish-Activate-v9]]
-- [[Version-Stack-v6-v7-v8-v9]], [[Language-Layer]], [[AI-Query-Layer]]
-- [[Conformance-v9]], [[KristalDiag-v9]], [[Migration-v8-to-v9]]
+**Authority:** This wiki is explanatory. The shipped Framework's `spec/v11`, `schemas/v11`, `tck/v11` and compatibility locks take precedence, and no migration is implied merely by reading these pages.
 
-All existing v6/v7/v8/v9 pages remain available as **versioned technical references**, not as the current v10 homepage.
 
-## Source of truth
-
-This wiki is an explanatory guide derived from the supplied snapshots. **The normative Framework specification, JSON schemas, locks and TCK take precedence over wiki prose.** Draft status, tool pinning and profile coverage must be checked independently; a qualification PASS does not confer authority over the knowledge itself.
+**Draft.4 scope:** new Framework read-only diK/Authoring Kit preflight and wiki update; semantic v11 schema/TCK bytes are unchanged from draft.3. See [[diK-Authoring-Exchange-v11]] and [[Conformance-and-Ecosystem-v11]].

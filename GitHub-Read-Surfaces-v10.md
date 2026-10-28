@@ -11,7 +11,7 @@ Draft.3 adds **derived and verifiable reader navigation**, not a new semantic mo
 ## Local-to-hosted file selection
 
 ```text
-Local Kit 3.2.4
+Local Kit 3.2.4+ (historical draft.3 workflow; 3.3.0 adds reader discovery)
   ├─ build-v9 (semantic state)
   ├─ build-ai (explicit derived AI capsule)
   └─ read-surface --require-ready
@@ -51,3 +51,7 @@ SYNC != PUBLICATION != ACTIVATION
 See [[Workflow-GitHub-v10]], [[Toolchain-v10]], [[Publication-and-Discovery-v10]].
 
 *Sources: Framework `spec/v10/GitHub-Reference-Profile.md` and `profiles/github/schemas/`; Authoring Kit `docs/18_PORTABLE_AI_CAPSULE.md` and `docs/20_TOOLCHAIN_INTEROP.md`; Manager `ARCHITECTURE.md`; Bootstrap `README.md`.*
+
+## Distinguish local Reader Discovery
+
+Local Kit 3.3.0 may include `kristal.discovery.json` and two `derived/reader-*.json` files in an explicit `read-surface`. These are *separate* from GitHub `read-surface`, `sync-manifest` and collection-index profiles. Public synchronization of local inventories is not automatically appropriate; classification metadata is not a publication or authority grant. See [[Reader-Discovery-and-Arketype-v10]].

@@ -1,6 +1,10 @@
+**v11 note:** the active *proposed* standard is [[Kristal-v11]] (`11.0.0-draft.4`). This document retains the foundational v9/v10 workflow; for a new strict KQ/KP graph use [[Authoring-Kit-v11]] and [[Dictionary-Management-v11]]. For older text-identified graphs use [[Legacy-Migration-v11]], never a global word replacement.
+
+---
+
 # Getting Started
 
-**For a new hosted-network deployment (v10 `10.0.0-draft.3`):** first identify or preserve the exact v9 semantic state below; then add a node manifest, host binding(s) and capabilities. The GitHub host profile is optional. Use [[Migration-v9-to-v10]], [[GitHub-Reference-Profile-v10]] and [[Workflow-GitHub-v10]] for the operational path.
+**For a new hosted-network deployment (v10 `10.0.0-draft.3.2`):** first identify or preserve the exact v9 semantic state below; then add a node manifest, host binding(s) and capabilities. The GitHub host profile is optional. Use [[Migration-v9-to-v10]], [[GitHub-Reference-Profile-v10]] and [[Workflow-GitHub-v10]] for the operational path.
 
 The steps below remain the **v9 semantic authoring foundation**, not the full v10 host setup.
 

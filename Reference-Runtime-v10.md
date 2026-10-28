@@ -13,3 +13,7 @@ The v10 reference covers hosted-network contracts and GitHub reader/publication 
 For exact profiles consult [[Conformance-v10]], [[Reference-Runtime-v9]], [[GitHub-Read-Surfaces-v10]] and [[Status-v10]].
 
 *Sources: Framework `reference/js/src/v10/`, `spec/v10/Conformance.md`; KristalDiag `README.md`.*
+
+## Optional reader inspector (draft.3.2)
+
+The CLI implements `inspect-reader-discovery <local-dir> [--verify-files]` for the Kit 3.3.0 triple. It checks metadata relations, byte sizes and SHA-256 of registered files when requested, and returns non-executable reader suggestions. There is no simdjson binding or authorization engine here. See [[Reader-Discovery-and-Arketype-v10]].

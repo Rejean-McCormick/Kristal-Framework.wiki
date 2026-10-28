@@ -1,3 +1,7 @@
+**Historical v10 reference:** this page documents the frozen v10 hosted-network baseline. The **current proposed Framework draft is v11 `11.0.0-draft.4`**; see [[Home]], [[Kristal-v11]] and [[Status-v11]]. Its semantic identity/dictionary contracts are additive, not a replacement for historical v10 hosting.
+
+---
+
 # Hosted Kristal Network — Architecture v10
 
 V10 **adds** a hosted-network plane above the unchanged v9 semantic state plane.

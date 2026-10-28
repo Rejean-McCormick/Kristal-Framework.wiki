@@ -1,3 +1,7 @@
+**v11 identity/dictionary quick terminology:** **KQ** = Kristal namespaced semantic referent ID, **KP** = property ID, **KA** = assertion ID, **KS** = source ID. **Wikidata QID/PID** are external IDs, not internal KQ/KP aliases without a typed, reviewed crosswalk. **Lexical dictionary** = words/aliases by language; **diK coverage** counts direct, fallback, missing and conflicts for KQ and KP separately. See [[Semantic-Identity-v11]], [[Dictionary-Management-v11]] and [[diK-Integration-v11]].
+
+---
+
 # Glossary
 
 ## V10 hosted-network terms
