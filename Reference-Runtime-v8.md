@@ -1,5 +1,9 @@
 # Reference Runtime v8
 
+## Separate private snapshot readers
+
+The experimental unified 0.1 reader and operational-read/0.1 are additive private snapshot contracts. The former exposes five scoped read modes; the latter returns an entire selected graph or exact scoped assertion only after Manager qualification against a frozen active index and pinned Kit/Framework. `active-only` refuses non-active layers; `private-review` retains candidate/native status and provenance. Neither is live KQP federation, production authorization or an implicit epistemic status for V11 assertions. See [V11 Owner Interop and Pins](V11-Owner-Interop-and-Pins).
+
 > **v9 note:** This page describes the v8 reference surface. The inherited reference runtime also implements v9 state/commitment/lifecycle behavior; see [[Reference-Runtime-v9]] and [[Reference-Runtime-v10]].
 
 

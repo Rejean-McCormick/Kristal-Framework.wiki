@@ -76,3 +76,12 @@
 - [[Glossary]]
 - [[FAQ]]
 - [[What-is-Kristal]]
+
+**December 2026 updates**
+
+- [V11 Owner Interop and Pins](V11-Owner-Interop-and-Pins)
+- [Architecture multilingue cible](Architecture-multilingue-cible)
+
+- [Contract shapes in the snapshot](Snapshot-Contract-Reference)
+
+- [Page index](Page-Index)

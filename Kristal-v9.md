@@ -1,6 +1,6 @@
 # Kristal v9
 
-**Historical v9 semantic-state version:** `9.0.0-draft.1` (the supplied Framework now uses v10 `10.0.0-draft.3`; see [[Kristal-v10]])  
+**Historical v9 semantic-state version:** `9.0.0-draft.1` (frozen semantic-state lane; [[Kristal-v10]] documents hosting, while [[Kristal-v11]] describes the current proposed strict-identity draft)  
 **Architecture name:** **Semantic State Architecture**
 
 Kristal v9 adds a representation-independent state and lifecycle layer above the existing v6/v7/v8 semantic stack.

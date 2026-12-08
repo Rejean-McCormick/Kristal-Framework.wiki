@@ -1,6 +1,36 @@
-# Authoring Kit 4.0.0-draft.3 — producteur de Kristal v11
+# Authoring Kit 4.0.0-draft.4 — producteur de Kristal v11
 
-**Profil compatible :** Framework `11.0.0-draft.4` avec contrats sémantiques stricts v11 restés compatibles avec `draft.3`. L'Authoring Kit draft.3 conserve son **pin** contre les sources `11.0.0-draft.3` tant qu'il n'a pas été indépendamment requaliﬁé sur ce nouveau snapshot.
+**Profil documenté :** Framework `11.0.0-draft.4` et Kit `4.0.0-draft.4`. La source Branch 02 identifie un pin exact de 13 fichiers Framework et un échange sur fixture locale. Les anciens kits draft.3 conservent leur propre pin historique ; ni parité de schémas ni fixture locale ne certifient toutes les installations. Vérifier le pin du checkout réellement utilisé avant tout import.
+
+## Draft.4 Kit pin and acceptance
+
+> Source: `docs/32_BRANCH02_FINAL_SYSTEM_INTEROPERABILITY.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Verified local source interfaces
+
+- The supplied Kit 4.0.0-draft.4 declares `kristal-integration-framework-pin/v11.0-draft.4` and hashes 13 Framework source files. Run `python tools/v11/check_consumer_pin.py --consumer-pin <kit>/contracts/v11-framework-pin.json` for a **read-only** independent check against this Framework checkout. A changed hash, unsupported version or missing file is rejected.
+- diK alpha.7 includes vendored copies of **11 v11 JSON schemas** originating in the Framework draft.3 contract. The supplied draft.4 schemas are byte-identical to these 11 copies. **Schema parity does not prove runtime or version-wide interchangeability**. diK's own read-only checker can compare the selected sources.
+- Authoring Kit's optional `scripts/check_branch02_interop.py` exercises a real pinned Kit/Framework *fixture* and records that the Framework reference and Kit coverage reports match, with no canonical changes.
+- Arketype design metadata is not a namespace or identity authority. Its new external Kit option is explicitly selected, and leaves the 19 historical templates in place.
+- Kristalizer's explicit Kit dependency can be inspected with `kit-status --framework PATH`, refusing unapproved versions and mismatched pin bytes.
+- SenTient produces **unreviewed external Q/P candidates**, not Framework semantic identities or an `accepted exactMatch` decision.
+
+### Implementation and acceptance requirements
+
+1. Pin an exact Framework version *and* the 13 corresponding source file digests before authoring/reading v11 graph data.
+2. Require independent producer/consumer fixtures for graph, registry, crosswalk, dictionary catalog and literal handling; include invalid namespace, unapproved Q/P match, missing/fallback lexical coverage and changed digest cases.
+3. Treat every import plan, candidate lexical catalog and structure template as noncanonical until the authorized Kit workspace accepts it by a distinct reviewed transaction.
+4. Do not promote the draft.3-to-draft.4 byte parity result to full v11 TCK, actual dictionary import verification or permission to publish a Kristal.
+5. Future Framework revisions require a separately approved compatibility decision; do not edit frozen v11 schemas/TCK to satisfy application tests.
+
+**Proof command for this snapshot:**
+
+```bash
+python tools/v11/check_consumer_pin.py --consumer-pin ../Authoring-Kit/contracts/v11-framework-pin.json
+python tools/validate_all.py
+```
+
+A local source-tree path must be adapted to the actual user's checkouts; the commands do not contact GitHub. See the accompanying Branch02 `HANDOFF.md` for consumed schemas, proof limits and open owner decisions.
 
 ## Rôles
 

@@ -1,5 +1,11 @@
 # Statut — Kristal Framework v11 draft.4
 
+## Vérification indépendante du snapshot — 8 décembre 2026
+
+Dans une copie Linux isolée, `python tools/validate_all.py` s’est terminé avec `Kristal monorepo validation: PASS`. Il couvre la validation du standard, les fixtures v11, le catalogue, la couverture diK, le plan, le précontrôle Kit, les tests négatifs, les liens et l’implémentation de référence. Ce résultat ne ratifie pas le draft.4 et ne qualifie ni un Kit externe installé, ni les données réelles, ni une publication.
+
+> **December 7, 2026 update:** Framework 11.0.0-draft.4 remains a draft. Branch 02 records pinned source compatibility with Kit and diK, not final standard ratification. See [V11 Owner Interop and Pins](V11-Owner-Interop-and-Pins). Dated evidence below retains its original scope.
+
 **Version Framework :** `11.0.0-draft.4` (révision d'outillage/documentation). **Contrats de sémantique stricts :** schémas v11 et vecteurs TCK **inchangés** depuis `11.0.0-draft.3`. Le standard reste **draft**; il n'est pas ratifié ni qualifié en production.
 
 ## Périmètre vérifié du Framework

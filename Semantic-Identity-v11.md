@@ -33,3 +33,13 @@ A real `kristal_semantic_graph` additionally includes `schema_version`, `artifac
 **Typed literals** such as `{"kind":"literal","datatype":"string","value":"A historical quotation"}` may appear as values; the structural identity fields remain opaque IDs. The issue is never whether text exists anywhere; it is **whether a word is being used to identify semantic meaning**.
 
 See [[Wikidata-Crosswalk-v11]] and [[Dictionary-Management-v11]].
+
+## Identity allocation and namespace scope
+
+> Source: `spec/v11/Identity-and-Wikidata.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Scope and allocation
+
+Use the existing v7 identifiers: `KQ…` items, `KP…` properties, `KA…` assertions, `KS…` sources. Their scope is `(namespace_id, id)`; allocators MUST prevent reuse **within** their namespace, persist issuance and expose a collision check. A future allocation service may be distributed, but this draft supplies **no global allocator**. The examples are illustrative and do not reserve production KQ IDs.
+
+Before minting a new KQ/KP an authoring implementation SHOULD consult its local identity registry and, when available, the local Wikidata mirror to find identity candidates. If an existing local identity represents the intended concept, reuse it. If no verified match exists, mint a **new KQ/KP**, never a synthetic `Q…`/`P…`. Candidate matches do not block local minting when justified, but MUST remain reviewable.

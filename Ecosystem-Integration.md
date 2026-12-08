@@ -1,5 +1,11 @@
 # Ecosystem Integration
 
+## Reader contract pin observation — V11
+
+The supplied Konstellation upstream v5 reader-policy, runtime-pack-manifest and structured-epistemic-state schemas and v6 kristal-state schema match the Framework copies byte for byte (4/4). These historical contract copies do not imply current v11 qualification or migration; the separately verified Integration Pack draft.4 pin retains its own scope.
+
+> **December 7, 2026 update:** Framework 11.0.0-draft.4 remains a draft. Branch 02 records pinned source compatibility with Kit and diK, not final standard ratification. See [V11 Owner Interop and Pins](V11-Owner-Interop-and-Pins). Dated evidence below retains its original scope.
+
 > **v9 note:** V9 preserves ecosystem authority boundaries while adding pinned state/artifact composition. See [[Federation-and-Coverage-v9]].
 
 

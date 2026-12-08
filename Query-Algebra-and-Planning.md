@@ -1,5 +1,7 @@
 # Query Algebra and Planning
 
+**Version boundary.** This is an inherited v8 query/AI profile, not a new v11 canonical graph contract. V11 strict identities are namespace-scoped; lexical resolution and external Wikidata mappings remain distinct. The V8 algebra is not a declaration that every reader supports every operator; consult capability and completeness metadata. See [Reference Runtime v8](Reference-Runtime-v8) and [Kristal v11](Kristal-v11).
+
 KQP uses a typed algebra so different engines can execute the same semantic request without interpreting arbitrary JSON differently.
 
 ## Core operators

@@ -1,59 +1,32 @@
-**v11 note:** the active *proposed* standard is [[Kristal-v11]] (`11.0.0-draft.4`). This document retains the foundational v9/v10 workflow; for a new strict KQ/KP graph use [[Authoring-Kit-v11]] and [[Dictionary-Management-v11]]. For older text-identified graphs use [[Legacy-Migration-v11]], never a global word replacement.
+# Quickstart — Kristal Framework
 
----
+**Current development profile:** `11.0.0-draft.4` (proposed standard). The Framework is a normative repository and reference tooling, not a deployed authoring service. The v6–v10 contracts remain readable under their own profiles; this procedure does not convert existing Kristals.
 
-# Quickstart — v9 semantic state + optional v10 network
+## 1. Choose a profile before opening data
 
-**Current hosted-network baseline:** v10 `10.0.0-draft.3.2`. For GitHub, use [[Workflow-GitHub-v10]] and [[GitHub-Reference-Profile-v10]]. The workflow below is the **minimal inherited v9 semantic-state path** and remains valid.
+For strict v11, graph identities are namespace-scoped KQ/KP/KA/KS. Language forms belong in separate dictionaries; Wikidata identifiers belong to an explicitly reviewed external crosswalk. Use [Semantic Identity v11](Semantic-Identity-v11) and [Dictionary Management v11](Dictionary-Management-v11). For legacy snapshots, use the pinned historical contract rather than changing identifiers to make validation pass.
 
-The smallest v9 deployment can keep existing canonical bytes and add only the new state envelope.
+## 2. Run reference checks from the Framework root
 
-## Minimal architecture
+Commands declared by the supplied README; adapt Python environment to the checkout. They are examples, not a claim that this wiki update executed them.
 
-```text
-existing canonical artifact
-        │
-        ├── Logical Artifact descriptor + commitment
-        │
-        └── State Snapshot
-                 │
-                 ├── existing v8 query/language companions
-                 └── optional materialization/runtime profiles
+```bash
+python tools/validate_all.py
+python tools/v11/validate_v11.py
+python tools/v11/dictionaries.py audit --catalog examples/v11/dictionaries/catalog.json --crosswalk examples/v11/external-crosswalk.example.json --registry examples/v11/identity-registry.example.json
+python tools/v11/dictionaries.py resolve --catalog examples/v11/dictionaries/catalog.json --id KQ1001 --locale fr-CA
+python tools/v11/dik_coverage.py --graph examples/v11/semantic-graph.example.json --registry examples/v11/identity-registry.example.json --crosswalk examples/v11/external-crosswalk.example.json --catalog examples/v11/dictionaries/catalog.json --locales fr,en,fr-CA
+python tools/v11/interop_preflight.py --catalog examples/v11/dictionaries/catalog.json --registry examples/v11/identity-registry.example.json --crosswalk examples/v11/external-crosswalk.example.json --graph examples/v11/semantic-graph.example.json --locales fr,en,fr-CA
+python tools/v11/dik_conversion_plan.py --plan examples/v11/dik-conversion-plan.example.json --registry examples/v11/identity-registry.example.json --source examples/v11/dik-legacy-sample.json
+python tools/v11/resolve_legacy.py --requests examples/v11/legacy-resolution-requests.example.json --lexicon examples/v11/lexicon-fr.example.json --crosswalk examples/v11/external-crosswalk.example.json
 ```
 
-## Existing v6 state
+The validator checks the Framework-local profiles. The dictionary audit, resolve and coverage tools inspect versioned lexical inputs. `interop_preflight` is read-only. `dik_conversion_plan` checks a proposed conversion, and `resolve_legacy` produces candidate mappings, not automatic canonical identity creation.
 
-An unchanged `kristal_state/6.0` may be adopted as one Logical Artifact. You do not need to decompose it simply because v9 exists.
+## 3. Inspect the result and stop at the right boundary
 
-## Domain-native canon
+Do not equate valid schema with semantic truth or approved identity. Do not replace existing v9 commitments, v10 host bindings or old registry contents with new v11 example data. The Kit owns explicit workspace admissions; release and activation are separate decisions. Local checks do not qualify every consumer, real dictionary import, public publication or clinical use.
 
-If the domain already has a richer native canon — for example a recipe ProcedureGraph — preserve it as the Logical Artifact and keep the v6 state as a declared projection.
+See [Workflow: Build and Validate](Workflow-Build-and-Validate), [Workflows](Workflows) and [Conformance v11](Conformance-v11).
 
-## Logical commitment
-
-The commitment identifies normalized logical content, not the filename, compression or storage URI.
-
-## State Snapshot
-
-Compose exact artifact commitments. External dependencies are pinned, not `latest`.
-
-## Runtime/query
-
-Reuse the v8 rule:
-
-```text
-READ MODEL != CANONICAL STATE
-```
-
-## Lifecycle
-
-Build candidate → validate → publish immutable snapshot → atomically activate.
-
-## Next steps
-
-- [[Version-Stack-v6-v7-v8-v9]]
-- [[Logical-Artifacts]]
-- [[State-Snapshots-v9]]
-- [[Identity-and-Commitments-v9]]
-- [[Materialization-v9]]
-- [[Conformance-v9]]
+Sources: `README.md`, `spec/v11/01-core-spec/kristal-v11-core-spec.md`, `spec/v11/Conformance.md`, `tools/v11/interop_preflight.py`. All example paths above are present in the snapshot.

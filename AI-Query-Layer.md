@@ -1,5 +1,7 @@
 # AI Query Layer
 
+**Version boundary.** This is an inherited v8 query/AI profile, not a new v11 canonical graph contract. V11 strict identities are namespace-scoped; lexical resolution and external Wikidata mappings remain distinct. The local operational reader exposes a frozen qualified V11 graph or exact scoped assertion; it is not a general live query endpoint. See [Reference Runtime v8](Reference-Runtime-v8) and [Kristal v11](Kristal-v11).
+
 The AI Query Layer lets an AI retrieve compact, exact semantic context without loading an entire Kristal or relying only on prose/chunk retrieval.
 
 ## Preferred flow

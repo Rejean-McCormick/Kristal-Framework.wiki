@@ -1,5 +1,12 @@
 # diK alpha.7 ↔ Authoring Kit draft.3 — échange contrôlé
 
+## Snapshot contract reference
+
+[Contract shapes in the snapshot](Snapshot-Contract-Reference). Draft v11 and separate private profile; local descriptors do not change exact owner pins or prove cross-owner adoption.
+
+**Snapshot references:** `schemas/v11/kristal-dik-conversion-plan.schema.json`, `schemas/v11/kristal-dik-coverage-report.schema.json`, `schemas/v11/kristal-curated-dictionary.schema.json`, `profiles/spek/private-editorial-handoff.schema.json`.
+
+
 **Statut :** complément documentaire de Kristal Framework **11.0.0-draft.4**, basé sur les contrats sémantiques v11 de **draft.3**, non modifiés dans leur contenu. Ce document ne constitue ni une approbation de mapping, ni une certification en production.
 
 ## Répartition des responsabilités

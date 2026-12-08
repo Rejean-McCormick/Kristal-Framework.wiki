@@ -1,5 +1,11 @@
 # Classification thématique — Thésaurus UNESCO (profil compagnon v11)
 
+## Educational policy pilot — cross-repository declaration check (V11)
+
+The Educational policy pilot is separate from the 7-domain/88-microthesaurus classification spine described below. Framework receives candidate model review and provides the normative KQ/KP/KA/KS contract without changing normative schemas.
+
+Five supplied owner handoff files declare the same 14 shared fields, including `koa.unesco-mt1-10-repo-handoff/1.0`, branch `unesco-mt1-10`, baseline 41 concepts, 14 target locales (`en fr es de nl sv da no nn fi et af it pt`), one branch Kristal with article projections, unreviewed Wikidata candidates, `NOT_PROVEN_FOR_ALL_14`, and `CANDIDATE_INTEGRATION_ONLY`. Automatic exact match, canonical write, public upload and deployment are all false. This is field-by-field agreement of declarations, not proof that a complete branch graph, source XML extraction or 14-language runtime is available.
+
 **Statut : politique d’intégration du Kristal-Manager et du générateur d’icônes, non-normative pour les contrats v6 à v11.** Le Framework v7 a déjà épinglé le **Thésaurus UNESCO** comme premier `reference_spine` pour la navigation par sujets. La référence conservée contient **7 domaines et 88 microthésaurus**. Il ne faut pas interpréter cette page comme une nouvelle version du Framework ou comme une certification des contenus par l’UNESCO.
 
 ## Une classification de sujet, pas deux

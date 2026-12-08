@@ -1,5 +1,26 @@
 # Workflow: Build & Validate
 
+## v11 pin and fixture gates
+
+> Source: `docs/32_BRANCH02_FINAL_SYSTEM_INTEROPERABILITY.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Implementation and acceptance requirements
+
+1. Pin an exact Framework version *and* the 13 corresponding source file digests before authoring/reading v11 graph data.
+2. Require independent producer/consumer fixtures for graph, registry, crosswalk, dictionary catalog and literal handling; include invalid namespace, unapproved Q/P match, missing/fallback lexical coverage and changed digest cases.
+3. Treat every import plan, candidate lexical catalog and structure template as noncanonical until the authorized Kit workspace accepts it by a distinct reviewed transaction.
+4. Do not promote the draft.3-to-draft.4 byte parity result to full v11 TCK, actual dictionary import verification or permission to publish a Kristal.
+5. Future Framework revisions require a separately approved compatibility decision; do not edit frozen v11 schemas/TCK to satisfy application tests.
+
+**Proof command for this snapshot:**
+
+```bash
+python tools/v11/check_consumer_pin.py --consumer-pin ../Authoring-Kit/contracts/v11-framework-pin.json
+python tools/validate_all.py
+```
+
+A local source-tree path must be adapted to the actual user's checkouts; the commands do not contact GitHub. See the accompanying Branch02 `HANDOFF.md` for consumed schemas, proof limits and open owner decisions.
+
 ## 1. Identify canonical meaning first
 
 A build may begin from observations, source documents, extracted claims, domain-native models, organizational rules, prior Kristals or machine-generated candidates.

@@ -1,10 +1,12 @@
 # diK — interopérabilité des dictionnaires (v11 draft.4)
 
+> **December 7, 2026 update:** Framework 11.0.0-draft.4 remains a draft. Branch 02 records pinned source compatibility with Kit and diK, not final standard ratification. See [V11 Owner Interop and Pins](V11-Owner-Interop-and-Pins). Dated evidence below retains its original scope.
+
 **diK `1.0.0-alpha.7` est une application externe au Framework**, pas un nouveau namespace d'identités ni un serveur nécessaire à l'exécution du canon.
 
 ## Autorité
 
-**Framework** définit les contrats; **diK** importe, concilie et indexe des couches lexicales, mesure la couverture et propose des migrations; **Authoring Kit `4.0.0-draft.3`** est responsable des graphes et registres canoniques, de l'enregistrement des nouveaux artefacts et de la sélection explicite. Voir [[diK-Authoring-Exchange-v11]].
+**Framework** définit les contrats; **diK** importe, concilie et indexe des couches lexicales, mesure la couverture et propose des migrations; **Authoring Kit** (profil d’échange historique `4.0.0-draft.3`; le rapport Branch 02 documente un pin `4.0.0-draft.4` sur 13 fichiers Framework) est responsable des graphes et registres canoniques, de l'enregistrement des nouveaux artefacts et de la sélection explicite. Voir [[diK-Authoring-Exchange-v11]].
 
 ## Couverture : ne pas inventer les traductions
 

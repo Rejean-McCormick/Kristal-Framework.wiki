@@ -1,5 +1,10 @@
 # Kristal Framework — Wiki
 
+> **December 7, 2026 snapshot update.** Framework 11.0.0-draft.4 remains a draft. Branch 02 records pinned source compatibility with Kit and diK, not final standard ratification.
+
+- [V11 Owner Interop and Pins](V11-Owner-Interop-and-Pins)
+- [Architecture multilingue cible](Architecture-multilingue-cible)
+
 **Current proposed standard: `11.0.0-draft.4` (16 October 2026)** — **Canonical Semantic Identity & Lexical Separation**. This is a **draft**, not final standard certification. The archived v6–v10 specification and TCK baselines remain distinct and valid under their original contracts.
 
 ```text
@@ -10,6 +15,10 @@ v9  logical artifacts, commitments and state snapshots
 v10 hosted nodes, publication, discovery and read surfaces
 v11 strict canonical identity + Wikidata crosswalk + diK dictionary interoperability
 ```
+
+## Architecture reading path
+
+[Normative invariants](Core-Invariants-v11) · [Dictionary management](Dictionary-Management-v11) · [Conformance](Conformance-v11)
 
 ## Start with v11
 
@@ -37,7 +46,7 @@ v11 strict canonical identity + Wikidata crosswalk + diK dictionary interoperabi
 
 ## Ecosystem scope
 
-**Framework** defines schemas/TCK and reference validators; **Authoring Kit `4.0.0-draft.3`** optionally builds strict v11 authoring profiles; **diK `1.0.0-alpha.7`** offers a local CLI for dictionary inspection, Wikidata-local lexical imports and KQ/KP coverage; **Arketype `1.5.0`** creates optional blank v11-ready scaffolds and can request read-only diK reports. No one component's metadata inspection qualifies all the others.
+**Framework** defines schemas/TCK and reference validators; **Authoring Kit**: the earlier exchange profile documents `4.0.0-draft.3`; the later Branch 02 report identifies `4.0.0-draft.4` with a 13-file Framework pin. It optionally builds strict v11 authoring profiles; **diK `1.0.0-alpha.7`** offers a local CLI for dictionary inspection, Wikidata-local lexical imports and KQ/KP coverage; **Arketype `1.5.0`** creates optional blank v11-ready scaffolds and can request read-only diK reports. No one component's metadata inspection qualifies all the others.
 
 ## Preserved historical reference
 

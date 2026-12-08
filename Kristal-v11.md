@@ -33,3 +33,21 @@ A conforming **new v11 canonical semantic graph** uses only namespace-scoped sem
 
 
 **Draft.4 scope:** new Framework read-only diK/Authoring Kit preflight and wiki update; semantic v11 schema/TCK bytes are unchanged from draft.3. See [[diK-Authoring-Exchange-v11]] and [[Conformance-and-Ecosystem-v11]].
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Normative v11 specification; preserve version-specific semantics.
+
+### Kristal v11 Core Specification
+
+Version `11.0.0-draft.4` (normative rules unchanged from draft.3). Draft profile `kristal.semantic-identity/11.0`.
+
+### Boundaries
+
+- A local Wikidata dump MAY assist candidate retrieval; network access to Wikidata MUST NOT be required to read or verify a Kristal graph.
+- `exactMatch` requires an accepted, evidenced decision; resemblance or string equality is never sufficient.
+- Reconciliation NEVER renumbers the stable local KQ/KP. A later Wikidata entry only adds an external correspondence revision.
+- No AI output, lexical match, or graph similarity alone gives identity authority.
+- v11 semantic conformance is not a blanket claim that all historical Kristals are migrated.
+
+Source du dépôt : `spec/v11/01-core-spec/kristal-v11-core-spec.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

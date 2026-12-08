@@ -2,6 +2,28 @@
 
 Kristal **does not imitate Wikidata's Q-number sequence**. Internal KQ/KP identities remain stable and have their own namespace; Wikidata's Q/P identifiers are external records in `kristal_external_crosswalk`.
 
+## Accepted mapping and supersession
+
+> Source: `spec/v11/Identity-and-Wikidata.md`. The scope, version and qualification limits of the cited source apply; no tests were rerun for this wiki update.
+
+### Independent crosswalk
+
+`kristal_external_crosswalk` is separate from the graph. A mapping records local namespaced identity, exact external system and id, mapping relation, status and, when accepted, evidence-backed review. `exactMatch`, `closeMatch`, `broadMatch`, `narrowMatch`, `relatedMatch` are **not interchangeable**. Wikidata Q maps only to KQ and Wikidata P maps only to KP. `candidate`, `rejected`, `superseded` entries MUST NOT be used as exact substitutes.
+
+An accepted exact mapping MUST have an explicit decision id, method and `KS` evidence reference; validators MUST reject multiple accepted `exactMatch` records for the same KQ/KP *or* Wikidata Q/P **within the same namespace and crosswalk view** unless a reconciliation decision explicitly supersedes old records and the active view is unique. The supplied validator requires simple uniqueness in a single document.
+
+### Future Wikidata alignment
+
+On a later Wikidata dump:
+
+1. discover possible corresponding Q/P using multilingual lexicon, type and structured context;
+2. record each as candidate rather than exact;
+3. verify scope and meaning; accept/reject with provenance;
+4. publish a new crosswalk version/record, keeping historical mapping decisions auditable;
+5. leave the internal KQ/KP, graph and existing commitment unchanged.
+
+External redirects, splits, merges and Wikidata reuse of labels MUST NOT trigger local silent merges. When external meaning changes, record a superseding decision. A failed or offline mirror does not affect the internal graph.
+
 ## Rules
 
 - Internal **KQ↔Wikidata Q** and **KP↔Wikidata P**; wrong combinations are invalid.

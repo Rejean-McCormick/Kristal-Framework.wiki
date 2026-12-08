@@ -1,6 +1,6 @@
 # Version Stack: v6 → v7 → v8 → v9
 
-**Historical v9-focused view.** For the current additive hosted-network layer, see [[Version-Stack-v6-v7-v8-v9-v10]].
+**Historical v9-focused view.** For the frozen hosted-network layer, see [[Version-Stack-v6-v7-v8-v9-v10]]; for the current proposed v11 profile see [[Version-Stack-v6-v7-v8-v9-v10-v11]].
 
 Kristal versions are best understood as a stack of responsibilities, not as mutually exclusive generations.
 

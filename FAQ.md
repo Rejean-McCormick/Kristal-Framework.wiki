@@ -1,11 +1,13 @@
-**Current baseline:** Framework `11.0.0-draft.4` (proposed), with preserved v10 hosting and v9 commitments. The v10 answer below is a historical snapshot. See [[Status-v11]] and [[Kristal-v11]].
-
----
-
 # FAQ
 
 ## What is the current Kristal Framework baseline in these snapshots?
-The supplied Framework snapshot is **v10 `10.0.0-draft.3.2` (proposed standard)**. It adds a hosted-network layer to the unchanged v9 state architecture; see [[Kristal-v10]] and [[Status-v10]].
+The supplied Framework snapshot declares **v11 `11.0.0-draft.4` (proposed standard)**. It adds strict namespaced semantic identity and separate lexical dictionaries/crosswalks, preserving v6–v10 commitments. v10 `10.0.0-draft.3.2` remains the historic hosted-network layer over v9 state; see [[Kristal-v11]], [[Status-v11]] and [[Kristal-v10]].
+
+## Does a dictionary match make two identities equivalent?
+No. KQ/KP identity is scoped by namespace; labels and external Q/P IDs are distinct. An accepted exact crosswalk requires evidence and review. Typed string literals remain values, not structural identities. See [[Wikidata-Crosswalk-v11]].
+
+## Does the private native reader certify a canonical v11 graph?
+No. The experimental read envelopes are additive, private and explicit about status. Exact bytes and digests establish representation, not truth, new authority or publication approval. See [[Query]] and [[Security-and-Trust-Boundaries]].
 
 ## Does adopting v10 invalidate or rehash v9 State Snapshots?
 No. Existing logical state and commitment profiles remain unchanged. Host movement, mirrors, read-surface Sync and discovery-index rebuilds do not by themselves create new logical revisions; see [[Compatibility-v9-v10]].
