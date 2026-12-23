@@ -1,5 +1,9 @@
 # Ecosystem Integration
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** Strict v11 uses namespace-scoped KQ/KP/KA/KS identities, separate lexical dictionaries and versioned external Wikidata Q/P crosswalks. Keep prior v6–v10 contracts and their original qualification evidence distinct. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 ## Reader contract pin observation — V11
 
 The supplied Konstellation upstream v5 reader-policy, runtime-pack-manifest and structured-epistemic-state schemas and v6 kristal-state schema match the Framework copies byte for byte (4/4). These historical contract copies do not imply current v11 qualification or migration; the separately verified Integration Pack draft.4 pin retains its own scope.

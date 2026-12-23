@@ -1,5 +1,9 @@
 # v9 Architecture
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The v9 open-question document still treats the logical State Snapshot commitment boundary, lineage, identity profiles, protected commitments and activation profile as decisions requiring normative work/golden vectors. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 ## Layer model
 
 ```text

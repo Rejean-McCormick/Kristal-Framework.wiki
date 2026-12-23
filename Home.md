@@ -1,5 +1,11 @@
 # Kristal Framework — Wiki
 
+<!-- koa-wiki-source-review-20261223:begin -->
+> **Source review — 23 December 2026.** The version remains draft.4; tooling navigation changes and the updated v9 open-question register do not ratify a standard.
+>
+> **Version/scope: ** 11.0.0-draft.4 (active proposed standard). See [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23) for sources, limitations and dated evidence.
+<!-- koa-wiki-source-review-20261223:end -->
+
 > **December 7, 2026 snapshot update.** Framework 11.0.0-draft.4 remains a draft. Branch 02 records pinned source compatibility with Kit and diK, not final standard ratification.
 
 - [V11 Owner Interop and Pins](V11-Owner-Interop-and-Pins)
